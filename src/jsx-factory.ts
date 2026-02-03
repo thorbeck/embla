@@ -18,7 +18,7 @@ export function h(
   ...children: JSXChildren[]
 ): HTMLElement | DocumentFragment {
   // Handle function components (if needed in the future)
-  if (typeof tag === 'function') {
+  if (typeof tag === "function") {
     return tag(props, ...children);
   }
 
@@ -28,17 +28,17 @@ export function h(
   // Apply props/attributes
   if (props) {
     Object.entries(props).forEach(([key, value]) => {
-      if (key === 'className') {
+      if (key === "className") {
         element.className = value;
-      } else if (key === 'style' && typeof value === 'object') {
+      } else if (key === "style" && typeof value === "object") {
         Object.assign(element.style, value);
-      } else if (key.startsWith('on') && typeof value === 'function') {
+      } else if (key.startsWith("on") && typeof value === "function") {
         // Event handlers: onClick -> click
         const eventName = key.substring(2).toLowerCase();
         element.addEventListener(eventName, value);
-      } else if (typeof value === 'boolean') {
+      } else if (typeof value === "boolean") {
         if (value) {
-          element.setAttribute(key, '');
+          element.setAttribute(key, "");
         }
       } else if (value != null) {
         element.setAttribute(key, String(value));
@@ -76,7 +76,7 @@ function appendChildren(parent: Node, children: JSXChild[]): void {
       return;
     }
 
-    if (typeof child === 'string' || typeof child === 'number') {
+    if (typeof child === "string" || typeof child === "number") {
       parent.appendChild(document.createTextNode(String(child)));
     } else if (child instanceof Node) {
       parent.appendChild(child);
