@@ -20,7 +20,8 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/embla.js"
-    }
+    },
+    "./jsx": "./dist/jsx.d.ts"
   },
   "files": [
     "dist",

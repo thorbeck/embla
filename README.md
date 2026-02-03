@@ -34,7 +34,13 @@ Or for local development using npm workspaces (see below).
 
 ### Basic Setup
 
-1. Configure TypeScript for JSX:
+1. Install embla:
+
+```bash
+npm install github:thorbeck/embla
+```
+
+2. Configure TypeScript for JSX in your `tsconfig.json`:
 
 ```json
 {
@@ -46,11 +52,13 @@ Or for local development using npm workspaces (see below).
 }
 ```
 
-2. Import Embla's JSX factory:
+3. Import embla in your `.tsx` files:
 
 ```typescript
 import { h, Fragment } from 'embla';
 ```
+
+**That's it!** The JSX type definitions (`JSX.IntrinsicElements`, etc.) are automatically included via the `/// <reference path="./jsx.d.ts" />` in embla's `index.d.ts`, so TypeScript will understand your JSX/TSX syntax without any additional configuration or file copying.
 
 ### Creating a Web Component
 
