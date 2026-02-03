@@ -1,0 +1,9 @@
+/// <reference path="./jsx.d.ts" />
+
+/**
+ * Embla - Functional web component library
+ * Export JSX factory and type definitions for building native web components
+ */
+
+export { h, Fragment } from './jsx-factory';
+export type { JSXChild, JSXChildren } from './jsx-factory';

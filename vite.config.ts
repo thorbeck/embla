@@ -1,0 +1,44 @@
+import { defineConfig } from 'vite';
+import dts from 'vite-plugin-dts';
+import { resolve } from 'path';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+
+export default defineConfig({
+  build: {
+    lib: {
+      entry: resolve(__dirname, 'src/index.ts'),
+      name: 'Embla',
+      fileName: 'embla',
+      formats: ['es'],
+    },
+    rollupOptions: {
+      // Externalize deps that shouldn't be bundled
+      external: [],
+    },
+    outDir: 'dist',
+    emptyOutDir: true,
+  },
+  plugins: [
+    dts({
+      include: ['src/**/*.ts', 'src/**/*.d.ts'],
+      outDir: 'dist',
+      staticImport: true,
+      insertTypesEntry: true,
+      rollupTypes: true,
+      afterBuild: () => {
+        // Copy jsx.d.ts to dist manually since global declarations don't roll up
+        mkdirSync('dist', { recursive: true });
+        copyFileSync('src/jsx.d.ts', 'dist/jsx.d.ts');
+        
+        // Copy reset.css to dist for distribution
+        copyFileSync('src/reset.css', 'dist/reset.css');
+        
+        // Add reference to jsx.d.ts in index.d.ts
+        const indexPath = 'dist/index.d.ts';
+        const indexContent = readFileSync(indexPath, 'utf-8');
+        const updatedContent = `/// <reference path="./jsx.d.ts" />\n\n${indexContent}`;
+        writeFileSync(indexPath, updatedContent, 'utf-8');
+      },
+    }),
+  ],
+});
