@@ -30,6 +30,9 @@ export default defineConfig({
         mkdirSync('dist', { recursive: true });
         copyFileSync('src/jsx.d.ts', 'dist/jsx.d.ts');
         
+        // Copy reset.css to dist for distribution
+        copyFileSync('src/reset.css', 'dist/reset.css');
+        
         // Add reference to jsx.d.ts in index.d.ts
         const indexPath = 'dist/index.d.ts';
         const indexContent = readFileSync(indexPath, 'utf-8');
