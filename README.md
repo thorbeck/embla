@@ -1,3 +1,193 @@
-## embla
+# Embla
 
-A design system using web components.
+Functional web component library for building native web components with TypeScript and JSX.
+
+## Philosophy
+
+Embla is **purely functional** - it provides the foundation for building web components without any styling or visual opinions. It's not a design system or UI library; it's a toolkit for creating standards-based web components.
+
+### What Embla Provides
+
+- ✅ Custom JSX factory (`h`, `Fragment`) for TSX syntax
+- ✅ TypeScript type definitions for JSX elements
+- ✅ Zero runtime dependencies
+- ✅ Example component pattern
+
+### What Embla Does NOT Provide
+
+- ❌ CSS or styling (handled by consuming projects)
+- ❌ Pre-built UI components
+- ❌ Design tokens or themes
+- ❌ Framework abstractions
+
+## Installation
+
+This library is GitHub-only and not published to npm. Install via GitHub:
+
+```bash
+npm install github:thorbeck/embla
+```
+
+Or for local development using npm workspaces (see below).
+
+## Usage
+
+### Basic Setup
+
+1. Configure TypeScript for JSX:
+
+```json
+{
+  "compilerOptions": {
+    "jsx": "react",
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment"
+  }
+}
+```
+
+2. Import Embla's JSX factory:
+
+```typescript
+import { h, Fragment } from 'embla';
+```
+
+### Creating a Web Component
+
+```typescript
+import { h } from 'embla';
+import styles from './my-component.module.css?inline';
+
+// Create stylesheet once, shared across all instances
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(styles);
+
+export class MyComponent extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' });
+  }
+
+  connectedCallback() {
+    this.render();
+  }
+
+  render() {
+    if (!this.shadowRoot) return;
+
+    const title = this.getAttribute('title') || 'Default Title';
+
+    // Clear shadow root
+    this.shadowRoot.innerHTML = '';
+
+    // Adopt shared stylesheet
+    this.shadowRoot.adoptedStyleSheets = [sheet];
+
+    // Render with TSX
+    const content = (
+      <div className="my-component">
+        <h2>{title}</h2>
+        <slot></slot>
+      </div>
+    );
+
+    this.shadowRoot.appendChild(content);
+  }
+
+  static get observedAttributes() {
+    return ['title'];
+  }
+
+  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+    if (oldValue !== newValue) {
+      this.render();
+    }
+  }
+}
+
+customElements.define('my-component', MyComponent);
+```
+
+### Styling Components
+
+Embla doesn't include CSS. Use CSS Modules with Vite's `?inline` suffix and Constructable Stylesheets:
+
+```css
+/* my-component.module.css */
+.my-component {
+  display: block;
+  padding: 1rem;
+}
+
+.my-component h2 {
+  color: var(--primary-color, #333);
+}
+```
+
+```typescript
+import styles from './my-component.module.css?inline';
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(styles);
+
+// In render():
+this.shadowRoot.adoptedStyleSheets = [sheet];
+```
+
+## Local Development with npm Workspaces
+
+For local development where changes in Embla immediately reflect in consuming projects:
+
+1. Create a workspace root `package.json`:
+
+```json
+{
+  "private": true,
+  "workspaces": ["embla", "your-project"]
+}
+```
+
+2. Install dependencies at workspace root:
+
+```bash
+npm install
+```
+
+3. Add Embla as a dependency in your project:
+
+```json
+{
+  "dependencies": {
+    "embla": "*"
+  }
+}
+```
+
+4. Build Embla in watch mode:
+
+```bash
+cd embla
+npm run dev
+```
+
+Changes in Embla will automatically rebuild and be available in your consuming project.
+
+## Architecture
+
+- **Target:** ES2020, modern browsers only (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
+- **Module Format:** ESM only
+- **Build Tool:** Vite 7.x
+- **TypeScript:** 5.9+ with strict mode
+- **No polyfills** or legacy browser support
+
+## Browser Support
+
+Modern browsers only - uses native Web Components APIs without fallbacks:
+- Custom Elements v1
+- Shadow DOM v1
+- Constructable Stylesheets
+- ES2020+ features
+
+## License
+
+ISC
