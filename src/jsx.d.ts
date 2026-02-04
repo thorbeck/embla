@@ -38,6 +38,11 @@ declare global {
       aside: HTMLAttributes;
       style: HTMLAttributes;
       slot: HTMLAttributes;
+      
+      // Router components
+      'embla-router': RouterHTMLAttributes;
+      'embla-route': RouteHTMLAttributes;
+      'embla-link': LinkHTMLAttributes;
     }
 
     interface ElementChildrenAttribute {
@@ -101,6 +106,24 @@ declare global {
       width?: number | string;
       height?: number | string;
       loading?: 'lazy' | 'eager';
+    }
+
+    // Router component attributes
+    interface RouterHTMLAttributes extends HTMLAttributes {
+      // embla-router has no special attributes
+    }
+
+    interface RouteHTMLAttributes extends HTMLAttributes {
+      path?: string;
+      component?: string;
+      title?: string;
+      base?: boolean;
+      notfound?: boolean;
+    }
+
+    interface LinkHTMLAttributes extends HTMLAttributes {
+      href?: string;
+      replace?: boolean;
     }
   }
 }

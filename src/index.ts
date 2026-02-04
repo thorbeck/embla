@@ -7,3 +7,9 @@
 
 export { h, Fragment } from './jsx-factory';
 export type { JSXChild, JSXChildren } from './jsx-factory';
+
+// Router components
+export { EmblaRouter } from './router/router';
+export { EmblaRoute } from './router/route';
+export { EmblaLink } from './router/link';
+export type { RouteParams, RouteContext, RouteConfig } from './router/router';
