@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Embla Examples</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fafafa;
+      min-height: 100vh;
+    }
+
+    .examples-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .examples-header h1 {
+      max-width: 1200px;
+      margin: 0 auto;
+      font-size: 2rem;
+    }
+
+    .examples-header p {
+      max-width: 1200px;
+      margin: 0.5rem auto 0;
+      opacity: 0.9;
+    }
+
+    .demo-section {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    .demo-section h2 {
+      color: #333;
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+    }
+
+    .demo-section p {
+      color: #666;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      margin: 3rem 0;
+      border-radius: 1px;
+    }
+
+    /* Basic Component Demo */
+    basic-component {
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    /* Router Container */
+    embla-router {
+      display: block;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      min-height: 400px;
+    }
+
+    /* Make embla-link look like a link in light DOM */
+    embla-link {
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    embla-link:hover {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <header class="examples-header">
+    <h1>🚀 Embla Examples</h1>
+    <p>Interactive demonstrations of Embla's web component and routing features</p>
+  </header>
+
+  <main>
+    <!-- Basic Component Example -->
+    <section class="demo-section">
+      <h2>Basic Component with CSS Modules</h2>
+      <p>
+        This demonstrates a simple web component using Shadow DOM, JSX rendering,
+        and CSS Modules with Constructable Stylesheets. Try changing the attributes
+        in the browser DevTools to see reactive updates.
+      </p>
+      <basic-component 
+        title="CSS Module Demo" 
+        description="This component uses CSS Modules imported with the ?inline suffix and Constructable Stylesheets for styling.">
+        <p><strong>Slotted content:</strong> This content is projected via a &lt;slot&gt; element.</p>
+      </basic-component>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Router Examples -->
+    <section class="demo-section">
+      <h2>Router Examples</h2>
+      <p>
+        The examples below demonstrate client-side routing with the Embla router.
+        Navigation happens without page reloads, and the browser's back/forward
+        buttons work correctly. Route parameters (like article IDs) are automatically
+        extracted and passed as attributes to components.
+      </p>
+
+      <embla-router>
+        <!-- Define routes -->
+        <embla-route 
+          path="/" 
+          component="example-home" 
+          title="Home - Embla Examples"
+          base>
+        </embla-route>
+
+        <embla-route 
+          path="/articles" 
+          component="example-list" 
+          title="Articles - Embla Examples">
+        </embla-route>
+
+        <embla-route 
+          path="/article/:id" 
+          component="example-article" 
+          title="Article - Embla Examples">
+        </embla-route>
+
+        <embla-route 
+          component="example-notfound" 
+          title="404 - Embla Examples"
+          notfound>
+        </embla-route>
+      </embla-router>
+    </section>
+  </main>
+
+  <!-- Import all example components -->
+  <script type="module">
+    // Import router components
+    import './src/router/router';
+    import './src/router/route';
+    import './src/router/link';
+
+    // Import basic component example
+    import './src/examples/basic-component/basic-component';
+
+    // Import router examples
+    import './src/examples/router-examples/example-home';
+    import './src/examples/router-examples/example-list';
+    import './src/examples/router-examples/example-article';
+    import './src/examples/router-examples/example-notfound';
+  </script>
+</body>
+</html>
