@@ -1,11 +1,8 @@
 {
 	"folders": [
-		{
-			"path": "."
-		},
-		{
-			"path": "../embla-test"
-		}
-	],
+    {
+      "path": "."
+    }
+  ],
   "settings": {}
 }

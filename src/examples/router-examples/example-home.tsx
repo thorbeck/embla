@@ -1,5 +1,4 @@
 import { h } from '../../jsx-factory';
-import { EmblaLink } from '../../router/link';
 
 /**
  * Example home page component for router demonstration

@@ -1,5 +1,4 @@
 import { h } from '../../jsx-factory';
-import { EmblaLink } from '../../router/link';
 
 /**
  * Example 404 Not Found page component

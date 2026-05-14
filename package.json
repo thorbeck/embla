@@ -1,7 +1,15 @@
 {
-  "name": "embla",
+  "name": "@thorbeck/embla",
   "version": "0.1.0",
   "description": "Functional web component library - JSX factory and utilities for building native web components",
+  "keywords": [
+    "web-components",
+    "custom-elements",
+    "jsx",
+    "tsx",
+    "shadow-dom",
+    "typescript"
+  ],
   "homepage": "https://github.com/thorbeck/embla#readme",
   "bugs": {
     "url": "https://github.com/thorbeck/embla/issues"
@@ -24,15 +32,23 @@
     "./jsx": "./dist/jsx.d.ts",
     "./reset.css": "./dist/reset.css"
   },
+  "sideEffects": false,
   "files": [
     "dist",
-    "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "dev": "vite build --watch",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
   },
   "devDependencies": {
     "@types/node": "^25.1.0",
