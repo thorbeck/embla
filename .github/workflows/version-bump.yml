@@ -33,7 +33,8 @@ jobs:
         run: npm ci
 
       - name: Bump patch version
-        run: npm version patch -m "chore(release): v%s"
+        run: |
+          npm version patch -m "chore(release): v%s"
 
       - name: Push version bump and tag
         run: git push --follow-tags
