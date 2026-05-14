@@ -22,13 +22,9 @@ Embla is **purely functional** - it provides the foundation for building web com
 
 ## Installation
 
-This library is GitHub-only and not published to npm. Install via GitHub:
-
 ```bash
-npm install github:thorbeck/embla
+npm install @thorbeck/embla
 ```
-
-Or for local development using npm workspaces (see below).
 
 ## Usage
 
@@ -37,7 +33,7 @@ Or for local development using npm workspaces (see below).
 1. Install embla:
 
 ```bash
-npm install github:thorbeck/embla
+npm install @thorbeck/embla
 ```
 
 2. Configure TypeScript for JSX in your `tsconfig.json`:
@@ -55,7 +51,7 @@ npm install github:thorbeck/embla
 3. Import embla in your `.tsx` files:
 
 ```typescript
-import { h, Fragment } from 'embla';
+import { h, Fragment } from '@thorbeck/embla';
 ```
 
 **That's it!** The JSX type definitions (`JSX.IntrinsicElements`, etc.) are automatically included via the `/// <reference path="./jsx.d.ts" />` in embla's `index.d.ts`, so TypeScript will understand your JSX/TSX syntax without any additional configuration or file copying.
@@ -63,7 +59,7 @@ import { h, Fragment } from 'embla';
 ### Creating a Web Component
 
 ```typescript
-import { h } from 'embla';
+import { h } from '@thorbeck/embla';
 import styles from './my-component.module.css?inline';
 
 // Create stylesheet once, shared across all instances
@@ -166,7 +162,7 @@ npm install
 ```json
 {
   "dependencies": {
-    "embla": "*"
+    "@thorbeck/embla": "*"
   }
 }
 ```
@@ -195,6 +191,19 @@ Modern browsers only - uses native Web Components APIs without fallbacks:
 - Shadow DOM v1
 - Constructable Stylesheets
 - ES2020+ features
+
+## Releasing
+
+Patch versions are bumped automatically when changes to `src/**` are pushed to `main`. No manual steps needed.
+
+For **minor** or **major** releases, run locally and push:
+
+```bash
+npm version minor -m "chore(release): v%s"   # or: major
+git push origin main --follow-tags
+```
+
+The tag push triggers the publish workflow which builds and publishes to npm.
 
 ## License
 
