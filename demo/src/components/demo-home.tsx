@@ -1,4 +1,8 @@
 import { h, Fragment } from '@thorbeck/embla';
+import styles from './demo-home.module.css?inline';
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(styles);
 
 export class DemoHome extends HTMLElement {
   constructor() {
@@ -14,31 +18,32 @@ export class DemoHome extends HTMLElement {
     if (!this.shadowRoot) return;
 
     this.shadowRoot.innerHTML = '';
+    this.shadowRoot.adoptedStyleSheets = [sheet];
 
     this.shadowRoot.appendChild(
-      <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ marginBottom: '0.5rem' }}>@thorbeck/embla Demo</h1>
-        <p style={{ color: '#666', marginBottom: '2.5rem' }}>
+      <div className="container">
+        <h1 className="title">@thorbeck/embla Demo</h1>
+        <p className="subtitle">
           Testing the embla package: JSX factory, Shadow DOM, Constructable Stylesheets, and Router.
         </p>
 
-        <section style={{ marginBottom: '3rem' }}>
-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid #e0e0e0', paddingBottom: '0.5rem' }}>
+        <section className="section">
+          <h2 className="section-title">
             Basic Component — h(), Fragment, Shadow DOM
           </h2>
           <demo-basic
             title="Hello from @thorbeck/embla"
             description="Rendered via the h() JSX factory into Shadow DOM, styled with a Constructable Stylesheet."
           >
-            <p style={{ color: '#667eea', fontStyle: 'italic' }}>Slotted light-DOM content works ✓</p>
+            <p className="slotted-text">Slotted light-DOM content works ✓</p>
           </demo-basic>
         </section>
 
         <section>
-          <h2 style={{ marginBottom: '1rem', borderBottom: '1px solid #e0e0e0', paddingBottom: '0.5rem' }}>
+          <h2 className="section-title">
             Router — EmblaRouter, EmblaRoute, EmblaLink
           </h2>
-          <nav style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <nav className="nav">
             <embla-link href="/articles">View article list →</embla-link>
             <embla-link href="/article/getting-started">Open article: getting-started →</embla-link>
             <embla-link href="/article/shadow-dom">Open article: shadow-dom →</embla-link>

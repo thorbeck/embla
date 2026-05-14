@@ -1,4 +1,8 @@
 import { h, Fragment } from '@thorbeck/embla';
+import styles from './demo-list.module.css?inline';
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(styles);
 
 const articles = [
   { id: 'getting-started', title: 'Getting Started with Embla' },
@@ -21,23 +25,19 @@ export class DemoList extends HTMLElement {
     if (!this.shadowRoot) return;
 
     this.shadowRoot.innerHTML = '';
+    this.shadowRoot.adoptedStyleSheets = [sheet];
 
     this.shadowRoot.appendChild(
-      <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
-        <nav style={{ marginBottom: '1.5rem' }}>
+      <div className="container">
+        <nav className="nav">
           <embla-link href="/">← Home</embla-link>
         </nav>
 
-        <h1 style={{ marginBottom: '1.5rem' }}>Articles</h1>
+        <h1 className="title">Articles</h1>
 
-        <ul style={{ listStyle: 'none', padding: '0', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+        <ul className="list">
           {articles.map(article => (
-            <li style={{
-              padding: '1rem',
-              border: '1px solid #e0e0e0',
-              borderRadius: '6px',
-              background: '#fff',
-            }}>
+            <li className="item">
               <embla-link href={`/article/${article.id}`}>{article.title} →</embla-link>
             </li>
           ))}

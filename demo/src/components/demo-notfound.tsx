@@ -1,4 +1,8 @@
 import { h, Fragment } from '@thorbeck/embla';
+import styles from './demo-notfound.module.css?inline';
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(styles);
 
 export class DemoNotFound extends HTMLElement {
   constructor() {
@@ -14,12 +18,13 @@ export class DemoNotFound extends HTMLElement {
     if (!this.shadowRoot) return;
 
     this.shadowRoot.innerHTML = '';
+    this.shadowRoot.adoptedStyleSheets = [sheet];
 
     this.shadowRoot.appendChild(
-      <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-        <p style={{ fontSize: '5rem', margin: '2rem 0 0.5rem', lineHeight: '1' }}>404</p>
-        <h1 style={{ color: '#666', marginBottom: '1rem' }}>Page Not Found</h1>
-        <p style={{ color: '#888', marginBottom: '2rem' }}>
+      <div className="container">
+        <p className="code">404</p>
+        <h1 className="title">Page Not Found</h1>
+        <p className="text">
           The notfound route caught this unmatched path: <code>{window.location.pathname}</code>
         </p>
         <embla-link href="/">← Go Home</embla-link>

@@ -1,4 +1,8 @@
 import { h, Fragment } from '@thorbeck/embla';
+import styles from './demo-article.module.css?inline';
+
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(styles);
 
 export class DemoArticle extends HTMLElement {
   constructor() {
@@ -16,22 +20,23 @@ export class DemoArticle extends HTMLElement {
     const id = this.getAttribute('id') ?? 'unknown';
 
     this.shadowRoot.innerHTML = '';
+    this.shadowRoot.adoptedStyleSheets = [sheet];
 
     this.shadowRoot.appendChild(
-      <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
-        <nav style={{ marginBottom: '1.5rem' }}>
+      <div className="container">
+        <nav className="nav">
           <embla-link href="/articles">← Articles</embla-link>
         </nav>
 
-        <h1 style={{ marginBottom: '1rem' }}>Article: {id}</h1>
-        <p style={{ color: '#555', lineHeight: '1.6' }}>
+        <h1 className="title">Article: {id}</h1>
+        <p className="text">
           Route param <code>:id</code> was extracted by EmblaRouter and passed to this component
           as the <code>id</code> attribute. Current value: <strong>{id}</strong>.
         </p>
-        <p style={{ color: '#555', lineHeight: '1.6', marginTop: '1rem' }}>
+        <p className="text">
           Navigate to another article to see <code>attributeChangedCallback</code> trigger a re-render:
         </p>
-        <nav style={{ marginTop: '1rem', display: 'flex', gap: '1rem' }}>
+        <nav className="article-nav">
           <embla-link href="/article/getting-started">getting-started</embla-link>
           <embla-link href="/article/jsx-factory">jsx-factory</embla-link>
           <embla-link href="/article/shadow-dom">shadow-dom</embla-link>
