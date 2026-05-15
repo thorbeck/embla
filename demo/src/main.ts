@@ -1,5 +1,4 @@
 import { EmblaRouter, EmblaRoute, EmblaLink } from '@thorbeck/embla';
-import { DemoApp } from './components/demo-app';
 import { DemoBasic } from './components/demo-basic';
 import { DemoHome } from './components/demo-home';
 import { DemoList } from './components/demo-list';
@@ -14,7 +13,6 @@ if (!customElements.get('embla-route')) customElements.define('embla-route', Emb
 if (!customElements.get('embla-link')) customElements.define('embla-link', EmblaLink);
 
 // Register demo custom elements
-customElements.define('demo-app', DemoApp);
 customElements.define('demo-basic', DemoBasic);
 customElements.define('demo-home', DemoHome);
 customElements.define('demo-list', DemoList);
