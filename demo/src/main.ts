@@ -20,9 +20,3 @@ customElements.define('demo-home', DemoHome);
 customElements.define('demo-list', DemoList);
 customElements.define('demo-article', DemoArticle);
 customElements.define('demo-notfound', DemoNotFound);
-
-// Mount
-const root = document.getElementById('app');
-if (root) {
-  root.innerHTML = '<demo-app></demo-app>';
-}

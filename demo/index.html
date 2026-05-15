@@ -5,13 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Embla Demo</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; }
-    demo-app { display: block; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    demo-app {
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <div id="app"></div>
+  <main>
+    <demo-app></demo-app>
+  </main>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
