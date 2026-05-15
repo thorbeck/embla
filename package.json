@@ -42,6 +42,7 @@
     "dev": "vite build --watch",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "test": "npm run build && npm run test --workspace=demo",
     "prepublishOnly": "npm run build",
     "release:minor": "npm version minor -m \"chore(release): v%s\" && git push origin main --follow-tags",
     "release:major": "npm version major -m \"chore(release): v%s\" && git push origin main --follow-tags"
