@@ -5,13 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Embla Demo</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; }
-    demo-app { display: block; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    embla-router {
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <div id="app"></div>
+  <main>
+    <embla-router>
+      <embla-route path="/" component="demo-home" title="Embla Demo"></embla-route>
+      <embla-route path="/articles" component="demo-list" title="Embla Demo — Articles"></embla-route>
+      <embla-route path="/article/:id" component="demo-article" title="Embla Demo — Article"></embla-route>
+      <embla-route notfound component="demo-notfound" title="404 — Not Found"></embla-route>
+    </embla-router>
+  </main>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
