@@ -20,7 +20,7 @@ export default defineConfig({
   },
   plugins: [
     dts({
-      include: ['src/**/*.ts', 'src/**/*.d.ts'],
+      include: ['src/**/*.ts', 'src/**/*.tsx', 'src/**/*.d.ts'],
       outDir: 'dist',
       staticImport: true,
       insertTypesEntry: true,
