@@ -138,6 +138,160 @@ sheet.replaceSync(styles);
 this.shadowRoot.adoptedStyleSheets = [sheet];
 ```
 
+## Router
+
+A lightweight, framework-agnostic client-side router built with web components and shadow DOM.
+
+### Features
+
+- **History API Routing** — Clean URLs without hashbangs (`/about` instead of `#/about`)
+- **Dynamic Route Parameters** — Patterns like `/article/:id`
+- **Shadow DOM Encapsulation** — Follows Embla's strict shadow DOM approach
+- **Declarative API** — Define routes with HTML elements
+- **SPA Navigation** — Client-side routing without page reloads
+- **Static Site Friendly** — Works with GitHub Pages and other static hosts
+
+### Components
+
+#### `<embla-router>`
+
+The main router container. All `<embla-route>` elements go inside it.
+
+**Events:**
+- `route-change` — Fired when the route changes
+  ```typescript
+  router.addEventListener('route-change', (event: CustomEvent) => {
+    console.log('New path:', event.detail.path);
+    console.log('Params:', event.detail.params);
+  });
+  ```
+
+#### `<embla-route>`
+
+Defines a route configuration. Must be a child of `<embla-router>`.
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `path` | string | URL pattern, e.g. `/about` or `/article/:id` |
+| `component` | string | Custom element tag name to render |
+| `title` | string | Document title to set when active |
+| `notfound` | boolean | Mark as the 404 fallback route |
+
+#### `<embla-link>`
+
+A navigation link that uses client-side routing (no page reload).
+
+| Attribute | Type | Description |
+|-----------|------|-------------|
+| `href` | string | Path to navigate to |
+| `replace` | boolean | Use `replaceState` instead of `pushState` |
+
+### Demo
+
+See [demo/index.html](demo/index.html) and [demo/src/main.ts](demo/src/main.ts) for a complete working setup, including:
+
+- [demo/src/components/demo-home.tsx](demo/src/components/demo-home.tsx) — Home page with `<embla-link>` navigation
+- [demo/src/components/demo-list.tsx](demo/src/components/demo-list.tsx) — Article list page
+- [demo/src/components/demo-article.tsx](demo/src/components/demo-article.tsx) — Dynamic route with `:id` parameter
+- [demo/src/components/demo-notfound.tsx](demo/src/components/demo-notfound.tsx) — 404 fallback
+
+### Route Patterns
+
+```html
+<!-- Static route -->
+<embla-route path="/about" component="page-about" title="About"></embla-route>
+
+<!-- Dynamic segment — param passed to component as attribute -->
+<embla-route path="/article/:id" component="page-article" title="Article"></embla-route>
+
+<!-- 404 fallback -->
+<embla-route component="page-notfound" title="Not Found" notfound></embla-route>
+```
+
+Dynamic parameters are passed to the rendered component as attributes:
+
+```typescript
+// URL: /article/123  →  <page-article id="123"></page-article>
+class PageArticle extends HTMLElement {
+  static get observedAttributes() { return ['id']; }
+
+  attributeChangedCallback(_name: string, oldValue: string, newValue: string) {
+    if (oldValue !== newValue) this.render();
+  }
+}
+```
+
+See [demo/src/components/demo-article.tsx](demo/src/components/demo-article.tsx) for a full example.
+
+### Programmatic Navigation
+
+```typescript
+window.dispatchEvent(
+  new CustomEvent('embla:navigate', {
+    detail: { path: '/about', replace: false },
+    bubbles: true,
+    composed: true
+  })
+);
+
+// Or via the router element directly:
+const router = document.querySelector('embla-router');
+router.navigate('/about');
+router.navigate('/article/123');
+router.navigate('/home', true); // true = replaceState
+```
+
+### GitHub Pages Setup
+
+GitHub Pages redirects unknown paths to `404.html`. Add a `404.html` that preserves the path:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <script>
+    const segments = window.location.pathname.slice(1).split('/').filter(Boolean);
+    const redirect = segments.length ? '/?p=/' + segments.join('/') : '/';
+    window.location.replace(window.location.origin + redirect + window.location.search + window.location.hash);
+  </script>
+</head>
+<body></body>
+</html>
+```
+
+Then restore the path in `index.html` `<head>`:
+
+```html
+<script>
+  (function() {
+    const q = window.location.search;
+    if (q.startsWith('?p=')) window.history.replaceState({}, '', q.slice(3) + window.location.hash);
+  })();
+</script>
+```
+
+### TypeScript Types
+
+```typescript
+import type { RouteParams, RouteContext, RouteConfig } from '@thorbeck/embla';
+```
+
+JSX types for router components are included automatically:
+
+```tsx
+<embla-router>
+  <embla-route path="/test" component="page-test" title="Test" />
+  <embla-link href="/test">Go to Test</embla-link>
+</embla-router>
+```
+
+### Limitations
+
+- No nested routing
+- No route guards (beforeEnter/beforeLeave)
+- No lazy-loaded components — all must be registered upfront
+- Modern browsers only
+
 ## Local Development with npm Workspaces
 
 For local development where changes in Embla immediately reflect in consuming projects:
