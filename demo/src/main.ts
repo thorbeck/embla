@@ -1,24 +1,21 @@
-import { EmblaRouter, EmblaRoute, EmblaLink, EmblaButton } from '@thorbeck/embla';
+import { EmblaRouter, EmblaRoute, EmblaLink, EmblaButton, embla } from '@thorbeck/embla';
 import { DemoBasic } from './components/demo-basic';
 import { DemoHome } from './components/demo-home';
 import { DemoList } from './components/demo-list';
 import { DemoArticle } from './components/demo-article';
-import { DemoNotFound } from './components/demo-notfound';
+import { DemoNotFound } from './components/demo-not-found';
 import { DemoButton } from './components/demo-button';
 
-// Explicitly register router elements so the registrations survive tree-shaking
-// (the library's self-registration is a module-level side effect that may be
-// stripped when @thorbeck/embla has "sideEffects": false in its package.json).
-if (!customElements.get('embla-router')) customElements.define('embla-router', EmblaRouter);
-if (!customElements.get('embla-route')) customElements.define('embla-route', EmblaRoute);
-if (!customElements.get('embla-link')) customElements.define('embla-link', EmblaLink);
+// Register all custom elements (embla.register is idempotent — safe to call
+// even for elements that self-register as module-level side effects).
+embla.register(EmblaRouter);
+embla.register(EmblaRoute);
+embla.register(EmblaLink);
+embla.register(EmblaButton);
 
-if (!customElements.get('embla-button')) customElements.define('embla-button', EmblaButton);
-
-// Register demo custom elements
-customElements.define('demo-basic', DemoBasic);
-customElements.define('demo-home', DemoHome);
-customElements.define('demo-list', DemoList);
-customElements.define('demo-article', DemoArticle);
-customElements.define('demo-notfound', DemoNotFound);
-customElements.define('demo-button', DemoButton);
+embla.register(DemoBasic);
+embla.register(DemoHome);
+embla.register(DemoList);
+embla.register(DemoArticle);
+embla.register(DemoNotFound);
+embla.register(DemoButton);
