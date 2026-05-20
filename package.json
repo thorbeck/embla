@@ -47,8 +47,7 @@
     "prepublishOnly": "npm run build",
     "release:patch": "npm version patch --no-git-tag-version",
     "release:minor": "npm version minor --no-git-tag-version",
-    "release:major": "npm version major --no-git-tag-version",
-    "release:tag": "node -e \"const {execSync}=require('child_process');const v=require('./package.json').version;['git checkout main','git pull','git tag v'+v,'git push origin v'+v].forEach(c=>execSync(c,{stdio:'inherit'}))\""
+    "release:major": "npm version major --no-git-tag-version"
   },
   "publishConfig": {
     "access": "public"
