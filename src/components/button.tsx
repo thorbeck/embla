@@ -1,9 +1,6 @@
 import { h } from '../jsx-factory';
-import componentStyles from '../styles/component.css?inline';
+import { componentSheet } from '../styles/component';
 import styles from './button.module.css?inline';
-
-const componentSheet = new CSSStyleSheet();
-componentSheet.replaceSync(componentStyles);
 
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
