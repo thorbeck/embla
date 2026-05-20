@@ -1,5 +1,9 @@
 import { h } from '../jsx-factory';
+import componentStyles from '../styles/component.css?inline';
 import styles from './button.module.css?inline';
+
+const componentSheet = new CSSStyleSheet();
+componentSheet.replaceSync(componentStyles);
 
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
@@ -29,7 +33,7 @@ export class EmblaButton extends HTMLElement {
     const type = (this.getAttribute('type') ?? 'button') as 'button' | 'submit' | 'reset';
 
     this.shadowRoot.innerHTML = '';
-    this.shadowRoot.adoptedStyleSheets = [sheet];
+    this.shadowRoot.adoptedStyleSheets = [componentSheet, sheet];
 
     this.shadowRoot.appendChild(
       <button type={type} disabled={disabled}>

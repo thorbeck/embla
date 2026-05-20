@@ -1,0 +1,28 @@
+/* Base styles for Embla shadow DOM components.
+   Shadow DOM does not inherit document-level resets for non-inherited
+   CSS properties, so these need to be set explicitly in every shadow root. */
+
+/* box-sizing doesn't cross shadow boundaries */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Form elements don't inherit font in all browsers */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Media elements: block-level and constrained to their container */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}

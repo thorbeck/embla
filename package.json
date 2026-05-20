@@ -30,7 +30,8 @@
       "import": "./dist/embla.js"
     },
     "./jsx": "./dist/jsx.d.ts",
-    "./reset.css": "./dist/reset.css"
+    "./reset.css": "./dist/reset.css",
+    "./component.css": "./dist/component.css"
   },
   "sideEffects": false,
   "files": [
