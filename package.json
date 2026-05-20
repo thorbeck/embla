@@ -45,8 +45,10 @@
     "preview": "vite preview",
     "test": "npm run build && npm run test --workspace=demo",
     "prepublishOnly": "npm run build",
-    "release:minor": "npm version minor -m \"chore(release): v%s\" && git push origin main --follow-tags",
-    "release:major": "npm version major -m \"chore(release): v%s\" && git push origin main --follow-tags"
+    "release:patch": "npm version patch --no-git-tag-version",
+    "release:minor": "npm version minor --no-git-tag-version",
+    "release:major": "npm version major --no-git-tag-version",
+    "release:tag": "node -e \"const {execSync}=require('child_process');const v=require('./package.json').version;['git checkout main','git pull','git tag v'+v,'git push origin v'+v].forEach(c=>execSync(c,{stdio:'inherit'}))\""
   },
   "publishConfig": {
     "access": "public"
