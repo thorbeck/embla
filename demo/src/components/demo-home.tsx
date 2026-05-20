@@ -50,6 +50,15 @@ export class DemoHome extends HTMLElement {
             <embla-link href="/this-does-not-exist">Trigger 404 →</embla-link>
           </nav>
         </section>
+
+        <section className="section">
+          <h2 className="section-title">
+            UI Components — EmblaButton
+          </h2>
+          <nav className="nav">
+            <embla-link href="/button">View button demo →</embla-link>
+          </nav>
+        </section>
       </div>
     );
   }

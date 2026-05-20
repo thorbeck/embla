@@ -13,3 +13,9 @@ export { EmblaRouter } from './router/router';
 export { EmblaRoute } from './router/route';
 export { EmblaLink } from './router/link';
 export type { RouteParams, RouteContext, RouteConfig } from './router/router';
+
+// UI components
+export { EmblaButton } from './components/button';
+
+// Utilities
+export { embla } from './embla';

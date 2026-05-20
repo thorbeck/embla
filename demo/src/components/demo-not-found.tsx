@@ -1,5 +1,5 @@
 import { h, Fragment } from '@thorbeck/embla';
-import styles from './demo-notfound.module.css?inline';
+import styles from './demo-not-found.module.css?inline';
 
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
