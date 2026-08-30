@@ -4,6 +4,10 @@ import { resolve } from 'path';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 
 export default defineConfig({
+  // embla.register() derives tag names from ctor.name, so names must survive minification
+  esbuild: {
+    keepNames: true,
+  },
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),

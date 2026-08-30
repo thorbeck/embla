@@ -10,7 +10,7 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@thorbeck/embla": "file:.."
+    "@thorbeck/embla": "*"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
