@@ -1,3 +1,4 @@
+import '@thorbeck/embla/reset.css';
 import { EmblaRouter, EmblaRoute, EmblaLink, EmblaButton, embla } from '@thorbeck/embla';
 import { DemoBasic } from './components/demo-basic';
 import { DemoHome } from './components/demo-home';
