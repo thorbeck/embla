@@ -186,14 +186,9 @@ A navigation link that uses client-side routing (no page reload).
 | `href` | string | Path to navigate to |
 | `replace` | boolean | Use `replaceState` instead of `pushState` |
 
-### Demo
+### Storybook Router Examples
 
-See [demo/index.html](demo/index.html) and [demo/src/main.ts](demo/src/main.ts) for a complete working setup, including:
-
-- [demo/src/components/demo-home.tsx](demo/src/components/demo-home.tsx) — Home page with `<embla-link>` navigation
-- [demo/src/components/demo-list.tsx](demo/src/components/demo-list.tsx) — Article list page
-- [demo/src/components/demo-article.tsx](demo/src/components/demo-article.tsx) — Dynamic route with `:id` parameter
-- [demo/src/components/demo-notfound.tsx](demo/src/components/demo-notfound.tsx) — 404 fallback
+Router usage examples and interactive scenarios are available in [stories/router.stories.ts](stories/router.stories.ts).
 
 ### Route Patterns
 
@@ -221,7 +216,7 @@ class PageArticle extends HTMLElement {
 }
 ```
 
-See [demo/src/components/demo-article.tsx](demo/src/components/demo-article.tsx) for a full example.
+See [stories/router.stories.ts](stories/router.stories.ts) for a dynamic route example.
 
 ### Programmatic Navigation
 
@@ -329,6 +324,33 @@ npm run dev
 ```
 
 Changes in Embla will automatically rebuild and be available in your consuming project.
+
+## Storybook
+
+Run Storybook locally to develop and preview components:
+
+```bash
+npm run storybook
+```
+
+Create a production Storybook build:
+
+```bash
+npm run build-storybook
+```
+
+Run repository checks in a separate command:
+
+```bash
+npm run test
+```
+
+## Storybook on GitHub Pages
+
+Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.github/workflows/storybook-pages.yml).
+
+- The workflow builds Storybook and publishes `storybook-static` to GitHub Pages.
+- The repository GitHub Pages base path is injected with `STORYBOOK_BASE_PATH=/embla/` during CI builds.
 
 ## Architecture
 
