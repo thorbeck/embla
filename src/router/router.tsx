@@ -187,5 +187,3 @@ export class EmblaRouter extends HTMLElement {
     }));
   }
 }
-
-customElements.define('embla-router', EmblaRouter);

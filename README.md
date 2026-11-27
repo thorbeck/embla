@@ -54,88 +54,67 @@ npm install @thorbeck/embla
 import { h, Fragment } from '@thorbeck/embla';
 ```
 
-**That's it!** The JSX type definitions (`JSX.IntrinsicElements`, etc.) are automatically included via the `/// <reference path="./jsx.d.ts" />` in embla's `index.d.ts`, so TypeScript will understand your JSX/TSX syntax without any additional configuration or file copying.
+The package's declaration entrypoint includes Embla's JSX types automatically.
+For the single supported component lifecycle, attributes, styles, registration,
+Storybook, and portability convention, see
+[COMPONENT_AUTHORING.md](COMPONENT_AUTHORING.md).
 
 ### Creating a Web Component
 
-```typescript
-import { h } from '@thorbeck/embla';
+```tsx
+import { EmblaComponent, h } from '@thorbeck/embla';
 import styles from './my-component.module.css?inline';
 
-// Create stylesheet once, shared across all instances
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
 
-export class MyComponent extends HTMLElement {
+export class MyComponent extends EmblaComponent {
+  static get observedAttributes(): readonly string[] {
+    return ['title'];
+  }
+
   constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
+    super([sheet]);
   }
 
-  connectedCallback() {
-    this.render();
-  }
-
-  render() {
+  protected render(): void {
     if (!this.shadowRoot) return;
 
-    const title = this.getAttribute('title') || 'Default Title';
+    const title = this.getAttribute('title') ?? 'Default Title';
 
-    // Clear shadow root
-    this.shadowRoot.innerHTML = '';
-
-    // Adopt shared stylesheet
-    this.shadowRoot.adoptedStyleSheets = [sheet];
-
-    // Render with TSX
-    const content = (
+    this.shadowRoot.replaceChildren(
       <div className="my-component">
         <h2>{title}</h2>
         <slot></slot>
       </div>
     );
-
-    this.shadowRoot.appendChild(content);
-  }
-
-  static get observedAttributes() {
-    return ['title'];
-  }
-
-  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
-    if (oldValue !== newValue) {
-      this.render();
-    }
   }
 }
+```
 
-customElements.define('my-component', MyComponent);
+Register component classes once in an application entrypoint:
+
+```ts
+import { embla } from '@thorbeck/embla';
+import { MyComponent } from './components/my-component';
+
+embla.register(MyComponent);
 ```
 
 ### Styling Components
 
-Embla doesn't include CSS. Use CSS Modules with Vite's `?inline` suffix and Constructable Stylesheets:
+Embla supplies the lifecycle and stylesheet adoption mechanism; component
+styles belong to the project that owns the component. With Vite, import CSS
+Modules with `?inline`, construct the stylesheet once, and pass it to
+`EmblaComponent` as shown above.
 
-```css
-/* my-component.module.css */
-.my-component {
-  display: block;
-  padding: 1rem;
-}
+### Embla in AI instructions
 
-.my-component h2 {
-  color: var(--primary-color, #333);
-}
-```
+For consistent component generation in consuming repositories, add:
 
-```typescript
-import styles from './my-component.module.css?inline';
-
-const sheet = new CSSStyleSheet();
-sheet.replaceSync(styles);
-
-// In render():
-this.shadowRoot.adoptedStyleSheets = [sheet];
+```md
+Components using Embla must follow
+`node_modules/@thorbeck/embla/COMPONENT_AUTHORING.md`.
 ```
 
 ## Router
@@ -152,6 +131,22 @@ A lightweight, framework-agnostic client-side router built with web components a
 - **Static Site Friendly** — Works with GitHub Pages and other static hosts
 
 ### Components
+
+Router classes follow explicit registration like other Embla components. In
+the application's entrypoint:
+
+```ts
+import {
+  embla,
+  EmblaLink,
+  EmblaRoute,
+  EmblaRouter,
+} from '@thorbeck/embla';
+
+[EmblaRouter, EmblaRoute, EmblaLink].forEach((component) => {
+  embla.register(component);
+});
+```
 
 #### `<embla-router>`
 

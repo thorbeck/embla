@@ -1,26 +1,12 @@
 import { h } from '../jsx-factory';
+import { EmblaComponent } from '../component';
 
-export class EmblaLink extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-  }
-
+export class EmblaLink extends EmblaComponent {
   static get observedAttributes() {
     return ['href', 'replace'];
   }
 
-  connectedCallback() {
-    this.render();
-  }
-
-  attributeChangedCallback(_name: string, oldValue: string, newValue: string) {
-    if (oldValue !== newValue) {
-      this.render();
-    }
-  }
-
-  render() {
+  protected render() {
     const href = this.getAttribute('href') || '/';
 
     if (this.shadowRoot) {
@@ -63,5 +49,3 @@ export class EmblaLink extends HTMLElement {
     );
   };
 }
-
-customElements.define('embla-link', EmblaLink);

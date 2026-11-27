@@ -6,7 +6,8 @@
  */
 
 export { h, Fragment } from './jsx-factory';
-export type { JSXChild, JSXChildren } from './jsx-factory';
+export type { JSXChild, JSXChildren, JSXComponent } from './jsx-factory';
+export { EmblaComponent } from './component';
 
 // Router components
 export { EmblaRouter } from './router/router';
@@ -18,4 +19,4 @@ export type { RouteParams, RouteContext, RouteConfig } from './router/router';
 export { EmblaButton } from './components/button';
 
 // Utilities
-export { embla } from './embla';
+export { embla, toKebabCase } from './embla';

@@ -4,7 +4,11 @@
  */
 
 export type JSXChild = Node | string | number | boolean | null | undefined;
-export type JSXChildren = JSXChild | JSXChild[];
+export type JSXChildren = JSXChild | JSXChildren[];
+export type JSXComponent = (
+  props: object | null,
+  ...children: JSXChildren[]
+) => Node;
 
 /**
  * JSX factory function - converts JSX elements to DOM nodes
@@ -13,10 +17,10 @@ export type JSXChildren = JSXChild | JSXChild[];
  * @param children - Child elements
  */
 export function h(
-  tag: string | Function,
-  props: Record<string, any> | null,
+  tag: string | JSXComponent,
+  props: object | null,
   ...children: JSXChildren[]
-): HTMLElement | DocumentFragment {
+): Node {
   // Handle function components (if needed in the future)
   if (typeof tag === "function") {
     return tag(props, ...children);
@@ -27,15 +31,17 @@ export function h(
 
   // Apply props/attributes
   if (props) {
-    Object.entries(props).forEach(([key, value]) => {
+    Object.entries(props as Record<string, unknown>).forEach(([key, value]) => {
       if (key === "className") {
-        element.className = value;
+        element.className = String(value);
       } else if (key === "style" && typeof value === "object") {
         Object.assign(element.style, value);
       } else if (key.startsWith("on") && typeof value === "function") {
         // Event handlers: onClick -> click
         const eventName = key.substring(2).toLowerCase();
-        element.addEventListener(eventName, value);
+        element.addEventListener(eventName, value as EventListener);
+      } else if (key.startsWith("aria-") && typeof value === "boolean") {
+        element.setAttribute(key, String(value));
       } else if (typeof value === "boolean") {
         if (value) {
           element.setAttribute(key, "");
@@ -47,7 +53,7 @@ export function h(
   }
 
   // Append children
-  appendChildren(element, children.flat(Infinity) as JSXChild[]);
+  appendChildren(element, children);
 
   return element;
 }
@@ -58,19 +64,24 @@ export function h(
  * @param children - Child elements
  */
 export function Fragment(
-  _props: Record<string, any> | null,
+  _props: object | null,
   ...children: JSXChildren[]
 ): DocumentFragment {
   const fragment = document.createDocumentFragment();
-  appendChildren(fragment, children.flat(Infinity) as JSXChild[]);
+  appendChildren(fragment, children);
   return fragment;
 }
 
 /**
  * Helper to append children to a parent node
  */
-function appendChildren(parent: Node, children: JSXChild[]): void {
+function appendChildren(parent: Node, children: JSXChildren[]): void {
   children.forEach((child) => {
+    if (Array.isArray(child)) {
+      appendChildren(parent, child);
+      return;
+    }
+
     if (child == null || child === false || child === true) {
       // Skip null, undefined, false, true
       return;
