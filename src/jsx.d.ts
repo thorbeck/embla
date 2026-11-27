@@ -2,13 +2,17 @@
  * TypeScript JSX type definitions for custom JSX factory
  */
 
-import { h, Fragment } from './jsx-factory';
+type PackagedJSXChild = Node | string | number | boolean | null | undefined;
+type PackagedJSXChildren = PackagedJSXChild | PackagedJSXChildren[];
 
 declare global {
   namespace JSX {
+    type Element = Node;
+    interface ElementClass {}
+
     // All standard HTML elements
     interface IntrinsicElements {
-      [elemName: string]: any;
+      [elemName: string]: HTMLAttributes;
       
       // Common HTML elements with better typing
       div: HTMLAttributes;
@@ -43,6 +47,7 @@ declare global {
       'embla-router': RouterHTMLAttributes;
       'embla-route': RouteHTMLAttributes;
       'embla-link': LinkHTMLAttributes;
+      'embla-button': ButtonComponentHTMLAttributes;
     }
 
     interface ElementChildrenAttribute {
@@ -57,8 +62,8 @@ declare global {
       style?: Partial<CSSStyleDeclaration> | string;
       title?: string;
       tabIndex?: number;
-      role?: string;
-      
+      children?: PackagedJSXChildren;
+
       // Event handlers
       onClick?: (event: MouseEvent) => void;
       onInput?: (event: Event) => void;
@@ -71,8 +76,16 @@ declare global {
       onMouseEnter?: (event: MouseEvent) => void;
       onMouseLeave?: (event: MouseEvent) => void;
       
-      // Allow any other attributes
-      [key: string]: any;
+      // SVG-style accessibility and metadata attributes not covered above
+      'aria-label'?: string;
+      'aria-labelledby'?: string;
+      'aria-describedby'?: string;
+      'aria-hidden'?: boolean | 'true' | 'false';
+      'aria-expanded'?: boolean | 'true' | 'false';
+      'aria-controls'?: string;
+      'aria-live'?: 'off' | 'polite' | 'assertive';
+      role?: string;
+      [key: `data-${string}`]: string | number | boolean | undefined;
     }
 
     interface AnchorHTMLAttributes extends HTMLAttributes {
@@ -124,6 +137,12 @@ declare global {
     interface LinkHTMLAttributes extends HTMLAttributes {
       href?: string;
       replace?: boolean;
+    }
+
+    interface ButtonComponentHTMLAttributes extends HTMLAttributes {
+      variant?: 'primary' | 'secondary' | 'danger';
+      disabled?: boolean;
+      type?: 'button' | 'submit' | 'reset';
     }
   }
 }

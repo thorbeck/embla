@@ -7,5 +7,3 @@ export class EmblaRoute extends HTMLElement {
     this.style.display = 'none';
   }
 }
-
-customElements.define('embla-route', EmblaRoute);

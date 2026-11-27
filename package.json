@@ -31,11 +31,13 @@
     },
     "./jsx": "./dist/jsx.d.ts",
     "./reset.css": "./dist/reset.css",
-    "./component.css": "./dist/component.css"
+    "./component.css": "./dist/component.css",
+    "./COMPONENT_AUTHORING.md": "./COMPONENT_AUTHORING.md"
   },
   "sideEffects": false,
   "files": [
     "dist",
+    "COMPONENT_AUTHORING.md",
     "README.md",
     "LICENSE"
   ],
@@ -45,7 +47,9 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "test": "npm run build && npm run build-storybook",
+    "test": "vitest run",
+    "test:consumer": "npm run build && tsc -p tests/consumer/tsconfig.json",
+    "check": "npm run test && npm run test:consumer && npm run build-storybook",
     "prepublishOnly": "npm run build",
     "release:patch": "npm version patch --no-git-tag-version",
     "release:minor": "npm version minor --no-git-tag-version",
@@ -64,6 +68,8 @@
     "storybook": "^8.6.19",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
-    "vite-plugin-dts": "^4.3.0"
+    "vite-plugin-dts": "^4.3.0",
+    "vitest": "^3.2.4",
+    "happy-dom": "^17.6.3"
   }
 }
