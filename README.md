@@ -365,25 +365,23 @@ Modern browsers only - uses native Web Components APIs without fallbacks:
 
 ## Releasing
 
-1. On your feature branch, bump the version — this updates `package.json` only (no commit, no tag):
+Patch releases are automated on merge to `main`.
+
+1. For normal patch releases, just merge your PR to `main`.
+
+   The publish workflow will auto-bump `package.json` patch version if no version bump is present in the incoming commit, then publish that new version to npm.
+
+2. For minor/major releases, bump explicitly on your feature branch:
 
    ```bash
-   npm run release:patch   # or: release:minor, release:major
+   npm run release:minor   # or: release:major
    ```
 
-2. Commit the version change and open a PR as normal:
+3. Commit the version change and open a PR as normal:
 
    ```bash
-   git commit -am "chore: bump version to v1.2.1"
+   git commit -am "chore: bump version to vX.Y.Z"
    ```
-
-3. After the PR is merged, tag and publish:
-
-   ```bash
-   npm run release:tag
-   ```
-
-   This automatically checks out `main`, pulls the latest, creates the git tag, and pushes it. The publish workflow triggers on the tag and publishes to npm.
 
 ## License
 
