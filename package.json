@@ -1,6 +1,6 @@
 {
   "name": "@thorbeck/embla",
-  "version": "1.2.1",
+  "version": "1.2.3",
   "description": "Functional web component library - JSX factory and utilities for building native web components",
   "keywords": [
     "web-components",
