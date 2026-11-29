@@ -369,7 +369,7 @@ Patch releases are automated on merge to `main`.
 
 1. For normal patch releases, just merge your PR to `main`.
 
-   The publish workflow will auto-bump `package.json` patch version if no version bump is present in the incoming commit, then publish that new version to npm.
+   The publish workflow will temporarily auto-bump the patch version if no version bump is present in the incoming commit, then publish that new version to npm. The bump is not committed to `main`, so repository branch rules are preserved.
 
 2. For minor/major releases, bump explicitly on your feature branch:
 
