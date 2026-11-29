@@ -383,6 +383,29 @@ Patch releases are automated on merge to `main`.
    git commit -am "chore: bump version to vX.Y.Z"
    ```
 
+Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) through GitHub Actions OIDC, so no long-lived npm token is required. A package administrator must configure `@thorbeck/embla` in npm package settings with:
+
+- GitHub organization or user: `thorbeck`
+- Repository: `embla`
+- Workflow filename: `publish.yml`
+- Environment name: leave unset
+- Allowed action: direct `npm publish`
+
+### TODO: Activate npm trusted publishing
+
+An npm package administrator must complete these steps once:
+
+- [ ] **Create the npm trusted publisher shortly before merging this change.** The initial configuration expires if it does not complete its first publish within two days.
+  1. Sign in to [npmjs.com](https://www.npmjs.com/), open the `@thorbeck/embla` package, and go to its **Settings** page.
+  2. Find **Trusted Publisher**, choose **GitHub Actions**, and enter `thorbeck` as the organization or user, `embla` as the repository, and `publish.yml` as the workflow filename.
+  3. Leave the environment name unset and enable direct `npm publish` access. Leave dist-tag management disabled unless it is needed separately.
+  4. Save the trusted publisher. If npm asks for 2FA, complete that interactively.
+- [ ] **Merge the workflow change immediately.** Its push to `main` should auto-bump the patch version and run the publish workflow.
+- [ ] **Confirm the first OIDC publish succeeded.** In GitHub Actions, verify that the **Publish to npm** workflow run completed and that the **Publish** step published a new version to npm. The workflow must not report a missing `NPM_TOKEN`.
+- [ ] **Remove the old authentication paths.** Delete the `NPM_TOKEN` repository secret from GitHub and restrict or revoke traditional token-based publishing for `@thorbeck/embla` in npm package settings.
+
+If the first publish does not occur within two days, delete the expired trusted-publisher configuration and create it again immediately before the next publish attempt.
+
 ## License
 
 ISC
