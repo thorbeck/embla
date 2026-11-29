@@ -1,5 +1,9 @@
 :host {
   display: inline-block;
+  --embla-button-background: #667eea;
+  --embla-button-background-hover: #5a67d8;
+  --embla-button-border-color: #667eea;
+  --embla-button-color: #fff;
 }
 
 :host([disabled]) {
@@ -10,57 +14,53 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.25rem;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  font-size: 0.875rem;
-  font-weight: 500;
+  gap: var(--embla-button-gap, 0.5rem);
+  padding: var(--embla-button-padding, 0.5rem 1.25rem);
+  border-radius: var(--embla-button-border-radius, 6px);
+  border: var(--embla-button-border-width, 1px) solid
+    var(--embla-button-border-color);
+  font-size: var(--embla-button-font-size, 0.875rem);
+  font-weight: var(--embla-button-font-weight, 500);
   font-family: inherit;
-  line-height: 1.5;
+  line-height: var(--embla-button-line-height, 1.5);
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+  transition: var(
+    --embla-button-transition,
+    background-color 0.15s,
+    border-color 0.15s,
+    opacity 0.15s
+  );
   white-space: nowrap;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: var(--embla-button-disabled-opacity, 0.5);
   cursor: not-allowed;
 }
 
-/* primary (default) */
-:host(:not([variant])) button,
-:host([variant="primary"]) button {
-  background-color: #667eea;
-  border-color: #667eea;
-  color: #fff;
+:host([variant="secondary"]) {
+  --embla-button-background: transparent;
+  --embla-button-background-hover: #eef2ff;
+  --embla-button-border-color: #667eea;
+  --embla-button-color: #667eea;
 }
 
-:host(:not([variant])) button:hover:not(:disabled),
-:host([variant="primary"]) button:hover:not(:disabled) {
-  background-color: #5a67d8;
-  border-color: #5a67d8;
+:host([variant="danger"]) {
+  --embla-button-background: #e53e3e;
+  --embla-button-background-hover: #c53030;
+  --embla-button-border-color: #e53e3e;
+  --embla-button-color: #fff;
 }
 
-/* secondary */
-:host([variant="secondary"]) button {
-  background-color: transparent;
-  border-color: #667eea;
-  color: #667eea;
+button {
+  background-color: var(--embla-button-background);
+  color: var(--embla-button-color);
 }
 
-:host([variant="secondary"]) button:hover:not(:disabled) {
-  background-color: #eef2ff;
-}
-
-/* danger */
-:host([variant="danger"]) button {
-  background-color: #e53e3e;
-  border-color: #e53e3e;
-  color: #fff;
-}
-
-:host([variant="danger"]) button:hover:not(:disabled) {
-  background-color: #c53030;
-  border-color: #c53030;
+button:hover:not(:disabled) {
+  background-color: var(--embla-button-background-hover);
+  border-color: var(
+    --embla-button-border-color-hover,
+    var(--embla-button-border-color)
+  );
 }

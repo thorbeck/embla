@@ -11,7 +11,7 @@ export class EmblaButton extends EmblaComponent {
     super([componentSheet, sheet]);
   }
 
-  static get observedAttributes() {
+  static get observedAttributes(): readonly string[] {
     return ['variant', 'disabled', 'type'];
   }
 
@@ -21,9 +21,8 @@ export class EmblaButton extends EmblaComponent {
     const disabled = this.hasAttribute('disabled');
     const type = (this.getAttribute('type') ?? 'button') as 'button' | 'submit' | 'reset';
 
-    this.shadowRoot.innerHTML = '';
-    this.shadowRoot.appendChild(
-      <button type={type} disabled={disabled}>
+    this.shadowRoot.replaceChildren(
+      <button part="button" type={type} disabled={disabled}>
         <slot></slot>
       </button>
     );

@@ -1,7 +1,7 @@
 {
   "name": "@thorbeck/embla",
   "version": "1.2.1",
-  "description": "Functional web component library - JSX factory and utilities for building native web components",
+  "description": "Functional web component toolkit with JSX, utilities, and replaceable defaults for native web components",
   "keywords": [
     "web-components",
     "custom-elements",
@@ -34,7 +34,9 @@
     "./component.css": "./dist/component.css",
     "./COMPONENT_AUTHORING.md": "./COMPONENT_AUTHORING.md"
   },
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist",
     "COMPONENT_AUTHORING.md",
@@ -49,7 +51,8 @@
     "build-storybook": "storybook build",
     "test": "vitest run",
     "test:consumer": "npm run build && tsc -p tests/consumer/tsconfig.json",
-    "check": "npm run test && npm run test:consumer && npm run build-storybook",
+    "test:package": "npm run build && node tests/package-smoke.mjs",
+    "check": "npm run test && npm run test:consumer && npm run test:package && npm run build-storybook",
     "prepublishOnly": "npm run build",
     "release:patch": "npm version patch --no-git-tag-version",
     "release:minor": "npm version minor --no-git-tag-version",

@@ -2,7 +2,7 @@ import { h } from '../jsx-factory';
 import { EmblaComponent } from '../component';
 
 export class EmblaLink extends EmblaComponent {
-  static get observedAttributes() {
+  static get observedAttributes(): readonly string[] {
     return ['href', 'replace'];
   }
 
@@ -10,15 +10,13 @@ export class EmblaLink extends EmblaComponent {
     const href = this.getAttribute('href') || '/';
 
     if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = '';
-
       const anchor = (
         <a href={href} onClick={this.handleClick}>
           <slot></slot>
         </a>
       ) as HTMLAnchorElement;
 
-      this.shadowRoot.appendChild(anchor);
+      this.shadowRoot.replaceChildren(anchor);
     }
   }
 
@@ -28,7 +26,9 @@ export class EmblaLink extends EmblaComponent {
       event.ctrlKey ||
       event.metaKey ||
       event.shiftKey ||
-      event.button !== 0
+      event.button !== 0 ||
+      new URL(this.getAttribute('href') || '/', window.location.href).origin !==
+        window.location.origin
     ) {
       return;
     }
