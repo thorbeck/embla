@@ -369,7 +369,7 @@ Patch releases are automated on merge to `main`.
 
 1. For normal patch releases, just merge your PR to `main`.
 
-   The publish workflow will open an automated pull request with the next unpublished patch version. After that pull request is merged to `main`, the publish workflow publishes the bumped version to npm.
+   The publish workflow bumps to the next unpublished patch version, commits that bump directly to `main`, publishes to npm, and pushes a matching `vX.Y.Z` tag.
 
 2. For minor/major releases, bump explicitly on your feature branch:
 
@@ -400,7 +400,7 @@ An npm package administrator must complete these steps once:
   2. Find **Trusted Publisher**, choose **GitHub Actions**, and enter `thorbeck` as the organization or user, `embla` as the repository, and `publish.yml` as the workflow filename.
   3. Leave the environment name unset and enable direct `npm publish` access. Leave dist-tag management disabled unless it is needed separately.
   4. Save the trusted publisher. If npm asks for 2FA, complete that interactively.
-- [ ] **Merge the workflow change immediately.** Its push to `main` should open an automated patch-bump pull request. Merge that PR, then confirm the publish workflow publishes the bumped version.
+- [ ] **Merge the workflow change immediately.** Its push to `main` should auto-bump the patch version, publish to npm, and push the matching release tag.
 - [ ] **Confirm the first OIDC publish succeeded.** In GitHub Actions, verify that the **Publish to npm** workflow run completed and that the **Publish** step published a new version to npm. The workflow must not report a missing `NPM_TOKEN`.
 - [ ] **Remove the old authentication paths.** Delete the `NPM_TOKEN` repository secret from GitHub and restrict or revoke traditional token-based publishing for `@thorbeck/embla` in npm package settings.
 
