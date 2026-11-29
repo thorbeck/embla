@@ -1,5 +1,7 @@
+import { EmblaComponent } from '../src/component';
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { embla } from '../src/embla';
+import { h } from '../src/jsx-factory';
 import { EmblaLink } from '../src/router/link';
 import { EmblaRoute } from '../src/router/route';
 import { EmblaRouter } from '../src/router/router';
@@ -8,53 +10,54 @@ embla.register(EmblaRouter);
 embla.register(EmblaRoute);
 embla.register(EmblaLink);
 
-class StoryHomePage extends HTMLElement {
-  connectedCallback() {
-    this.innerHTML = '<h2>Home</h2><embla-link href="/articles">Go to articles</embla-link>';
+class StoryHomePage extends EmblaComponent {
+  protected render() {
+    this.shadowRoot?.replaceChildren(
+      h('h2', null, 'Home'),
+      h('embla-link', { href: '/articles' }, 'Go to articles')
+    );
   }
 }
 
-class StoryArticlesPage extends HTMLElement {
-  connectedCallback() {
-    this.innerHTML = '<h2>Articles</h2><embla-link href="/article/router">Open router article</embla-link>';
+class StoryArticlesPage extends EmblaComponent {
+  protected render() {
+    this.shadowRoot?.replaceChildren(
+      h('h2', null, 'Articles'),
+      h(
+        'embla-link',
+        { href: '/article/router' },
+        'Open router article'
+      )
+    );
   }
 }
 
-class StoryArticlePage extends HTMLElement {
-  static get observedAttributes() {
+class StoryArticlePage extends EmblaComponent {
+  static get observedAttributes(): readonly string[] {
     return ['id'];
   }
 
-  connectedCallback() {
-    this.render();
-  }
-
-  attributeChangedCallback() {
-    this.render();
-  }
-
-  private render() {
+  protected render() {
     const id = this.getAttribute('id') ?? 'unknown';
-    this.innerHTML = `<h2>Article ${id}</h2><embla-link href="/">Back home</embla-link>`;
+    this.shadowRoot?.replaceChildren(
+      h('h2', null, `Article ${id}`),
+      h('embla-link', { href: '/' }, 'Back home')
+    );
   }
 }
 
-class StoryNotFoundPage extends HTMLElement {
-  connectedCallback() {
-    this.innerHTML = '<h2>Not found</h2><embla-link href="/">Back home</embla-link>';
+class StoryNotFoundPage extends EmblaComponent {
+  protected render() {
+    this.shadowRoot?.replaceChildren(
+      h('h2', null, 'Not found'),
+      h('embla-link', { href: '/' }, 'Back home')
+    );
   }
 }
 
-const defineOnce = (tagName: string, ctor: CustomElementConstructor) => {
-  if (!customElements.get(tagName)) {
-    customElements.define(tagName, ctor);
-  }
-};
-
-defineOnce('story-home-page', StoryHomePage);
-defineOnce('story-articles-page', StoryArticlesPage);
-defineOnce('story-article-page', StoryArticlePage);
-defineOnce('story-not-found-page', StoryNotFoundPage);
+[StoryHomePage, StoryArticlesPage, StoryArticlePage, StoryNotFoundPage].forEach(
+  (component) => embla.register(component)
+);
 
 type RouterArgs = {
   initialPath: string;

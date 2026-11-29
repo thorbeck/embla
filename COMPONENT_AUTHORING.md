@@ -26,10 +26,28 @@ import { h, Fragment } from '@thorbeck/embla';
 
 Keep the JSX configuration and the entrypoint identical in every application.
 
+## CSS ownership
+
+Embla may ship CSS that is required for a component to function consistently:
+optional document resets, structural shadow-root rules, and replaceable visual
+defaults for components distributed by the package.
+
+For application-owned components, the consuming project owns presentation. For
+components that live in Embla:
+
+1. Keep structural rules separate from visual defaults.
+2. Expose visual defaults through documented `--embla-*` custom properties.
+3. Expose styleable internal elements with `part` when useful.
+4. Avoid depending on a project-specific theme or design token.
+5. Keep defaults removable or overrideable without changing behavior.
+
+This convention does not make Embla a design system. Consumers may replace any
+supplied visual defaults with their own styles.
+
 ## Canonical component
 
 ```tsx
-import { EmblaComponent, embla, h } from '@thorbeck/embla';
+import { EmblaComponent, h } from '@thorbeck/embla';
 import styles from './profile-card.module.css?inline';
 
 const sheet = new CSSStyleSheet();
@@ -86,7 +104,8 @@ This exact structure defines the supported pattern:
    second incremental rendering path.
 6. **Shared stylesheets.** Construct each `CSSStyleSheet` once at module scope
    and pass it to the base constructor. In consuming Vite projects, use
-   `?inline` imports. Embla owns no theme or project-specific design tokens.
+   `?inline` imports. Application-owned CSS stays with the consumer; package
+   CSS remains structural or provides replaceable defaults.
 7. **Explicit registration.** Register once in the application's component
    entrypoint. Importing a component class must not register it as a side
    effect.
@@ -132,13 +151,15 @@ Before moving a component, complete this checklist:
 - [ ] The class, tag, attributes, slots, and events follow this guide.
 - [ ] Dependencies use only browser APIs plus `@thorbeck/embla`.
 - [ ] Styles are either transferable component styles or are replaced with
-      the destination project's ownership boundary.
+      the destination project's ownership boundary, with visual defaults
+      documented through custom properties or `part`.
 - [ ] Stable public types have moved with the component.
 - [ ] The registration call, Storybook story, and public export moved to the
       destination.
 - [ ] Consumers import from the destination package root and no longer import
       an implementation file.
-- [ ] The build and a consumer type check pass after updating imports.
+- [ ] The build, consumer type check, and package-content smoke check pass
+      after updating imports.
 
 ## AI tool instruction for consuming repositories
 

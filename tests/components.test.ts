@@ -2,9 +2,14 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { EmblaComponent } from '../src/component';
 import { embla } from '../src/embla';
 import { h } from '../src/jsx-factory';
+import { EmblaButton } from '../src/components/button';
+import { EmblaLink } from '../src/router/link';
+import { EmblaRoute } from '../src/router/route';
+import { EmblaRouter } from '../src/router/router';
 
 afterEach(() => {
   document.body.replaceChildren();
+  window.history.replaceState({}, '', '/');
 });
 
 describe('EmblaComponent', () => {
@@ -49,6 +54,18 @@ describe('EmblaComponent', () => {
   });
 });
 
+describe('shipped components', () => {
+  it('exposes the built-in button for part-based styling', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button');
+    document.body.append(element);
+
+    expect(element.shadowRoot?.querySelector('button')?.getAttribute('part')).toBe(
+      'button'
+    );
+  });
+});
+
 describe('embla.register', () => {
   it('derives a tag once and safely accepts the same constructor again', () => {
     class RepeatableButton extends HTMLElement {}
@@ -71,6 +88,82 @@ describe('embla.register', () => {
     });
 
     expect(() => embla.register(SecondCollisionWidget)).toThrow(/another custom-element/);
+  });
+});
+
+describe('EmblaRouter', () => {
+  it('passes the destination context and reports the destination path', () => {
+    class TestRouterPage extends HTMLElement {}
+    embla.register(TestRouterPage);
+    embla.register(EmblaRouter);
+    embla.register(EmblaRoute);
+
+    const router = document.createElement('embla-router') as EmblaRouter;
+    router.innerHTML = `
+      <embla-route path="/profile/:id" component="test-router-page"></embla-route>
+    `;
+    const changes: CustomEvent[] = [];
+    router.addEventListener('route-change', (event) =>
+      changes.push(event as CustomEvent)
+    );
+    document.body.append(router);
+
+    router.navigate('/profile/42?tab=bio', true);
+    const page = router.shadowRoot?.querySelector('test-router-page') as
+      | (HTMLElement & {
+          params?: Record<string, string>;
+          query?: URLSearchParams;
+          path?: string;
+        })
+      | null;
+
+    expect(page?.params).toEqual({ id: '42' });
+    expect(page?.path).toBe('/profile/42');
+    expect(page?.query?.get('tab')).toBe('bio');
+    expect(changes.at(-1)?.detail.path).toBe('/profile/42');
+  });
+
+  it('removes navigation listeners when disconnected', () => {
+    class SecondTestRouterPage extends HTMLElement {}
+    embla.register(SecondTestRouterPage);
+    embla.register(EmblaRouter);
+    embla.register(EmblaRoute);
+    embla.register(EmblaLink);
+
+    const router = document.createElement('embla-router') as EmblaRouter;
+    router.innerHTML = `
+      <embla-route base component="second-test-router-page"></embla-route>
+      <embla-route path="/somewhere-else" component="second-test-router-page"></embla-route>
+    `;
+    document.body.append(router);
+    const renderedPage = router.shadowRoot?.querySelector(
+      'second-test-router-page'
+    );
+    router.remove();
+
+    window.dispatchEvent(
+      new CustomEvent('embla:navigate', {
+        detail: { path: '/somewhere-else' },
+      })
+    );
+
+    expect(router.shadowRoot?.querySelector('second-test-router-page')).toBe(
+      renderedPage
+    );
+  });
+
+  it('renders inline route content without the configuration element', () => {
+    embla.register(EmblaRouter);
+    embla.register(EmblaRoute);
+
+    const router = document.createElement('embla-router') as EmblaRouter;
+    router.innerHTML = `
+      <embla-route base><p>Inline home</p></embla-route>
+    `;
+    document.body.append(router);
+
+    expect(router.shadowRoot?.firstElementChild?.tagName).toBe('P');
+    expect(router.shadowRoot?.textContent).toContain('Inline home');
   });
 });
 

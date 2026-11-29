@@ -4,7 +4,9 @@ Functional web component library for building native web components with TypeScr
 
 ## Philosophy
 
-Embla is **purely functional** - it provides the foundation for building web components without any styling or visual opinions. It's not a design system or UI library; it's a toolkit for creating standards-based web components.
+Embla is a functional foundation for standards-based web components. It is not
+a design system or framework, but it may ship small components and CSS needed
+for reusable behavior, accessibility, or safe defaults.
 
 ### What Embla Provides
 
@@ -12,13 +14,19 @@ Embla is **purely functional** - it provides the foundation for building web com
 - ✅ TypeScript type definitions for JSX elements
 - ✅ Zero runtime dependencies
 - ✅ Example component pattern
+- ✅ Replaceable baseline CSS and a small built-in component set
 
 ### What Embla Does NOT Provide
 
-- ❌ CSS or styling (handled by consuming projects)
-- ❌ Pre-built UI components
+- ❌ A complete visual design system
+- ❌ Project-specific themes or presentation rules
 - ❌ Design tokens or themes
 - ❌ Framework abstractions
+
+Embla-provided CSS is deliberately limited. It supplies optional reset,
+structural, and default component rules so shipped components work predictably.
+Visual defaults are exposed through CSS custom properties and component parts so
+consuming projects can replace or theme them without changing Embla behavior.
 
 ## Installation
 
@@ -103,10 +111,55 @@ embla.register(MyComponent);
 
 ### Styling Components
 
-Embla supplies the lifecycle and stylesheet adoption mechanism; component
-styles belong to the project that owns the component. With Vite, import CSS
-Modules with `?inline`, construct the stylesheet once, and pass it to
-`EmblaComponent` as shown above.
+Styles for application-owned components belong to the consuming project. With
+Vite, import CSS Modules with `?inline`, construct the stylesheet once, and
+pass it to `EmblaComponent` as shown above.
+
+The package also publishes optional CSS entrypoints:
+
+```ts
+import '@thorbeck/embla/reset.css';
+import componentStyles from '@thorbeck/embla/component.css?inline';
+
+const componentSheet = new CSSStyleSheet();
+componentSheet.replaceSync(componentStyles);
+```
+
+- `reset.css` is an optional document-level reset.
+- `component.css` contains structural rules for a shadow root.
+- Built-in component defaults use replaceable custom properties and exposed
+  shadow parts. For example, style `EmblaButton` with
+  `embla-button::part(button)` or its `--embla-button-*` properties.
+
+These entrypoints do not establish a theme. Consuming applications remain
+responsible for their visual language and may replace the supplied styles.
+`EmblaButton` exposes `--embla-button-background`,
+`--embla-button-background-hover`, `--embla-button-border-color`,
+`--embla-button-border-color-hover`, `--embla-button-color`,
+`--embla-button-gap`, `--embla-button-padding`,
+`--embla-button-border-radius`, `--embla-button-border-width`,
+`--embla-button-font-size`, `--embla-button-font-weight`,
+`--embla-button-line-height`, `--embla-button-transition`, and
+`--embla-button-disabled-opacity`.
+
+### Built-in Components
+
+Embla currently exports `EmblaButton`, registered as `<embla-button>`.
+Register it explicitly like any other Embla component:
+
+```ts
+import { EmblaButton, embla } from '@thorbeck/embla';
+
+embla.register(EmblaButton);
+```
+
+Its public attributes are `variant` (`primary`, `secondary`, or `danger`),
+`disabled`, and `type` (`button`, `submit`, or `reset`). Use slotted content for
+the label:
+
+```html
+<embla-button variant="primary" type="submit">Save</embla-button>
+```
 
 ### Embla in AI instructions
 
@@ -170,6 +223,7 @@ Defines a route configuration. Must be a child of `<embla-router>`.
 | `path` | string | URL pattern, e.g. `/about` or `/article/:id` |
 | `component` | string | Custom element tag name to render |
 | `title` | string | Document title to set when active |
+| `base` | boolean | Mark as the route for `/` |
 | `notfound` | boolean | Mark as the 404 fallback route |
 
 #### `<embla-link>`
@@ -188,6 +242,9 @@ Router usage examples and interactive scenarios are available in [stories/router
 ### Route Patterns
 
 ```html
+<!-- Base route for the root URL -->
+<embla-route base component="page-home" title="Home"></embla-route>
+
 <!-- Static route -->
 <embla-route path="/about" component="page-about" title="About"></embla-route>
 
@@ -266,6 +323,10 @@ Then restore the path in `index.html` `<head>`:
 import type { RouteParams, RouteContext, RouteConfig } from '@thorbeck/embla';
 ```
 
+Rendered route components receive `params`, `query`, and `path` properties as
+the exported `RouteContext` shape. Dynamic parameters are also mirrored to
+attributes for declarative web-component use.
+
 JSX types for router components are included automatically:
 
 ```tsx
@@ -337,7 +398,7 @@ npm run build-storybook
 Run repository checks in a separate command:
 
 ```bash
-npm run test
+npm run check
 ```
 
 ## Storybook on GitHub Pages
@@ -391,20 +452,21 @@ Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishe
 - Environment name: leave unset
 - Allowed action: direct `npm publish`
 
-### TODO: Activate npm trusted publishing
+The workflow accepts a version bump commit and publishes it. For an unchanged
+package version on a normal push, it selects the next unpublished patch version,
+commits that bump to `main`, builds, publishes, and creates `vX.Y.Z`.
 
-An npm package administrator must complete these steps once:
+If publishing fails after the version-bump commit:
 
-- [ ] **Create the npm trusted publisher shortly before merging this change.** The initial configuration expires if it does not complete its first publish within two days.
-  1. Sign in to [npmjs.com](https://www.npmjs.com/), open the `@thorbeck/embla` package, and go to its **Settings** page.
-  2. Find **Trusted Publisher**, choose **GitHub Actions**, and enter `thorbeck` as the organization or user, `embla` as the repository, and `publish.yml` as the workflow filename.
-  3. Leave the environment name unset and enable direct `npm publish` access. Leave dist-tag management disabled unless it is needed separately.
-  4. Save the trusted publisher. If npm asks for 2FA, complete that interactively.
-- [ ] **Merge the workflow change immediately.** Its push to `main` should auto-bump the patch version, publish to npm, and push the matching release tag.
-- [ ] **Confirm the first OIDC publish succeeded.** In GitHub Actions, verify that the **Publish to npm** workflow run completed and that the **Publish** step published a new version to npm. The workflow must not report a missing `NPM_TOKEN`.
-- [ ] **Remove the old authentication paths.** Delete the `NPM_TOKEN` repository secret from GitHub and restrict or revoke traditional token-based publishing for `@thorbeck/embla` in npm package settings.
+1. Fix the workflow or package problem on a branch and open a PR as usual.
+2. If the target version was not published, rerun the workflow for the existing
+   version-bump commit or merge the fix; the workflow skips versions already on
+   npm.
+3. Confirm that the successful run created the matching Git tag.
 
-If the first publish does not occur within two days, delete the expired trusted-publisher configuration and create it again immediately before the next publish attempt.
+Trusted publishing requires npm 11.5.1 or newer and npm's trusted publisher
+settings for this repository. The workflow verifies that requirement before
+publishing. Do not add an `NPM_TOKEN` fallback.
 
 ## License
 

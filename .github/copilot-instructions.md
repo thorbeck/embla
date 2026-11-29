@@ -1,137 +1,68 @@
 # Embla - GitHub Copilot Instructions
 
-## Project Overview
-Functional web component library providing JSX factory and utilities for building native web components. **Zero styling, purely functional.**
+## Project purpose
 
-## Core Technology Stack
-- **Build Tool:** Vite 7.x (library mode)
-- **Language:** TypeScript + TSX (strict mode, ES2020 target)
-- **Output:** ESM bundle with TypeScript declarations
-- **Browser Support:** Modern browsers only (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
-  - No polyfills or fallbacks for older browsers
-  - Use modern Web APIs freely (Constructable Stylesheets, ES2020+ features, etc.)
-  - No transpilation beyond TypeScript to JavaScript
+Embla is an ESM web-component foundation with a custom JSX factory, native
+Web Components utilities, TypeScript declarations, a small router/component
+set, and optional package-provided CSS. It has zero runtime dependencies and is
+not framework-specific.
 
-## Philosophy
+Embla is not a design system or theme. It may ship CSS required for predictable
+behavior and replaceable visual defaults, but it must not establish
+project-specific themes or design tokens.
 
-### ✅ What Embla IS
-- Custom JSX factory (`h`, `Fragment`) for TSX syntax
-- TypeScript type definitions for JSX elements
-- Zero runtime dependencies
-- Example component patterns
-- **Purely functional foundation**
+## CSS and component boundaries
 
-### ❌ What Embla IS NOT
-- A design system or UI library
-- A styling solution (no CSS)
-- A collection of pre-built components
-- Framework-specific (no React, Vue, Angular, etc.)
+- Keep structural CSS separate from visual defaults.
+- Expose visual defaults with documented `--embla-*` custom properties and
+  `part` attributes where practical.
+- Keep project themes and component-specific presentation in consuming
+  repositories.
+- Do not introduce framework dependencies, CSS preprocessors, or runtime
+  dependencies.
+- Before adding or changing a package-owned component, read
+  `COMPONENT_AUTHORING.md` and keep that guide authoritative.
 
-## Architecture Decisions
+## Canonical component pattern
 
-### ✅ Always Include
-- JSX factory functions (h, Fragment)
-- TypeScript type definitions
-- Example component patterns
-- Utility functions for web component creation
-- Zero runtime dependencies
+- Extend `EmblaComponent`.
+- Declare every public attribute in `observedAttributes`.
+- Read public input from attributes and render with one
+  `shadowRoot.replaceChildren(...)` path.
+- Construct shared `CSSStyleSheet` instances once at module scope.
+- Register explicitly with `embla.register(ClassName)`; importing a class must
+  not register it.
+- Add stable JSX types in `src/jsx.d.ts` for package-owned custom elements.
+- Use lowercase kebab-case for tag names, attributes, slots, and custom events.
+- Use native events where possible; custom events must have a typed `detail`.
+- Do not add package-global JSX declarations for application-local components.
 
-### ❌ Never Include
-- CSS files or styling
-- Pre-built UI components with visual styling
-- Framework dependencies (React, Vue, Lit, Stencil, etc.)
-- CSS preprocessors (Sass, Less, Stylus)
-- Design tokens, themes, or visual opinions
+`EmblaRoute` and similar declarative configuration elements may extend
+`HTMLElement` directly when they intentionally do not render a shadow tree.
 
-## File Structure
-```
-embla/
-  src/
-    jsx-factory.ts           # Custom JSX factory (h, Fragment)
-    jsx.d.ts                 # TypeScript JSX type definitions
-    index.ts                 # Public API exports
-    example-component.tsx    # Example pattern (no styling)
-  dist/                      # Build output (gitignored)
-    embla.js                 # ESM bundle
-    *.d.ts                   # Type declarations
-  package.json               # Library configuration (ESM, exports)
-  tsconfig.json              # TypeScript library build config
-  vite.config.ts             # Vite library mode config
-```
+## Source and build
 
-## Component Pattern (For Consuming Projects)
+- Language: strict TypeScript/TSX, ES2020 target.
+- Build: Vite library mode with declaration output.
+- Public API: `src/index.ts`.
+- Package distribution: npm as `@thorbeck/embla`, with explicit `package.json`
+  exports.
+- Supported deployment baseline: modern browsers with native Custom Elements,
+  Shadow DOM, and Constructable Stylesheets.
 
-Components built with Embla should follow this pattern:
+Do not describe Embla as GitHub-only or rely on direct implementation imports
+when a package-root export exists.
 
-```tsx
-import { h } from 'embla';
-import styles from './my-component.module.css?inline';
+## Commands
 
-// Create stylesheet once, shared across all instances
-const sheet = new CSSStyleSheet();
-sheet.replaceSync(styles);
+- `npm run dev`: build in watch mode.
+- `npm run build`: type-check and build the ESM package.
+- `npm run test`: run Vitest tests.
+- `npm run test:consumer`: build and type-check the package consumer fixture.
+- `npm run test:package`: build and verify published package contents/exports.
+- `npm run storybook`: run Storybook locally.
+- `npm run build-storybook`: build Storybook.
+- `npm run check`: run repository verification.
 
-export class MyComponent extends HTMLElement {
-  constructor() {
-    super();
-    this.attachShadow({ mode: 'open' });
-  }
-  
-  connectedCallback() {
-    this.render();
-  }
-  
-  render() {
-    if (!this.shadowRoot) return;
-    
-    const value = this.getAttribute('attribute-name') || 'default';
-    
-    // Clear shadow root
-    this.shadowRoot.innerHTML = '';
-    
-    // Adopt the shared stylesheet (styling happens in consuming project)
-    this.shadowRoot.adoptedStyleSheets = [sheet];
-    
-    const contentEl = (
-      <div className="my-component">
-        <p>{value}</p>
-        <slot></slot>
-      </div>
-    );
-    
-    // Append to shadow root
-    this.shadowRoot.appendChild(contentEl);
-  }
-  
-  static get observedAttributes() {
-    return ['attribute-name'];
-  }
-  
-  attributeChangedCallback(_name: string, oldValue: string, newValue: string) {
-    if (oldValue !== newValue) {
-      this.render();
-    }
-  }
-}
-
-customElements.define('my-component', MyComponent);
-```
-
-**Note:** Styling (CSS Modules, Constructable Stylesheets) is handled by the consuming project, not Embla.
-
-## Development Commands
-- `npm run dev` - Build in watch mode
-- `npm run build` - Type check + production build
-- `npm run preview` - Preview build
-
-## Library Distribution
-- **Not published to npm** - GitHub repository only
-- Consumed via npm workspaces for local development
-- Install via: `npm install github:thorbeck/embla`
-
-## Important Context
-- This is a **functional library** with zero styling
-- Priority is providing tools, not visual components
-- Consuming projects (like abytegray) handle all CSS/styling
-- Keep implementation simple and standards-based
-- Shadow DOM and web component APIs are the focus
+Keep tests as a separate command from Storybook. Validate consumer/package
+surface changes with `npm run test:consumer` and `npm run test:package`.

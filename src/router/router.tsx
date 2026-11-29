@@ -15,6 +15,8 @@ export interface RouteConfig {
   element?: HTMLElement;
 }
 
+type RoutedElement = HTMLElement & Partial<RouteContext>;
+
 export class EmblaRouter extends HTMLElement {
   private routes: RouteConfig[] = [];
   private notFoundRoute: RouteConfig | null = null;
@@ -33,9 +35,17 @@ export class EmblaRouter extends HTMLElement {
 
   disconnectedCallback() {
     window.removeEventListener('popstate', this.handlePopState);
+    window.removeEventListener(
+      'embla:navigate',
+      this.handleNavigationEvent as EventListener
+    );
   }
 
   private collectRoutes() {
+    this.routes = [];
+    this.notFoundRoute = null;
+    this.baseRoute = null;
+
     const routeElements = Array.from(this.querySelectorAll('embla-route'));
     
     for (const routeEl of routeElements) {
@@ -79,21 +89,34 @@ export class EmblaRouter extends HTMLElement {
   };
 
   navigate(path: string, replace = false) {
+    const destination = new URL(path, window.location.href);
+    const pathname = destination.pathname;
+
     // Handle base route (empty or root path)
-    if ((path === '/' || path === '') && this.baseRoute) {
-      this.renderRoute(this.baseRoute, {});
+    if ((pathname === '/' || pathname === '') && this.baseRoute) {
+      this.renderRoute(this.baseRoute, {}, pathname, destination.searchParams);
       this.updateHistory(path, replace);
       return;
     }
 
     // Try to match a route
-    const match = this.matchRoute(path);
+    const match = this.matchRoute(pathname);
 
     if (match) {
-      this.renderRoute(match.route, match.params);
+      this.renderRoute(
+        match.route,
+        match.params,
+        pathname,
+        destination.searchParams
+      );
       this.updateHistory(path, replace);
     } else if (this.notFoundRoute) {
-      this.renderRoute(this.notFoundRoute, {});
+      this.renderRoute(
+        this.notFoundRoute,
+        {},
+        pathname,
+        destination.searchParams
+      );
       this.updateHistory(path, replace);
     }
   }
@@ -134,51 +157,52 @@ export class EmblaRouter extends HTMLElement {
   private updateHistory(path: string, replace: boolean) {
     if (replace) {
       window.history.replaceState({}, '', path);
-    } else if (window.location.pathname !== path) {
+    } else if (
+      `${window.location.pathname}${window.location.search}${window.location.hash}` !==
+      path
+    ) {
       window.history.pushState({}, '', path);
     }
   }
 
-  private renderRoute(route: RouteConfig, params: RouteParams) {
+  private renderRoute(
+    route: RouteConfig,
+    params: RouteParams,
+    path: string,
+    query: URLSearchParams
+  ) {
 
     // Update document title
     if (route.title) {
       document.title = route.title;
     }
 
-    // Clear shadow root
-    if (this.shadowRoot) {
-      this.shadowRoot.innerHTML = '';
-    }
-
     // Render the component
     if (route.component) {
       const component = document.createElement(route.component);
-      
-      // Pass route context to the component
-      if ('params' in component) {
-        (component as any).params = params;
-      }
-      if ('query' in component) {
-        (component as any).query = new URLSearchParams(window.location.search);
-      }
-      
+      const routedComponent = component as RoutedElement;
+
+      routedComponent.params = params;
+      routedComponent.query = query;
+      routedComponent.path = path;
+
       // Set params as attributes for web components
       Object.entries(params).forEach(([key, value]) => {
         component.setAttribute(key, value);
       });
 
-      this.shadowRoot?.appendChild(component);
+      this.shadowRoot?.replaceChildren(component);
     } else if (route.element) {
-      // Clone the route element's content
-      const content = route.element.cloneNode(true) as HTMLElement;
-      this.shadowRoot?.appendChild(content);
+      const content = Array.from(route.element.childNodes, (node) =>
+        node.cloneNode(true)
+      );
+      this.shadowRoot?.replaceChildren(...content);
     }
 
     // Dispatch route change event
     this.dispatchEvent(new CustomEvent('route-change', {
       detail: {
-        path: window.location.pathname,
+        path,
         params,
         route: route
       },

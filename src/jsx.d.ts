@@ -59,6 +59,7 @@ declare global {
       className?: string;
       class?: string;
       id?: string;
+      part?: string;
       style?: Partial<CSSStyleDeclaration> | string;
       title?: string;
       tabIndex?: number;
