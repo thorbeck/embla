@@ -1,4 +1,3 @@
-import { h } from '../../jsx-factory';
 import { EmblaComponent } from '../../component';
 import { componentSheet } from '../../styles/component';
 import { getIcon, hasIcon } from '../../icons';
@@ -53,29 +52,39 @@ export class EmblaIcon extends EmblaComponent {
       return;
     }
 
-    this.shadowRoot.replaceChildren(
-      <svg
-        className="icon"
-        viewBox={iconData.viewBox}
-        width={size}
-        height={size}
-        style={color ? { color } : undefined}
-        aria-label={name}
-        role="img"
-        part="svg"
-      >
-        {iconData.paths.map((d) => (
-          <path
-            d={d}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={strokeWidth}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            part="path"
-          />
-        ))}
-      </svg>
-    );
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('viewBox', iconData.viewBox);
+    svg.setAttribute('width', size);
+    svg.setAttribute('height', size);
+    svg.setAttribute('aria-label', name);
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('part', 'svg');
+    if (color) svg.style.color = color;
+
+    const nodes = iconData.nodes ?? (iconData.paths ?? []).map((d) => ({
+      tag: 'path',
+      attributes: { d },
+    }));
+
+    for (const node of nodes) {
+      const element = document.createElementNS(
+        'http://www.w3.org/2000/svg',
+        node.tag
+      );
+      for (const [attribute, value] of Object.entries(node.attributes)) {
+        element.setAttribute(attribute, value);
+      }
+      element.setAttribute('fill', 'none');
+      element.setAttribute('stroke', 'currentColor');
+      element.setAttribute('stroke-width', strokeWidth);
+      element.setAttribute('stroke-linecap', 'round');
+      element.setAttribute('stroke-linejoin', 'round');
+      element.setAttribute('part', 'path');
+      svg.appendChild(element);
+    }
+
+    this.shadowRoot.replaceChildren(svg);
   }
 }
+import { h } from '../../jsx-factory';

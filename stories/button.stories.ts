@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { embla } from '../src/embla';
-import { EmblaButton } from '../src/components/button';
+import { EmblaButton } from '../src/components/button/button';
 
 embla.register(EmblaButton);
 

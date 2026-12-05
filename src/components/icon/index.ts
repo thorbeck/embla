@@ -1,0 +1,1 @@
+export { EmblaIcon } from './icon';

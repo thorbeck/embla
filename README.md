@@ -144,7 +144,7 @@ responsible for their visual language and may replace the supplied styles.
 
 ### Built-in Components
 
-Embla currently exports `EmblaButton`, registered as `<embla-button>`.
+Embla exports `EmblaButton`, registered as `<embla-button>`.
 Register it explicitly like any other Embla component:
 
 ```ts
@@ -160,6 +160,38 @@ the label:
 ```html
 <embla-button variant="primary" type="submit">Save</embla-button>
 ```
+
+Embla also exports `EmblaIcon`, registered as `<embla-icon>`. It does not ship a
+fixed icon catalog. A Vite application can build a lean outline-icon registry
+from Tabler icons:
+
+```ts
+// vite.config.ts
+import { defineConfig } from 'vite';
+import { emblaIconPlugin } from '@thorbeck/embla/vite';
+
+export default defineConfig({
+  plugins: [
+    emblaIconPlugin({
+      icons: ['home', 'search', 'settings'],
+    }),
+  ],
+});
+```
+
+The plugin can also discover static `<embla-icon name="...">` usages. Install
+and register the generated registry in application entry code:
+
+```ts
+import { EmblaIcon, embla, setIconRegistry } from '@thorbeck/embla';
+import { iconRegistry } from 'virtual:embla-icons';
+
+setIconRegistry(iconRegistry);
+embla.register(EmblaIcon);
+```
+
+Only outline icons are generated. Unknown names render the existing missing-icon
+state. Dynamic names should be added through the plugin's `icons` option.
 
 ### Embla in AI instructions
 

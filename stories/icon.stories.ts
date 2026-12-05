@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/web-components';
 import { embla } from '../src/embla';
-import { EmblaIcon } from '../src/components/icon';
-import { iconNames } from '../src/icons';
+import { setIconRegistry } from '../src/icons';
+import { EmblaIcon } from '../src/components/icon/icon';
+import { iconNames, iconRegistry } from 'virtual:embla-icons';
 
 embla.register(EmblaIcon);
+setIconRegistry(iconRegistry);
 
 const meta: Meta<typeof EmblaIcon> = {
   title: 'Components/Icon',

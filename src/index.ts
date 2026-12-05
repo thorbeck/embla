@@ -20,8 +20,14 @@ export { EmblaButton } from './components/button';
 export { EmblaIcon } from './components/icon';
 
 // Icon utilities
-export { getIcon, hasIcon, iconNames, iconRegistry } from './icons';
-export type { IconData } from './icons';
+export {
+  getIcon,
+  hasIcon,
+  setIconRegistry,
+  clearIconRegistry,
+  getIconRegistry,
+} from './icons';
+export type { IconData, IconNode, IconRegistry } from './icons';
 
 // Utilities
 export { embla, toKebabCase } from './embla';

@@ -6,10 +6,13 @@ import { EmblaButton } from '../src/components/button';
 import { EmblaLink } from '../src/router/link';
 import { EmblaRoute } from '../src/router/route';
 import { EmblaRouter } from '../src/router/router';
+import { EmblaIcon } from '../src/components/icon/icon';
+import { clearIconRegistry, setIconRegistry } from '../src/icons';
 
 afterEach(() => {
   document.body.replaceChildren();
   window.history.replaceState({}, '', '/');
+  clearIconRegistry();
 });
 
 describe('EmblaComponent', () => {
@@ -63,6 +66,35 @@ describe('shipped components', () => {
     expect(element.shadowRoot?.querySelector('button')?.getAttribute('part')).toBe(
       'button'
     );
+  });
+
+  it('renders icons from an application registry', () => {
+    setIconRegistry({
+      home: {
+        viewBox: '0 0 24 24',
+        nodes: [{ tag: 'path', attributes: { d: 'M5 12h14' } }],
+      },
+    });
+    embla.register(EmblaIcon);
+    const element = document.createElement('embla-icon');
+    element.setAttribute('name', 'home');
+    element.setAttribute('stroke-width', '2');
+    document.body.append(element);
+
+    const svg = element.shadowRoot?.querySelector('svg');
+    const path = svg?.querySelector('path');
+    expect(svg?.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(path?.getAttribute('d')).toBe('M5 12h14');
+    expect(path?.getAttribute('stroke-width')).toBe('2');
+  });
+
+  it('keeps the missing-icon state for unregistered names', () => {
+    embla.register(EmblaIcon);
+    const element = document.createElement('embla-icon');
+    element.setAttribute('name', 'not-installed');
+    document.body.append(element);
+
+    expect(element.shadowRoot?.querySelector('.icon-missing')).not.toBeNull();
   });
 });
 
