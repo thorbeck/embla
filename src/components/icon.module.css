@@ -1,0 +1,11 @@
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: var(--embla-icon-color, currentColor);
+}
+
+.icon-missing {
+  opacity: 0.5;
+  border: 1px dashed currentColor;
+}

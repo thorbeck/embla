@@ -17,6 +17,11 @@ export type { RouteParams, RouteContext, RouteConfig } from './router/router';
 
 // UI components
 export { EmblaButton } from './components/button';
+export { EmblaIcon } from './components/icon';
+
+// Icon utilities
+export { getIcon, hasIcon, iconNames, iconRegistry } from './icons';
+export type { IconData } from './icons';
 
 // Utilities
 export { embla, toKebabCase } from './embla';

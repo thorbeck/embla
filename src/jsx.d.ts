@@ -43,11 +43,18 @@ declare global {
       style: HTMLAttributes;
       slot: HTMLAttributes;
       
+      // SVG elements
+      svg: SVGAttributes;
+      path: SVGAttributes;
+      
       // Router components
       'embla-router': RouterHTMLAttributes;
       'embla-route': RouteHTMLAttributes;
       'embla-link': LinkHTMLAttributes;
       'embla-button': ButtonComponentHTMLAttributes;
+      
+      // Icon component
+      'embla-icon': IconHTMLAttributes;
     }
 
     interface ElementChildrenAttribute {
@@ -122,6 +129,19 @@ declare global {
       loading?: 'lazy' | 'eager';
     }
 
+    interface SVGAttributes extends HTMLAttributes {
+      viewBox?: string;
+      width?: number | string;
+      height?: number | string;
+      fill?: string;
+      stroke?: string;
+      strokeWidth?: string | number;
+      strokeLinecap?: 'butt' | 'round' | 'square';
+      strokeLinejoin?: 'miter' | 'round' | 'bevel';
+      d?: string;
+      xmlns?: string;
+    }
+
     // Router component attributes
     interface RouterHTMLAttributes extends HTMLAttributes {
       // embla-router has no special attributes
@@ -144,6 +164,13 @@ declare global {
       variant?: 'primary' | 'secondary' | 'danger';
       disabled?: boolean;
       type?: 'button' | 'submit' | 'reset';
+    }
+
+    interface IconHTMLAttributes extends HTMLAttributes {
+      name?: string;
+      size?: string | number;
+      'stroke-width'?: string | number;
+      color?: string;
     }
   }
 }
