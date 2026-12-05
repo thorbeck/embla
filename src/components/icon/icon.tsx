@@ -1,7 +1,7 @@
-import { h } from '../jsx-factory';
-import { EmblaComponent } from '../component';
-import { componentSheet } from '../styles/component';
-import { getIcon, hasIcon } from '../icons';
+import { h } from '../../jsx-factory';
+import { EmblaComponent } from '../../component';
+import { componentSheet } from '../../styles/component';
+import { getIcon, hasIcon } from '../../icons';
 import styles from './icon.module.css?inline';
 
 const sheet = new CSSStyleSheet();

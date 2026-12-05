@@ -1,6 +1,6 @@
-import { h } from '../jsx-factory';
-import { EmblaComponent } from '../component';
-import { componentSheet } from '../styles/component';
+import { h } from '../../jsx-factory';
+import { EmblaComponent } from '../../component';
+import { componentSheet } from '../../styles/component';
 import styles from './button.module.css?inline';
 
 const sheet = new CSSStyleSheet();
