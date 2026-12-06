@@ -140,6 +140,11 @@ Embla tokens are organized as:
   `--embla-color-focus-ring`, etc.)
 - Component aliases (`--embla-button-*`)
 
+For a complete, inspectable token reference (including resolved light/dark
+values), run Storybook and open
+`Foundations/Color Tokens` from [stories/tokens.stories.ts](stories/tokens.stories.ts).
+The canonical token contract is [src/styles/tokens.css](src/styles/tokens.css).
+
 These entrypoints still do not establish an application theme. Consuming applications remain
 responsible for their visual language and may replace the supplied styles.
 `EmblaButton` exposes `--embla-button-background`,

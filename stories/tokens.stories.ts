@@ -1,0 +1,218 @@
+import type { Meta, StoryObj } from '@storybook/web-components-vite';
+
+type TokenGroup = {
+  readonly title: string;
+  readonly tokens: readonly string[];
+};
+
+const TOKEN_GROUPS: readonly TokenGroup[] = [
+  {
+    title: 'Primitive neutral',
+    tokens: [
+      '--embla-color-neutral-0',
+      '--embla-color-neutral-50',
+      '--embla-color-neutral-100',
+      '--embla-color-neutral-200',
+      '--embla-color-neutral-300',
+      '--embla-color-neutral-400',
+      '--embla-color-neutral-500',
+      '--embla-color-neutral-600',
+      '--embla-color-neutral-700',
+      '--embla-color-neutral-800',
+      '--embla-color-neutral-900',
+      '--embla-color-neutral-950',
+    ],
+  },
+  {
+    title: 'Primitive orange',
+    tokens: [
+      '--embla-color-orange-50',
+      '--embla-color-orange-100',
+      '--embla-color-orange-200',
+      '--embla-color-orange-300',
+      '--embla-color-orange-400',
+      '--embla-color-orange-500',
+      '--embla-color-orange-600',
+      '--embla-color-orange-700',
+      '--embla-color-orange-800',
+      '--embla-color-orange-900',
+      '--embla-color-orange-950',
+    ],
+  },
+  {
+    title: 'Semantic foundation',
+    tokens: [
+      '--embla-color-brand',
+      '--embla-color-background',
+      '--embla-color-surface',
+      '--embla-color-surface-subtle',
+      '--embla-color-text-primary',
+      '--embla-color-text-secondary',
+      '--embla-color-text-accent',
+      '--embla-color-link',
+      '--embla-color-border-interactive',
+      '--embla-color-border-decorative',
+      '--embla-color-focus-ring',
+      '--embla-color-selected-bg',
+      '--embla-color-selected-fg',
+      '--embla-color-disabled-bg',
+      '--embla-color-disabled-fg',
+      '--embla-color-feedback-success-fg',
+      '--embla-color-feedback-success-bg',
+      '--embla-color-feedback-error-fg',
+      '--embla-color-feedback-error-bg',
+      '--embla-color-feedback-warning-fg',
+      '--embla-color-feedback-warning-bg',
+      '--embla-color-feedback-info-fg',
+      '--embla-color-feedback-info-bg',
+    ],
+  },
+  {
+    title: 'Semantic action',
+    tokens: [
+      '--embla-color-action-primary-bg-default',
+      '--embla-color-action-primary-bg-hover',
+      '--embla-color-action-primary-bg-active',
+      '--embla-color-action-primary-fg-default',
+      '--embla-color-action-primary-fg-hover',
+      '--embla-color-action-primary-fg-active',
+      '--embla-color-action-primary-border-default',
+      '--embla-color-action-primary-border-hover',
+      '--embla-color-action-primary-border-active',
+      '--embla-color-action-secondary-bg-default',
+      '--embla-color-action-secondary-bg-hover',
+      '--embla-color-action-secondary-bg-active',
+      '--embla-color-action-secondary-fg-default',
+      '--embla-color-action-secondary-fg-hover',
+      '--embla-color-action-secondary-fg-active',
+      '--embla-color-action-secondary-border-default',
+      '--embla-color-action-secondary-border-hover',
+      '--embla-color-action-secondary-border-active',
+      '--embla-color-action-tertiary-bg-default',
+      '--embla-color-action-tertiary-bg-hover',
+      '--embla-color-action-tertiary-bg-active',
+      '--embla-color-action-tertiary-fg-default',
+      '--embla-color-action-tertiary-fg-hover',
+      '--embla-color-action-tertiary-fg-active',
+      '--embla-color-action-tertiary-border-default',
+      '--embla-color-action-tertiary-border-hover',
+      '--embla-color-action-tertiary-border-active',
+      '--embla-color-action-danger-bg-default',
+      '--embla-color-action-danger-bg-hover',
+      '--embla-color-action-danger-bg-active',
+      '--embla-color-action-danger-fg-default',
+      '--embla-color-action-danger-fg-hover',
+      '--embla-color-action-danger-fg-active',
+      '--embla-color-action-danger-border-default',
+      '--embla-color-action-danger-border-hover',
+      '--embla-color-action-danger-border-active',
+      '--embla-color-action-disabled-bg',
+      '--embla-color-action-disabled-fg',
+      '--embla-color-action-disabled-border',
+      '--embla-color-action-loading-bg',
+      '--embla-color-action-loading-fg',
+      '--embla-color-action-loading-border',
+    ],
+  },
+];
+
+const meta: Meta = {
+  title: 'Foundations/Color Tokens',
+  parameters: {
+    docs: {
+      description: {
+        component:
+          'Reference list of available Embla color tokens from @thorbeck/embla/tokens.css. Use the Storybook theme toolbar to inspect light and dark values.',
+      },
+    },
+  },
+};
+
+export default meta;
+
+type Story = StoryObj;
+
+function createTokenCard(token: string): HTMLElement {
+  const card = document.createElement('article');
+  card.style.display = 'grid';
+  card.style.gap = '0.5rem';
+  card.style.padding = '0.75rem';
+  card.style.border = '1px solid var(--embla-color-border-decorative)';
+  card.style.borderRadius = '8px';
+  card.style.background = 'var(--embla-color-surface)';
+
+  const swatch = document.createElement('div');
+  swatch.style.height = '2rem';
+  swatch.style.backgroundColor = `var(${token})`;
+  swatch.style.border = '1px solid var(--embla-color-border-decorative)';
+  swatch.style.borderRadius = '6px';
+  card.appendChild(swatch);
+
+  const name = document.createElement('code');
+  name.textContent = token;
+  name.style.fontSize = '0.75rem';
+  name.style.lineHeight = '1.3';
+  name.style.wordBreak = 'break-all';
+  card.appendChild(name);
+
+  const resolvedValue = getComputedStyle(document.documentElement)
+    .getPropertyValue(token)
+    .trim();
+
+  const value = document.createElement('div');
+  value.textContent = resolvedValue || '(not resolved)';
+  value.style.fontSize = '0.75rem';
+  value.style.opacity = '0.85';
+  value.style.color = 'var(--embla-color-text-secondary)';
+  card.appendChild(value);
+
+  return card;
+}
+
+function createGroupSection(group: TokenGroup): HTMLElement {
+  const section = document.createElement('section');
+  section.style.display = 'grid';
+  section.style.gap = '0.75rem';
+
+  const heading = document.createElement('h3');
+  heading.textContent = group.title;
+  heading.style.margin = '0';
+  heading.style.fontSize = '1rem';
+  heading.style.color = 'var(--embla-color-text-primary)';
+  section.appendChild(heading);
+
+  const grid = document.createElement('div');
+  grid.style.display = 'grid';
+  grid.style.gap = '0.75rem';
+  grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(210px, 1fr))';
+
+  for (const token of group.tokens) {
+    grid.appendChild(createTokenCard(token));
+  }
+
+  section.appendChild(grid);
+  return section;
+}
+
+export const Reference: Story = {
+  render: () => {
+    const container = document.createElement('div');
+    container.style.display = 'grid';
+    container.style.gap = '1.5rem';
+    container.style.padding = '1rem';
+    container.style.background = 'var(--embla-color-background)';
+    container.style.color = 'var(--embla-color-text-primary)';
+
+    const intro = document.createElement('p');
+    intro.textContent =
+      'Import @thorbeck/embla/tokens.css, then override any --embla-color-* token in your app theme.';
+    intro.style.margin = '0';
+    container.appendChild(intro);
+
+    for (const group of TOKEN_GROUPS) {
+      container.appendChild(createGroupSection(group));
+    }
+
+    return container;
+  },
+};
