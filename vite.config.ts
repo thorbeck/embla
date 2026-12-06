@@ -34,6 +34,7 @@ export default defineConfig({
         copyFileSync('src/jsx.d.ts', 'dist/jsx.d.ts');
         copyFileSync('src/styles/reset.css', 'dist/reset.css');
         copyFileSync('src/styles/component.css', 'dist/component.css');
+        copyFileSync('src/styles/tokens.css', 'dist/tokens.css');
 
         const indexPath = 'dist/index.d.ts';
         const indexContent = readFileSync(indexPath, 'utf-8');

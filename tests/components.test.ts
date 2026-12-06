@@ -68,6 +68,15 @@ describe('shipped components', () => {
     );
   });
 
+  it('disables the rendered button when loading is present', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button');
+    element.setAttribute('loading', '');
+    document.body.append(element);
+
+    expect(element.shadowRoot?.querySelector('button')?.disabled).toBe(true);
+  });
+
   it('renders icons from an application registry', () => {
     setIconRegistry({
       home: {

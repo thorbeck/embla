@@ -1,6 +1,6 @@
 {
   "name": "@thorbeck/embla",
-  "version": "2.0.1",
+  "version": "2.1.1",
   "description": "Functional web component toolkit with JSX, utilities, and replaceable defaults for native web components",
   "keywords": [
     "web-components",
@@ -34,6 +34,7 @@
       "types": "./dist/vite.d.ts",
       "import": "./dist/vite.js"
     },
+    "./tokens.css": "./dist/tokens.css",
     "./reset.css": "./dist/reset.css",
     "./component.css": "./dist/component.css",
     "./COMPONENT_AUTHORING.md": "./COMPONENT_AUTHORING.md"

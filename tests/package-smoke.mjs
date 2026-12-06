@@ -19,6 +19,7 @@ const expectedFiles = [
   'dist/jsx.d.ts',
   'dist/reset.css',
   'dist/component.css',
+  'dist/tokens.css',
 ];
 
 for (const file of expectedFiles) {

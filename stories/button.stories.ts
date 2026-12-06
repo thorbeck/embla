@@ -6,14 +6,15 @@ embla.register(EmblaButton);
 
 type ButtonArgs = {
   label: string;
-  variant?: 'primary' | 'secondary' | 'danger';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
   disabled: boolean;
+  loading: boolean;
   type: 'button' | 'submit' | 'reset';
 };
 
 const meta: Meta<ButtonArgs> = {
   title: 'Components/Button',
-  render: ({ label, variant, disabled, type }) => {
+  render: ({ label, variant, disabled, loading, type }) => {
     const element = document.createElement('embla-button');
 
     if (variant) {
@@ -22,6 +23,10 @@ const meta: Meta<ButtonArgs> = {
 
     if (disabled) {
       element.setAttribute('disabled', '');
+    }
+
+    if (loading) {
+      element.setAttribute('loading', '');
     }
 
     element.setAttribute('type', type);
@@ -33,12 +38,13 @@ const meta: Meta<ButtonArgs> = {
     label: 'Click me',
     variant: 'primary',
     disabled: false,
+    loading: false,
     type: 'button',
   },
   argTypes: {
     variant: {
       control: { type: 'select' },
-      options: ['primary', 'secondary', 'danger'],
+      options: ['primary', 'secondary', 'tertiary', 'danger'],
     },
     type: {
       control: { type: 'select' },
@@ -65,8 +71,21 @@ export const Danger: Story = {
   },
 };
 
+export const Tertiary: Story = {
+  args: {
+    variant: 'tertiary',
+  },
+};
+
 export const Disabled: Story = {
   args: {
     disabled: true,
+  },
+};
+
+export const Loading: Story = {
+  args: {
+    loading: true,
+    label: 'Loading…',
   },
 };

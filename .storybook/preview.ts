@@ -1,6 +1,36 @@
 import type { Preview } from '@storybook/web-components-vite';
+import '../src/styles/tokens.css';
+
+type ThemeOption = 'system' | 'light' | 'dark';
 
 const preview: Preview = {
+  globalTypes: {
+    theme: {
+      name: 'Theme',
+      defaultValue: 'system',
+      toolbar: {
+        icon: 'mirror',
+        items: [
+          { value: 'system', title: 'System' },
+          { value: 'light', title: 'Light' },
+          { value: 'dark', title: 'Dark' },
+        ],
+      },
+    },
+  },
+  decorators: [
+    (story, context) => {
+      const selectedTheme = context.globals.theme as ThemeOption;
+
+      if (selectedTheme === 'system') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', selectedTheme);
+      }
+
+      return story();
+    },
+  ],
   parameters: {
     controls: {
       matchers: {

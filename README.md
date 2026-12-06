@@ -20,7 +20,6 @@ for reusable behavior, accessibility, or safe defaults.
 
 - ❌ A complete visual design system
 - ❌ Project-specific themes or presentation rules
-- ❌ Design tokens or themes
 - ❌ Framework abstractions
 
 Embla-provided CSS is deliberately limited. It supplies optional reset,
@@ -119,6 +118,7 @@ The package also publishes optional CSS entrypoints:
 
 ```ts
 import '@thorbeck/embla/reset.css';
+import '@thorbeck/embla/tokens.css';
 import componentStyles from '@thorbeck/embla/component.css?inline';
 
 const componentSheet = new CSSStyleSheet();
@@ -126,21 +126,36 @@ componentSheet.replaceSync(componentStyles);
 ```
 
 - `reset.css` is an optional document-level reset.
+- `tokens.css` provides optional primitive and semantic color tokens with
+  light/dark mappings.
 - `component.css` contains structural rules for a shadow root.
 - Built-in component defaults use replaceable custom properties and exposed
   shadow parts. For example, style `EmblaButton` with
   `embla-button::part(button)` or its `--embla-button-*` properties.
 
-These entrypoints do not establish a theme. Consuming applications remain
+Embla tokens are organized as:
+
+- Primitive palette tokens (`--embla-color-neutral-*`, `--embla-color-orange-*`)
+- Semantic role tokens (`--embla-color-background`, `--embla-color-text-primary`,
+  `--embla-color-focus-ring`, etc.)
+- Component aliases (`--embla-button-*`)
+
+These entrypoints still do not establish an application theme. Consuming applications remain
 responsible for their visual language and may replace the supplied styles.
 `EmblaButton` exposes `--embla-button-background`,
 `--embla-button-background-hover`, `--embla-button-border-color`,
-`--embla-button-border-color-hover`, `--embla-button-color`,
+`--embla-button-background-active`, `--embla-button-border-color-hover`,
+`--embla-button-border-color-active`, `--embla-button-color`,
+`--embla-button-color-hover`, `--embla-button-color-active`,
 `--embla-button-gap`, `--embla-button-padding`,
 `--embla-button-border-radius`, `--embla-button-border-width`,
 `--embla-button-font-size`, `--embla-button-font-weight`,
-`--embla-button-line-height`, `--embla-button-transition`, and
-`--embla-button-disabled-opacity`.
+`--embla-button-line-height`, `--embla-button-transition`,
+`--embla-button-focus-color`, `--embla-button-focus-width`,
+`--embla-button-focus-offset`, `--embla-button-disabled-background`,
+`--embla-button-disabled-border-color`, `--embla-button-disabled-color`,
+`--embla-button-disabled-opacity`, `--embla-button-loading-background`,
+`--embla-button-loading-border-color`, and `--embla-button-loading-color`.
 
 ### Built-in Components
 
@@ -153,9 +168,9 @@ import { EmblaButton, embla } from '@thorbeck/embla';
 embla.register(EmblaButton);
 ```
 
-Its public attributes are `variant` (`primary`, `secondary`, or `danger`),
-`disabled`, and `type` (`button`, `submit`, or `reset`). Use slotted content for
-the label:
+Its public attributes are `variant` (`primary`, `secondary`, `tertiary`, or `danger`),
+`disabled`, `loading`, and `type` (`button`, `submit`, or `reset`). Use slotted
+content for the label:
 
 ```html
 <embla-button variant="primary" type="submit">Save</embla-button>

@@ -161,8 +161,9 @@ declare global {
     }
 
     interface ButtonComponentHTMLAttributes extends HTMLAttributes {
-      variant?: 'primary' | 'secondary' | 'danger';
+      variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
       disabled?: boolean;
+      loading?: boolean;
       type?: 'button' | 'submit' | 'reset';
     }
 
