@@ -60,9 +60,11 @@ when a package-root export exists.
 - `npm run test`: run Vitest tests.
 - `npm run test:consumer`: build and type-check the package consumer fixture.
 - `npm run test:package`: build and verify published package contents/exports.
+- `npm run lint`: run ESLint without modifying files.
+- `npm run lint:fix`: apply available ESLint fixes.
 - `npm run storybook`: run Storybook locally.
 - `npm run build-storybook`: build Storybook.
-- `npm run check`: run repository verification.
+- `npm run check`: run lint, tests, consumer/package checks, and Storybook build.
 
 Keep tests as a separate command from Storybook. Validate consumer/package
 surface changes with `npm run test:consumer` and `npm run test:package`.

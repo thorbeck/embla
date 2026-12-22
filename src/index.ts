@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/triple-slash-reference -- Package-wide JSX declarations must remain available to source consumers.
 /// <reference path="./jsx.d.ts" />
 
 /**

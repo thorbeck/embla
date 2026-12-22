@@ -453,6 +453,26 @@ Run repository checks in a separate command:
 npm run check
 ```
 
+`npm run check` runs lint, unit tests, consumer and package checks, and a
+production Storybook build.
+
+Run the lint layer without modifying files:
+
+```bash
+npm run lint
+```
+
+Apply available lint fixes locally:
+
+```bash
+npm run lint:fix
+```
+
+The lint configuration uses ESLint flat-config conventions and
+`typescript-eslint`. It applies recommended correctness checks, selected
+type-aware promise checks, browser globals to source and Storybook code, and
+Node globals to scripts and tooling. It does not add formatting or CSS linting.
+
 ## Storybook on GitHub Pages
 
 Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.github/workflows/storybook-pages.yml).

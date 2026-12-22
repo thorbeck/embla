@@ -105,6 +105,7 @@ jobs:
       - name: Verify package
         if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: |
+          npm run lint
           npm run test
           npm run test:consumer
           npm run test:package
