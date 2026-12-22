@@ -1,10 +1,12 @@
 {
   "files": {
-    "instructions\\css.instructions.md": "ba1ce4dc71427091cfa2ad481b044f1dcddb572a1007231d4a4c87767383bba4",
-    "instructions\\playwright.instructions.md": "17145c7d2014939945472cf0f7f7693e2a275f75a4c90f18b6b0ff2770208b05",
-    "instructions\\typescript.instructions.md": "e260182ba88af3483eabb7ed074a20cbd1cf8b1cecfd481a3b4287c7b21cc30e",
-    "instructions\\vitest.instructions.md": "5ad9fa83824cdf86577f94c10d819b42937369f11f27dd4662cd8f84cef42db8",
-    "instructions\\web-standards.instructions.md": "153e8da9431bda72e451a887a4193f03f3433b30c5e3224fc2c73527f5962e74",
-    "skills\\issue\\SKILL.md": "b927bb302f6853c982b46f3a1b9bc92dea0a5c770f7d4a09471d9d563b7a2b78"
+    "instructions/css.instructions.md": "ba1ce4dc71427091cfa2ad481b044f1dcddb572a1007231d4a4c87767383bba4",
+    "instructions/modern-web-guidance.instructions.md": "cc13ed19419bb3ad6d6d644c783b34a4a5e06bc1ed9e2cbe85e6f2cb8157213d",
+    "instructions/playwright.instructions.md": "17145c7d2014939945472cf0f7f7693e2a275f75a4c90f18b6b0ff2770208b05",
+    "instructions/typescript.instructions.md": "e260182ba88af3483eabb7ed074a20cbd1cf8b1cecfd481a3b4287c7b21cc30e",
+    "instructions/vitest.instructions.md": "5ad9fa83824cdf86577f94c10d819b42937369f11f27dd4662cd8f84cef42db8",
+    "instructions/web-standards.instructions.md": "153e8da9431bda72e451a887a4193f03f3433b30c5e3224fc2c73527f5962e74",
+    "skills/issue/SKILL.md": "b927bb302f6853c982b46f3a1b9bc92dea0a5c770f7d4a09471d9d563b7a2b78",
+    "skills/modern-frontend/SKILL.md": "6dd59789b9060a2aa5ec89ee871fc4db5ceba6712b5f0be6270caf6a7b1c73cf"
   }
 }

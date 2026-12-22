@@ -80,7 +80,7 @@
     "@storybook/addon-essentials": "^8.6.14",
     "@storybook/web-components-vite": "^8.6.19",
     "@tabler/icons": "^3.55.0",
-    "@thorbeck/ai-core": "^2.1.2",
+    "@thorbeck/ai-core": "^3.0.0",
     "@types/node": "^25.1.0",
     "@vitest/browser": "^3.2.7",
     "eslint": "^10.17.0",
