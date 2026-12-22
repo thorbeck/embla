@@ -164,7 +164,7 @@ declare global {
       variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
       disabled?: boolean;
       loading?: boolean;
-      type?: 'button' | 'submit' | 'reset';
+      type?: 'button';
     }
 
     interface IconHTMLAttributes extends HTMLAttributes {

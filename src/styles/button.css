@@ -1,0 +1,120 @@
+.embla-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--embla-button-gap, 0.5rem);
+  padding: var(--embla-button-padding, 0.5rem 1.25rem);
+  border: var(--embla-button-border-width, 1px) solid
+    var(--embla-button-border-color, var(--embla-button-primary-border-color, #ea580c));
+  border-radius: var(--embla-button-border-radius, 6px);
+  background-color: var(
+    --embla-button-background,
+    var(--embla-button-primary-background, #f97316)
+  );
+  color: var(--embla-button-color, var(--embla-button-primary-color, #171717));
+  font-family: inherit;
+  font-size: var(--embla-button-font-size, 0.875rem);
+  font-weight: var(--embla-button-font-weight, 500);
+  line-height: var(--embla-button-line-height, 1.5);
+  cursor: pointer;
+  transition: var(
+    --embla-button-transition,
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s
+  );
+  white-space: nowrap;
+}
+
+.embla-button:hover:not(:disabled) {
+  background-color: var(
+    --embla-button-background-hover,
+    var(--embla-button-primary-background-hover, #ea580c)
+  );
+  border-color: var(
+    --embla-button-border-color-hover,
+    var(--embla-button-primary-border-color-hover, #c2410c)
+  );
+  color: var(--embla-button-color-hover, var(--embla-button-primary-color-hover, #171717));
+}
+
+.embla-button:active:not(:disabled) {
+  background-color: var(
+    --embla-button-background-active,
+    var(--embla-button-primary-background-active, #c2410c)
+  );
+  border-color: var(
+    --embla-button-border-color-active,
+    var(--embla-button-primary-border-color-active, #c2410c)
+  );
+  color: var(--embla-button-color-active, var(--embla-button-primary-color-active, #ffffff));
+}
+
+.embla-button:focus-visible {
+  outline: var(--embla-button-focus-width, 2px) solid
+    var(--embla-button-focus-color, var(--embla-color-focus-ring, #c2410c));
+  outline-offset: var(--embla-button-focus-offset, 2px);
+}
+
+.embla-button:disabled {
+  background-color: var(
+    --embla-button-disabled-background,
+    var(--embla-color-action-disabled-bg, #e5e5e5)
+  );
+  border-color: var(
+    --embla-button-disabled-border-color,
+    var(--embla-color-action-disabled-border, #e5e5e5)
+  );
+  color: var(
+    --embla-button-disabled-color,
+    var(--embla-color-action-disabled-fg, #525252)
+  );
+  opacity: var(--embla-button-disabled-opacity, 1);
+  cursor: not-allowed;
+}
+
+.embla-button--secondary {
+  --embla-button-background: var(--embla-button-secondary-background, transparent);
+  --embla-button-background-hover: var(--embla-button-secondary-background-hover, #fff7ed);
+  --embla-button-background-active: var(--embla-button-secondary-background-active, #ffedd5);
+  --embla-button-border-color: var(--embla-button-secondary-border-color, #c2410c);
+  --embla-button-border-color-hover: var(--embla-button-secondary-border-color-hover, #c2410c);
+  --embla-button-border-color-active: var(--embla-button-secondary-border-color-active, #9a3412);
+  --embla-button-color: var(--embla-button-secondary-color, #c2410c);
+  --embla-button-color-hover: var(--embla-button-secondary-color-hover, #c2410c);
+  --embla-button-color-active: var(--embla-button-secondary-color-active, #9a3412);
+}
+
+.embla-button--tertiary {
+  --embla-button-background: var(--embla-button-tertiary-background, transparent);
+  --embla-button-background-hover: var(--embla-button-tertiary-background-hover, #fff7ed);
+  --embla-button-background-active: var(--embla-button-tertiary-background-active, #ffedd5);
+  --embla-button-border-color: var(--embla-button-tertiary-border-color, transparent);
+  --embla-button-border-color-hover: var(--embla-button-tertiary-border-color-hover, transparent);
+  --embla-button-border-color-active: var(--embla-button-tertiary-border-color-active, transparent);
+  --embla-button-color: var(--embla-button-tertiary-color, #c2410c);
+  --embla-button-color-hover: var(--embla-button-tertiary-color-hover, #7c2d12);
+  --embla-button-color-active: var(--embla-button-tertiary-color-active, #7c2d12);
+}
+
+.embla-button--danger {
+  --embla-button-background: var(--embla-button-danger-background, #b91c1c);
+  --embla-button-background-hover: var(--embla-button-danger-background-hover, #991b1b);
+  --embla-button-background-active: var(--embla-button-danger-background-active, #7f1d1d);
+  --embla-button-border-color: var(--embla-button-danger-border-color, #b91c1c);
+  --embla-button-border-color-hover: var(--embla-button-danger-border-color-hover, #991b1b);
+  --embla-button-border-color-active: var(--embla-button-danger-border-color-active, #7f1d1d);
+  --embla-button-color: var(--embla-button-danger-color, #ffffff);
+  --embla-button-color-hover: var(--embla-button-danger-color-hover, #ffffff);
+  --embla-button-color-active: var(--embla-button-danger-color-active, #ffffff);
+}
+
+@media (forced-colors: active) {
+  .embla-button {
+    border-color: ButtonText;
+  }
+
+  .embla-button:focus-visible {
+    outline-color: Highlight;
+  }
+}

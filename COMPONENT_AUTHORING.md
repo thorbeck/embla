@@ -59,6 +59,22 @@ reusable visual pattern. A declarative configuration element or native
 integration element may extend `HTMLElement` directly when rendering no shadow
 tree is intentional and documented.
 
+## Native controls first
+
+Prefer native HTML when the platform already provides the required semantics.
+Styled native controls should preserve their names, focus, keyboard behavior,
+disabled state, validation, and form participation rather than recreating those
+behaviors in a custom element.
+
+Use an Embla custom-element wrapper only when it adds meaningful encapsulation
+or a stable component behavior that native HTML does not provide. Do not silently
+promise form association for a wrapper whose implementation contains an
+unassociated button in Shadow DOM.
+
+Embla's optional button stylesheet demonstrates the native-control boundary:
+native `<button>` elements receive Embla variants and custom properties directly,
+so submit, reset, validation, and form reset remain platform behavior.
+
 ## Canonical component
 
 ```tsx

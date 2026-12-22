@@ -91,6 +91,103 @@ describe('native browser component behavior', () => {
     expect(clickCount).toBe(1);
   });
 
+  it('uses native form submission, reset, validation, and cancellation', async () => {
+    embla.register(EmblaButton);
+    document.body.innerHTML = `
+      <form>
+        <input name="name" required value="">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+        <button type="button">Ordinary</button>
+      </form>
+    `;
+
+    const form = document.querySelector('form') as HTMLFormElement;
+    const input = form.querySelector('input') as HTMLInputElement;
+    const submit = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const reset = form.querySelector('button[type="reset"]') as HTMLButtonElement;
+    const ordinary = form.querySelector('button[type="button"]') as HTMLButtonElement;
+    let submitCount = 0;
+    let resetCount = 0;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submitCount += 1;
+    });
+    form.addEventListener('reset', () => {
+      resetCount += 1;
+    });
+
+    submit.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(submitCount).toBe(0);
+
+    input.value = 'Ada';
+    submit.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(submitCount).toBe(1);
+
+    form.addEventListener('submit', (event) => event.preventDefault(), {
+      once: true,
+    });
+    ordinary.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(submitCount).toBe(1);
+
+    input.value = 'Grace';
+    reset.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(resetCount).toBe(1);
+  });
+
+  it('does not associate EmblaButton submit with an external form', async () => {
+    embla.register(EmblaButton);
+    const form = document.createElement('form');
+    const element = document.createElement('embla-button');
+    element.setAttribute('type', 'submit');
+    element.textContent = 'Save';
+    form.append(element);
+    document.body.append(form);
+
+    let submitCount = 0;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submitCount += 1;
+    });
+
+    const button = element.shadowRoot?.querySelector('button');
+    button?.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(submitCount).toBe(0);
+  });
+
+  it('prevents disabled and loading EmblaButton activation', async () => {
+    embla.register(EmblaButton);
+    const disabled = document.createElement('embla-button');
+    disabled.setAttribute('disabled', '');
+    disabled.textContent = 'Disabled';
+    const loading = document.createElement('embla-button');
+    loading.setAttribute('loading', '');
+    loading.textContent = 'Loading';
+    document.body.append(disabled, loading);
+
+    const disabledButton = disabled.shadowRoot?.querySelector('button');
+    const loadingButton = loading.shadowRoot?.querySelector('button');
+
+    expect(disabledButton?.disabled).toBe(true);
+    expect(loadingButton?.disabled).toBe(true);
+
+    let activationCount = 0;
+    disabledButton?.addEventListener('click', () => activationCount += 1);
+    loadingButton?.addEventListener('click', () => activationCount += 1);
+    disabledButton?.focus();
+    await userEvent.keyboard('{Enter}');
+    loadingButton?.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(activationCount).toBe(0);
+  });
+
   it('preserves persistent shadow DOM identity and focus across updates', () => {
     class BrowserPersistentEditor extends EmblaComponent {
       static get observedAttributes(): readonly string[] {

@@ -12,17 +12,15 @@ export class EmblaButton extends EmblaComponent {
   }
 
   static get observedAttributes(): readonly string[] {
-    return ['variant', 'disabled', 'loading', 'type'];
+    return ['variant', 'disabled', 'loading'];
   }
 
   protected render() {
     if (!this.shadowRoot) return;
 
     const disabled = this.hasAttribute('disabled') || this.hasAttribute('loading');
-    const type = (this.getAttribute('type') ?? 'button') as 'button' | 'submit' | 'reset';
-
     this.shadowRoot.replaceChildren(
-      <button part="button" type={type} disabled={disabled}>
+      <button part="button" type="button" disabled={disabled}>
         <slot></slot>
       </button>
     );

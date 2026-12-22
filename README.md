@@ -174,12 +174,34 @@ embla.register(EmblaButton);
 ```
 
 Its public attributes are `variant` (`primary`, `secondary`, `tertiary`, or `danger`),
-`disabled`, `loading`, and `type` (`button`, `submit`, or `reset`). Use slotted
-content for the label:
+`disabled`, and `loading`. Use slotted content for the label. The wrapper
+always uses a native non-submitting `type="button"` internally:
 
 ```html
-<embla-button variant="primary" type="submit">Save</embla-button>
+<embla-button variant="primary">Save</embla-button>
 ```
+
+Prefer native HTML for form controls. Import Embla's optional button stylesheet
+and use the `embla-button` class for submit/reset behavior:
+
+```html
+<form>
+  <input name="name" required>
+  <button class="embla-button" type="submit">Save</button>
+  <button class="embla-button embla-button--secondary" type="reset">Reset</button>
+</form>
+```
+
+```ts
+import '@thorbeck/embla/tokens.css';
+import '@thorbeck/embla/button.css';
+```
+
+Native `<button>` elements provide form association, validation, reset,
+keyboard activation, disabled state, and accessible names directly. The
+`<embla-button>` wrapper is a visual compatibility component and does not
+claim submit/reset form association. Migrate form actions to native buttons
+instead of setting `type="submit"` or `type="reset"` on the wrapper.
 
 Embla also exports `EmblaIcon`, registered as `<embla-icon>`. It does not ship a
 fixed icon catalog. A Vite application can build a lean outline-icon registry

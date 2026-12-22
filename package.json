@@ -37,6 +37,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./reset.css": "./dist/reset.css",
     "./component.css": "./dist/component.css",
+    "./button.css": "./dist/button.css",
     "./COMPONENT_AUTHORING.md": "./COMPONENT_AUTHORING.md"
   },
   "sideEffects": [

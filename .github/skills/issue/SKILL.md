@@ -17,6 +17,3 @@ Retrieve the specified GitHub issue with the GitHub MCP server.
 - Identify discrepancies between the specification and implementation.
 - Resolve ambiguities before making assumptions.
 - Produce an actionable implementation plan with testing requirements.
-
-Do not modify source files.
-Do not close or modify the issue.

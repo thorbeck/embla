@@ -77,6 +77,15 @@ describe('shipped components', () => {
     expect(element.shadowRoot?.querySelector('button')?.disabled).toBe(true);
   });
 
+  it('keeps EmblaButton from becoming a form-associated submit control', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button');
+    element.setAttribute('type', 'submit');
+    document.body.append(element);
+
+    expect(element.shadowRoot?.querySelector('button')?.type).toBe('button');
+  });
+
   it('renders icons from an application registry', () => {
     setIconRegistry({
       home: {

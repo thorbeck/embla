@@ -20,6 +20,7 @@ const expectedFiles = [
   'dist/reset.css',
   'dist/component.css',
   'dist/tokens.css',
+  'dist/button.css',
 ];
 
 for (const file of expectedFiles) {

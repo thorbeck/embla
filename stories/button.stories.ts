@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button/button';
+import '../src/styles/tokens.css';
+import '../src/styles/button.css';
 
 embla.register(EmblaButton);
 
@@ -9,12 +11,11 @@ type ButtonArgs = {
   variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
   disabled: boolean;
   loading: boolean;
-  type: 'button' | 'submit' | 'reset';
 };
 
 const meta: Meta<ButtonArgs> = {
   title: 'Components/Button',
-  render: ({ label, variant, disabled, loading, type }) => {
+  render: ({ label, variant, disabled, loading }) => {
     const element = document.createElement('embla-button');
 
     if (variant) {
@@ -28,8 +29,6 @@ const meta: Meta<ButtonArgs> = {
     if (loading) {
       element.setAttribute('loading', '');
     }
-
-    element.setAttribute('type', type);
     element.textContent = label;
 
     return element;
@@ -39,16 +38,11 @@ const meta: Meta<ButtonArgs> = {
     variant: 'primary',
     disabled: false,
     loading: false,
-    type: 'button',
   },
   argTypes: {
     variant: {
       control: { type: 'select' },
       options: ['primary', 'secondary', 'tertiary', 'danger'],
-    },
-    type: {
-      control: { type: 'select' },
-      options: ['button', 'submit', 'reset'],
     },
   },
 };
@@ -87,5 +81,17 @@ export const Loading: Story = {
   args: {
     loading: true,
     label: 'Loading…',
+  },
+};
+
+export const NativeForm: Story = {
+  render: () => {
+    const form = document.createElement('form');
+    form.innerHTML = `
+      <input name="name" required aria-label="Name">
+      <button class="embla-button" type="submit">Save</button>
+      <button class="embla-button embla-button--secondary" type="reset">Reset</button>
+    `;
+    return form;
   },
 };
