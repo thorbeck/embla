@@ -473,6 +473,27 @@ The lint configuration uses ESLint flat-config conventions and
 type-aware promise checks, browser globals to source and Storybook code, and
 Node globals to scripts and tooling. It does not add formatting or CSS linting.
 
+## Testing
+
+Run the fast simulated-DOM suite with Happy DOM:
+
+```bash
+npm run test
+```
+
+Run focused native-browser component tests in Chromium:
+
+```bash
+npx playwright install --with-deps chromium
+npm run test:browser
+```
+
+Use Happy DOM for fast state and component rendering tests that do not require
+native browser APIs. Use Vitest Browser Mode for real Shadow DOM, adopted
+stylesheets, slotted content, keyboard focus, custom-element lifecycle, and
+interaction behavior. The browser suite intentionally targets Chromium only;
+additional engines require a separate, justified browser scope.
+
 ## Storybook on GitHub Pages
 
 Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.github/workflows/storybook-pages.yml).

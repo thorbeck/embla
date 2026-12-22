@@ -102,11 +102,16 @@ jobs:
         if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: npm ci
 
+      - name: Install Chromium for browser tests
+        if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
+        run: npx playwright install --with-deps chromium
+
       - name: Verify package
         if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: |
           npm run lint
           npm run test
+          npm run test:browser
           npm run test:consumer
           npm run test:package
 

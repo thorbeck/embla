@@ -38,6 +38,19 @@ for (const [subpath, entry] of Object.entries(packageJson.exports)) {
   }
 }
 
+for (const browserDependency of ['@vitest/browser', 'playwright']) {
+  assert.equal(
+    packageJson.dependencies?.[browserDependency],
+    undefined,
+    `${browserDependency} must not be a runtime dependency`
+  );
+  assert.equal(
+    packageJson.peerDependencies?.[browserDependency],
+    undefined,
+    `${browserDependency} must not be a runtime peer dependency`
+  );
+}
+
 const npmExecPath = process.env.npm_execpath;
 const command = npmExecPath ? process.execPath : 'npm';
 const args = npmExecPath
