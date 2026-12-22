@@ -4,9 +4,10 @@ Functional web component library for building native web components with TypeScr
 
 ## Philosophy
 
-Embla is a functional foundation for standards-based web components. It is not
-a design system or framework, but it may ship small components and CSS needed
-for reusable behavior, accessibility, or safe defaults.
+Embla is an opinionated, standards-based personal UI foundation and design
+system. It provides native web components, reusable behavior and defaults, and
+optional CSS while leaving project-specific themes and presentation to consuming
+projects. It is not a framework.
 
 ### What Embla Provides
 
@@ -18,7 +19,6 @@ for reusable behavior, accessibility, or safe defaults.
 
 ### What Embla Does NOT Provide
 
-- ❌ A complete visual design system
 - ❌ Project-specific themes or presentation rules
 - ❌ Framework abstractions
 
@@ -62,8 +62,8 @@ import { h, Fragment } from '@thorbeck/embla';
 ```
 
 The package's declaration entrypoint includes Embla's JSX types automatically.
-For the single supported component lifecycle, attributes, styles, registration,
-Storybook, and portability convention, see
+For the authoritative component lifecycle, attributes, properties, styles,
+registration, persistent-DOM exceptions, Storybook, and portability convention, see
 [COMPONENT_AUTHORING.md](COMPONENT_AUTHORING.md).
 
 ### Creating a Web Component
@@ -230,7 +230,7 @@ A lightweight, framework-agnostic client-side router built with web components a
 
 - **History API Routing** — Clean URLs without hashbangs (`/about` instead of `#/about`)
 - **Dynamic Route Parameters** — Patterns like `/article/:id`
-- **Shadow DOM Encapsulation** — Follows Embla's strict shadow DOM approach
+- **Shadow DOM Encapsulation** — Reusable component internals are encapsulated
 - **Declarative API** — Define routes with HTML elements
 - **SPA Navigation** — Client-side routing without page reloads
 - **Static Site Friendly** — Works with GitHub Pages and other static hosts

@@ -1,8 +1,14 @@
 # Embla component authoring
 
 Use this guide as the single component convention for projects that consume
-`@thorbeck/embla`. It is intentionally opinionated so people and AI tools make
-the same choices.
+`@thorbeck/embla`. Embla is an opinionated, standards-based personal UI
+foundation and design system: it may provide tokens, structural CSS,
+replaceable visual defaults, and reusable components, while consuming projects
+own project-specific presentation and themes.
+
+It is intentionally opinionated so people and AI tools make the same choices,
+but it is not a framework and does not require every reusable visual pattern to
+become a custom element.
 
 ## Consumer setup
 
@@ -41,8 +47,17 @@ components that live in Embla:
 4. Avoid depending on a project-specific theme or design token.
 5. Keep defaults removable or overrideable without changing behavior.
 
-This convention does not make Embla a design system. Consumers may replace any
-supplied visual defaults with their own styles.
+Consumers may replace or remove supplied visual defaults with their own styles.
+Native HTML styled with Embla tokens is preferred when it already provides the
+needed behavior and accessibility. Add a custom element only when it adds
+meaningful encapsulation or behavior, such as reusable interactive state,
+protected internal structure, native integration, or a stable public component
+contract.
+
+Shadow DOM is useful for component internals, but it is not mandatory for every
+reusable visual pattern. A declarative configuration element or native
+integration element may extend `HTMLElement` directly when rendering no shadow
+tree is intentional and documented.
 
 ## Canonical component
 
@@ -93,28 +108,75 @@ This exact structure defines the supported pattern:
    `ProfileCard`. `embla.register(ProfileCard)` derives `<profile-card>`.
 2. **Open shadow DOM.** `EmblaComponent` creates it in the constructor and
    renders on connection.
-3. **Attributes are the public input.** Use kebab-case boolean or value
-   attributes. Read them in `render()`; do not mirror an unrelated local
+3. **Attributes are serializable configuration.** Use kebab-case boolean or
+   value attributes. Read them in `render()`; do not mirror an unrelated local
    settings model.
 4. **Observe all public attributes.** The base class re-renders on observed
    attribute changes. Keep non-visual configuration attributes in the same
    list.
-5. **One render path.** Build the full shadow tree from current attributes and
-   replace it with `shadowRoot.replaceChildren(...)`. Do not maintain a
-   second incremental rendering path.
-6. **Shared stylesheets.** Construct each `CSSStyleSheet` once at module scope
+5. **Use full replacement when safe.** Build the full shadow tree from current
+   inputs and replace it with `shadowRoot.replaceChildren(...)`. This is the
+   default for simple presentational components.
+6. **Use targeted updates when persistence matters.** For interactive state,
+   preserve the existing nodes and update only their relevant properties when
+   replacement would lose focus, selection, input value, animation, open dialog
+   or popover state, or node identity.
+7. **Shared stylesheets.** Construct each `CSSStyleSheet` once at module scope
    and pass it to the base constructor. In consuming Vite projects, use
    `?inline` imports. Application-owned CSS stays with the consumer; package
    CSS remains structural or provides replaceable defaults.
-7. **Explicit registration.** Register once in the application's component
+8. **Explicit registration.** Register once in the application's component
    entrypoint. Importing a component class must not register it as a side
    effect.
-8. **Slots are the content API.** Use named slots only when distinct content
+9. **Slots are the content API.** Use named slots only when distinct content
    regions are part of the public contract.
 
 For a declarative configuration element, such as `EmblaRoute`, do not use the
 shadow-rendering base class. Extend `HTMLElement` and document why it does not
 render.
+
+## Persistent DOM example
+
+Use the same `EmblaComponent` lifecycle and `render()` method for a persistent
+shadow tree. Create stable nodes on the first render, then update them
+targetedly:
+
+```tsx
+export class StatefulEditor extends EmblaComponent {
+  static get observedAttributes(): readonly string[] {
+    return ['label'];
+  }
+
+  #status = 'idle';
+
+  get status(): string {
+    return this.#status;
+  }
+
+  set status(value: string) {
+    this.#status = value;
+    if (this.isConnected) this.render();
+  }
+
+  protected render(): void {
+    if (!this.shadowRoot) return;
+
+    let input = this.shadowRoot.querySelector('input');
+    if (!input) {
+      input = document.createElement('input');
+      this.shadowRoot.append(input);
+    }
+
+    input.setAttribute('aria-label', this.getAttribute('label') ?? 'Editor');
+    input.dataset.status = this.#status;
+  }
+}
+```
+
+Do not replace `input` when `label` or `status` changes. Keep this exception
+coherent: one component class, one `render()` path, native DOM nodes, and
+targeted updates. Do not add diffing, a virtual DOM, or a separate reactive
+rendering framework.
 
 ## Public attributes and events
 
@@ -122,6 +184,20 @@ render.
   kebab-case.
 - Use `boolean` attributes by presence. A missing or `"false"` value still
   means true.
+- Use typed properties for structured data or programmatic state. Prefer
+  attributes for declarative serializable configuration. Reflect selectively:
+  do not reflect every property or use reflection as a substitute for observed
+  attributes.
+- Use methods for imperative behavior and events for outward communication.
+- Do not set a property from an attribute callback and then reflect it back
+  unless the public contract explicitly requires reflection.
+- Properties set before connection or upgrade are read during the first
+  `connectedCallback()` render. Attribute changes while disconnected do not
+  render until connection; reconnection runs `render()` and reads current
+  attributes and properties.
+- Prefer public properties with explicit types and stable semantics. For
+  example, a property may accept `readonly string[]`, an object, or an enum
+  without serializing structured data into an attribute.
 - Prefer native events. For a custom event, dispatch one documented event with
   a typed `detail`:
 

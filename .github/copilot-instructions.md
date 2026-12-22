@@ -2,14 +2,15 @@
 
 ## Project purpose
 
-Embla is an ESM web-component foundation with a custom JSX factory, native
-Web Components utilities, TypeScript declarations, a small router/component
-set, and optional package-provided CSS. It has zero runtime dependencies and is
-not framework-specific.
+Embla is an opinionated, standards-based personal UI foundation and design
+system. It provides an ESM web-component foundation with a custom JSX factory,
+native Web Components utilities, TypeScript declarations, reusable components,
+and optional package-provided CSS. It has zero runtime dependencies and is not
+framework-specific.
 
-Embla is not a design system or theme. It may ship CSS required for predictable
-behavior and replaceable visual defaults, but it must not establish
-project-specific themes or design tokens.
+Embla may ship personal reusable tokens and visual defaults, but consuming
+projects own project-specific themes and presentation. COMPONENT_AUTHORING.md
+is the single source of truth for component structure and public APIs.
 
 ## CSS and component boundaries
 
@@ -27,8 +28,9 @@ project-specific themes or design tokens.
 
 - Extend `EmblaComponent`.
 - Declare every public attribute in `observedAttributes`.
-- Read public input from attributes and render with one
-  `shadowRoot.replaceChildren(...)` path.
+- Read public input from attributes and properties.
+- Use `shadowRoot.replaceChildren(...)` for simple rendering; stateful
+  components may preserve nodes and make targeted updates in `render()` instead.
 - Construct shared `CSSStyleSheet` instances once at module scope.
 - Register explicitly with `embla.register(ClassName)`; importing a class must
   not register it.

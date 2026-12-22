@@ -1,6 +1,8 @@
 /**
  * Base class for Embla's standard shadow-DOM rendering lifecycle.
- * Concrete classes declare observed attributes and render their shadow tree.
+ * Concrete classes declare observed attributes and implement render().
+ * The default implementation may replace the shadow tree; stateful components
+ * may preserve nodes and apply targeted updates in the same render method.
  */
 export abstract class EmblaComponent extends HTMLElement {
   readonly #stylesheets: readonly CSSStyleSheet[];

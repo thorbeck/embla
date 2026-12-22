@@ -90,4 +90,74 @@ describe('native browser component behavior', () => {
 
     expect(clickCount).toBe(1);
   });
+
+  it('preserves persistent shadow DOM identity and focus across updates', () => {
+    class BrowserPersistentEditor extends EmblaComponent {
+      static get observedAttributes(): readonly string[] {
+        return ['label'];
+      }
+
+      #status = 'idle';
+
+      get status(): string {
+        return this.#status;
+      }
+
+      set status(value: string) {
+        this.#status = value;
+        if (this.isConnected) this.render();
+      }
+
+      protected render(): void {
+        if (!this.shadowRoot) return;
+
+        let input = this.shadowRoot.querySelector('input');
+        if (!input) {
+          input = document.createElement('input');
+          this.shadowRoot.append(input);
+        }
+
+        input.setAttribute(
+          'aria-label',
+          this.getAttribute('label') ?? 'Editor'
+        );
+        input.dataset.status = this.#status;
+      }
+    }
+
+    embla.register(BrowserPersistentEditor);
+    const element = document.createElement(
+      'browser-persistent-editor'
+    ) as HTMLElement & {
+      status: string;
+    };
+    element.status = 'ready';
+    element.setAttribute('label', 'Primary editor');
+    document.body.append(element);
+
+    const input = element.shadowRoot?.querySelector('input');
+    expect(input).not.toBeNull();
+    if (input) input.value = 'abcd';
+    input?.focus();
+    input?.setSelectionRange(1, 3);
+
+    const originalInput = input;
+    element.setAttribute('label', 'Secondary editor');
+    element.status = 'saving';
+
+    expect(element.shadowRoot?.querySelector('input')).toBe(originalInput);
+    expect(originalInput?.getAttribute('aria-label')).toBe('Secondary editor');
+    expect(originalInput?.dataset.status).toBe('saving');
+    expect(document.activeElement?.shadowRoot?.activeElement).toBe(originalInput);
+    expect(originalInput?.value).toBe('abcd');
+    expect(originalInput?.selectionStart).toBe(1);
+    expect(originalInput?.selectionEnd).toBe(3);
+
+    element.setAttribute('unobserved', 'ignored');
+
+    expect(element.shadowRoot?.querySelector('input')).toBe(originalInput);
+    expect(originalInput?.value).toBe('abcd');
+    expect(originalInput?.selectionStart).toBe(1);
+    expect(originalInput?.selectionEnd).toBe(3);
+  });
 });
