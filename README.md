@@ -516,6 +516,17 @@ stylesheets, slotted content, keyboard focus, custom-element lifecycle, and
 interaction behavior. The browser suite intentionally targets Chromium only;
 additional engines require a separate, justified browser scope.
 
+Run the standalone Lean 4 button proof project:
+
+```bash
+npm run verify:proofs
+```
+
+The pinned project and walkthrough are documented in
+[proofs/README.md](proofs/README.md). The proof establishes properties of the
+Lean model, not automatically the TypeScript implementation or browser behavior;
+Vitest conformance tests connect the model and implementation pragmatically.
+
 ## Storybook on GitHub Pages
 
 Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.github/workflows/storybook-pages.yml).

@@ -30,3 +30,6 @@ storybook-static
 # Testing
 test-results
 playwright-report
+
+# Lean proofs
+proofs/.lake

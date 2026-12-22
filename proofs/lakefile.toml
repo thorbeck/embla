@@ -1,0 +1,7 @@
+name = "embla-proofs"
+version = "0.1.0"
+defaultTargets = ["Button"]
+
+[[lean_lib]]
+name = "Button"
+srcDir = "Proofs"

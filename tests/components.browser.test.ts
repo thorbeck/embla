@@ -188,6 +188,28 @@ describe('native browser component behavior', () => {
     expect(activationCount).toBe(0);
   });
 
+  it('treats false-valued button attributes as present and tracks transitions', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button');
+    document.body.append(element);
+    const getButton = () =>
+      element.shadowRoot?.querySelector('button');
+
+    expect(getButton()?.disabled).toBe(false);
+
+    element.setAttribute('disabled', 'false');
+    expect(getButton()?.disabled).toBe(true);
+
+    element.setAttribute('loading', 'false');
+    expect(getButton()?.disabled).toBe(true);
+
+    element.removeAttribute('disabled');
+    expect(getButton()?.disabled).toBe(true);
+
+    element.removeAttribute('loading');
+    expect(getButton()?.disabled).toBe(false);
+  });
+
   it('preserves persistent shadow DOM identity and focus across updates', () => {
     class BrowserPersistentEditor extends EmblaComponent {
       static get observedAttributes(): readonly string[] {

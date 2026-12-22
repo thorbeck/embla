@@ -55,6 +55,7 @@
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
+    "verify:proofs": "node scripts/verify-proofs.mjs",
     "test": "vitest run --project unit",
     "test:browser": "vitest run --project browser",
     "test:consumer": "npm run build && tsc -p tests/consumer/tsconfig.json",

@@ -3,6 +3,7 @@ import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button/button';
 import '../src/styles/tokens.css';
 import '../src/styles/button.css';
+import buttonProofSource from '../proofs/Proofs/Button.lean?raw';
 
 embla.register(EmblaButton);
 
@@ -81,6 +82,25 @@ export const Loading: Story = {
   args: {
     loading: true,
     label: 'Loading…',
+  },
+};
+
+export const FormalProof: Story = {
+  render: () => {
+    const container = document.createElement('section');
+
+    const button = document.createElement('embla-button');
+    button.textContent = 'Enabled only when neither attribute is present';
+
+    const status = document.createElement('p');
+    status.textContent =
+      'Proof status: verified by Lake in the independent pull-request proof job.';
+
+    const source = document.createElement('pre');
+    source.textContent = buttonProofSource;
+
+    container.append(button, status, source);
+    return container;
   },
 };
 

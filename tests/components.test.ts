@@ -68,6 +68,44 @@ describe('shipped components', () => {
     );
   });
 
+  it.each([
+    { disabled: false, loading: false, expected: false },
+    { disabled: true, loading: false, expected: true },
+    { disabled: false, loading: true, expected: true },
+    { disabled: true, loading: true, expected: true },
+  ])(
+    'matches the button state model for disabled=$disabled loading=$loading',
+    ({ disabled, loading, expected }) => {
+      embla.register(EmblaButton);
+      const element = document.createElement('embla-button');
+      if (disabled) element.setAttribute('disabled', '');
+      if (loading) element.setAttribute('loading', '');
+      document.body.append(element);
+
+      expect(element.shadowRoot?.querySelector('button')?.disabled).toBe(expected);
+    }
+  );
+
+  it('uses HTML attribute presence, including false-valued attributes', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button');
+    document.body.append(element);
+    const getButton = () =>
+      element.shadowRoot?.querySelector('button');
+
+    expect(getButton()?.disabled).toBe(false);
+
+    element.setAttribute('disabled', 'false');
+    expect(getButton()?.disabled).toBe(true);
+
+    element.removeAttribute('disabled');
+    element.setAttribute('loading', 'false');
+    expect(getButton()?.disabled).toBe(true);
+
+    element.removeAttribute('loading');
+    expect(getButton()?.disabled).toBe(false);
+  });
+
   it('disables the rendered button when loading is present', () => {
     embla.register(EmblaButton);
     const element = document.createElement('embla-button');
