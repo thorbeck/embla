@@ -1,0 +1,25 @@
+:host {
+  display: inline-block;
+}
+
+:host([disabled]),
+:host([loading]) {
+  pointer-events: none;
+}
+
+button [part='icon'] {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--embla-icon-button-color, currentColor);
+}
+
+button [part='icon'] svg {
+  display: block;
+}
+
+button [part='icon'] .icon-missing {
+  opacity: 0.5;
+  border: 1px dashed currentColor;
+}

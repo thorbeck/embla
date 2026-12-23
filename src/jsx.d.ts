@@ -54,6 +54,7 @@ declare global {
       'embla-route': RouteHTMLAttributes;
       'embla-link': LinkHTMLAttributes;
       'embla-button': ButtonComponentHTMLAttributes;
+      'embla-icon-button': IconButtonHTMLAttributes;
       
       // Icon component
       'embla-icon': IconHTMLAttributes;
@@ -196,6 +197,12 @@ declare global {
       size?: string | number;
       'stroke-width'?: string | number;
       color?: string;
+    }
+
+    interface IconButtonHTMLAttributes extends ButtonComponentHTMLAttributes {
+      name?: string;
+      icon?: string;
+      size?: string | number;
     }
 
     interface GridHTMLAttributes extends HTMLAttributes {

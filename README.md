@@ -456,6 +456,23 @@ always uses a native non-submitting `type="button"` internally:
 <embla-button variant="primary">Save</embla-button>
 ```
 
+For an icon plus a text label, use `EmblaIconButton`:
+
+```ts
+import { EmblaIconButton, embla } from '@thorbeck/embla';
+
+embla.register(EmblaIconButton);
+```
+
+```html
+<embla-icon-button name="save" variant="primary">Save</embla-icon-button>
+```
+
+`EmblaIconButton` always renders the icon before the text label and exposes
+`name` (or `icon`) for the registry name, `size`, `variant`, `disabled`, and
+`loading`. It keeps the same native non-submitting button behavior as
+`EmblaButton`.
+
 Prefer native HTML for form controls. Import Embla's optional button stylesheet
 and use the `embla-button` class for submit/reset behavior:
 

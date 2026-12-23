@@ -1,11 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button/button';
+import { EmblaIconButton } from '../src/components/icon-button/icon-button';
+import { setIconRegistry } from '../src/icons';
+import { iconRegistry } from 'virtual:embla-icons';
 import '../src/styles/tokens.css';
 import '../src/styles/button.css';
 import buttonProofSource from '../proofs/Proofs/Button.lean?raw';
 
 embla.register(EmblaButton);
+embla.register(EmblaIconButton);
+setIconRegistry(iconRegistry);
 
 type ButtonArgs = {
   label: string;
@@ -69,6 +74,16 @@ export const Danger: Story = {
 export const Tertiary: Story = {
   args: {
     variant: 'tertiary',
+  },
+};
+
+export const IconButton: Story = {
+  render: () => {
+    const element = document.createElement('embla-icon-button');
+    element.setAttribute('name', 'home');
+    element.setAttribute('variant', 'primary');
+    element.textContent = 'Go home';
+    return element;
   },
 };
 

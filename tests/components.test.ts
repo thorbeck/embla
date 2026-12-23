@@ -7,6 +7,7 @@ import { EmblaLink } from '../src/router/link';
 import { EmblaRoute } from '../src/router/route';
 import { EmblaRouter } from '../src/router/router';
 import { EmblaIcon } from '../src/components/icon/icon';
+import { EmblaIconButton } from '../src/components/icon-button';
 import { clearIconRegistry, setIconRegistry } from '../src/icons';
 
 afterEach(() => {
@@ -151,6 +152,44 @@ describe('shipped components', () => {
     document.body.append(element);
 
     expect(element.shadowRoot?.querySelector('.icon-missing')).not.toBeNull();
+  });
+
+  it('renders an icon before the slotted text in EmblaIconButton', () => {
+    setIconRegistry({
+      plus: {
+        viewBox: '0 0 24 24',
+        nodes: [{ tag: 'path', attributes: { d: 'M12 5v14M5 12h14' } }],
+      },
+    });
+    embla.register(EmblaIconButton);
+    const element = document.createElement('embla-icon-button');
+    element.setAttribute('name', 'plus');
+    element.setAttribute('size', '20');
+    element.textContent = 'Add';
+    document.body.append(element);
+
+    const button = element.shadowRoot?.querySelector('button');
+    const icon = button?.querySelector('[part="icon"]');
+    const label = button?.querySelector('[part="label"]');
+    const svg = icon?.querySelector('svg');
+
+    expect(icon).not.toBeNull();
+    expect(label?.querySelector('slot')).not.toBeNull();
+    expect(svg?.getAttribute('width')).toBe('20');
+    expect(svg?.querySelector('path')?.getAttribute('d')).toBe(
+      'M12 5v14M5 12h14'
+    );
+  });
+
+  it('supports the icon alias and disabled state on EmblaIconButton', () => {
+    embla.register(EmblaIconButton);
+    const element = document.createElement('embla-icon-button');
+    element.setAttribute('icon', 'save');
+    element.setAttribute('disabled', '');
+    element.textContent = 'Save';
+    document.body.append(element);
+
+    expect(element.shadowRoot?.querySelector('button')?.disabled).toBe(true);
   });
 });
 
