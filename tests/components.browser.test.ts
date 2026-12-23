@@ -5,6 +5,7 @@ import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button';
 import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
+import fontsStyles from '../src/styles/fonts.css?inline';
 import buttonStyles from '../src/styles/button.css?inline';
 import formStyles from '../src/styles/form.css?inline';
 import layoutStyles from '../src/styles/layout.css?inline';
@@ -48,6 +49,34 @@ afterEach(() => {
 });
 
 describe('native browser component behavior', () => {
+  it('uses the package default font pair and supports public overrides', () => {
+    addTestStyles(fontsStyles, resetStyles, tokensStyles);
+
+    const heading = document.createElement('h2');
+    heading.textContent = 'Heading';
+    const paragraph = document.createElement('p');
+    paragraph.textContent = 'Body text';
+    document.body.append(heading, paragraph);
+
+    expect(getComputedStyle(document.documentElement).fontFamily).toContain(
+      'Nunito Sans'
+    );
+    expect(getComputedStyle(paragraph).fontFamily).toContain('Nunito Sans');
+    expect(getComputedStyle(heading).fontFamily).toContain('Lora');
+
+    document.documentElement.style.setProperty(
+      '--embla-font-sans',
+      'system-ui, sans-serif'
+    );
+    document.documentElement.style.setProperty(
+      '--embla-font-heading',
+      'Georgia, serif'
+    );
+
+    expect(getComputedStyle(paragraph).fontFamily).toContain('system-ui');
+    expect(getComputedStyle(heading).fontFamily).toContain('Georgia');
+  });
+
   it('renders fixed and intrinsically responsive Grid layouts', () => {
     addTestStyles(tokensStyles, layoutStyles);
 

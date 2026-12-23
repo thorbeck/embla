@@ -18,6 +18,21 @@ html {
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
   color-scheme: light dark;
+  font-family: var(
+    --embla-font-sans,
+    'Nunito Sans',
+    system-ui,
+    sans-serif
+  );
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--embla-font-heading, 'Lora', serif);
 }
 
 /* Reapply the pointer cursor for anchor tags */

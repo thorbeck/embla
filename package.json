@@ -35,6 +35,7 @@
       "import": "./dist/vite.js"
     },
     "./tokens.css": "./dist/tokens.css",
+    "./fonts.css": "./dist/styles/fonts.css",
     "./reset.css": "./dist/reset.css",
     "./component.css": "./dist/component.css",
     "./button.css": "./dist/button.css",

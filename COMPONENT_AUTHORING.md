@@ -198,7 +198,8 @@ rendering framework.
 
 Package foundations are exposed as `--embla-*` CSS custom properties in
 `tokens.css`. Spacing uses the `--embla-space-*` scale, control dimensions use
-`--embla-size-control-*`, typography uses `--embla-text-*`, borders/radii use
+`--embla-size-control-*`, typography uses `--embla-text-*` and font-family hooks
+`--embla-font-sans` / `--embla-font-heading`, borders/radii use
 `--embla-border-*` and `--embla-radius-*`, elevation uses `--embla-shadow-*`,
 motion uses `--embla-motion-*`, and focus use `--embla-focus-*`.
 

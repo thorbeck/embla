@@ -1,7 +1,13 @@
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 import { resolve } from 'path';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
+import {
+  copyFileSync,
+  cpSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'fs';
 import { emblaIconPlugin } from './src/vite';
 
 export default defineConfig({
@@ -39,6 +45,10 @@ export default defineConfig({
         copyFileSync('src/styles/form.css', 'dist/form.css');
         copyFileSync('src/styles/layout.css', 'dist/layout.css');
         copyFileSync('src/styles/surface.css', 'dist/surface.css');
+        mkdirSync('dist/styles', { recursive: true });
+        mkdirSync('dist/fonts', { recursive: true });
+        copyFileSync('src/styles/fonts.css', 'dist/styles/fonts.css');
+        cpSync('src/fonts', 'dist/fonts', { recursive: true });
 
         const indexPath = 'dist/index.d.ts';
         const indexContent = readFileSync(indexPath, 'utf-8');

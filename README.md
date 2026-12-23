@@ -322,6 +322,7 @@ The package also publishes optional CSS entrypoints:
 ```ts
 import '@thorbeck/embla/reset.css';
 import '@thorbeck/embla/tokens.css';
+import '@thorbeck/embla/fonts.css';
 import '@thorbeck/embla/layout.css';
 import '@thorbeck/embla/surface.css';
 import componentStyles from '@thorbeck/embla/component.css?inline';
@@ -331,6 +332,7 @@ componentSheet.replaceSync(componentStyles);
 ```
 
 - `reset.css` is an optional document-level reset.
+- `fonts.css` self-hosts the Nunito Sans interface font and Lora heading font.
 - `tokens.css` provides optional primitive and semantic color tokens with
   light/dark mappings.
 - `component.css` contains structural rules for a shadow root.
@@ -364,6 +366,8 @@ Override foundations normally:
   --embla-space-2: 0.625rem;
   --embla-radius-md: 0.5rem;
   --embla-motion-duration-fast: 100ms;
+  --embla-font-sans: 'Nunito Sans', system-ui, sans-serif;
+  --embla-font-heading: 'Lora', Georgia, serif;
 }
 ```
 
