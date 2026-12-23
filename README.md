@@ -27,6 +27,46 @@ structural, and default component rules so shipped components work predictably.
 Visual defaults are exposed through CSS custom properties and component parts so
 consuming projects can replace or theme them without changing Embla behavior.
 
+## Design-system vocabulary
+
+Embla groups capabilities at three levels:
+
+- **Foundations** are the shared tokens and optional CSS entrypoints.
+- **Primitives** are reusable composition or behavior that can stand on its own.
+  Native HTML and CSS are valid primitives.
+- **Composed/specialized components** combine primitives for a reusable
+  interface pattern. Project-specific presentation and specialized behavior
+  remain consumer-owned unless a stable, reusable need emerges.
+
+The labels below distinguish what is present today from possible future
+candidates. "Candidate" means an example or direction for taxonomy reference,
+not a commitment to ship or a claim that the item already exists.
+
+| Group | Current Embla capabilities | Examples and candidates |
+| --- | --- | --- |
+| **Layout** | Optional CSS supports project-specific layout. Grid and Stack are not shipped components. | Declarative **Grid** and **Stack** primitives may be considered for uniform composition; unequal or asymmetric layouts remain consumer-owned CSS. |
+| **Actions** | `EmblaButton`, `EmblaIcon`, and the native `<button>` plus `embla-button` stylesheet. | Button group, toggle button, and menu. |
+| **Forms and input** | Native input, textarea, select, checkbox, radio, and Embla's native-control styling guidance. | Field, switch, slider, and any more specialized form primitive. |
+| **Overlays** | No overlay component is currently shipped. | Dialog, popover, tooltip, and drawer. |
+| **Navigation** | `EmblaRouter`, `EmblaRoute`, and `EmblaLink`. | Tabs, breadcrumbs, and pagination. |
+| **Feedback** | No dedicated feedback component is currently shipped. | Alert, toast, badge, spinner, progress, and skeleton. |
+| **Surfaces** | Optional reset, token, component, and button CSS provide structural foundations. | Surface, card, and panel. |
+| **Disclosure** | No disclosure component is currently shipped. | Collapsible and accordion. |
+| **Data presentation** | No package data-presentation component is currently shipped. | Table, list, description list, and avatar. |
+
+Layout composition favors declarative markup for repeated uniform structures:
+use CSS Grid for layout composition and Flexbox for component internals when it
+fits. These are preferences, not prohibitions. Any Grid child should be usable
+as a native element directly; no mandatory grid-item wrapper should be imposed.
+Native CSS remains the appropriate tool for unequal or project-specific layout
+patterns.
+
+Embla will grow based on project needs rather than as a promise to provide a
+comprehensive widget library. Prefer native elements and CSS when they already
+provide the required semantics and behavior, and add an Embla primitive or
+composed component only when it adds meaningful reusable behavior or
+encapsulation.
+
 ## Installation
 
 ```bash
