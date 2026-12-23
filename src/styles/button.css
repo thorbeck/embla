@@ -2,6 +2,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-block-size: var(--embla-button-height, var(--embla-size-control-md, 2.5rem));
+  inline-size: var(--embla-button-width, auto);
   gap: var(--embla-button-gap, var(--embla-space-2, 0.5rem));
   padding: var(--embla-button-padding, var(--embla-space-2, 0.5rem) var(--embla-space-5, 1.25rem));
   border: var(--embla-button-border-width, var(--embla-border-width, 1px)) solid
@@ -21,13 +23,27 @@
   font-size: var(--embla-button-font-size, var(--embla-text-size-sm, 0.875rem));
   font-weight: var(--embla-button-font-weight, var(--embla-text-weight-medium, 500));
   line-height: var(--embla-button-line-height, var(--embla-text-line-height-normal, 1.5));
+  box-shadow: var(--embla-button-shadow, var(--embla-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.12)));
+  transform: var(--embla-button-transform, none);
+  transform-origin: center;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
   transition: var(
     --embla-button-transition,
     background-color var(--embla-motion-duration-fast, 150ms),
     border-color var(--embla-motion-duration-fast, 150ms),
-    color var(--embla-motion-duration-fast, 150ms));
+    box-shadow var(--embla-motion-duration-fast, 150ms),
+    color var(--embla-motion-duration-fast, 150ms),
+    transform var(--embla-motion-duration-fast, 150ms));
   white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .embla-button:hover:not(:disabled) {
+    transform: var(--embla-button-transform-hover, translateY(-1px));
+    box-shadow: var(--embla-button-shadow-hover, var(--embla-shadow-md, 0 4px 12px rgb(0 0 0 / 0.16)));
+  }
 }
 
 .embla-button:hover:not(:disabled) {
@@ -37,6 +53,8 @@
 }
 
 .embla-button:active:not(:disabled) {
+  transform: var(--embla-button-transform-active, translateY(0));
+  box-shadow: var(--embla-button-shadow-active, var(--embla-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.12)));
   background-color: var(--embla-button-background-active, var(--embla-button-primary-background-active, var(--embla-color-action-primary-bg-active, #c2410c)));
   border-color: var(--embla-button-border-color-active, var(--embla-button-primary-border-color-active, var(--embla-color-action-primary-border-active, #c2410c)));
   color: var(--embla-button-color-active, var(--embla-button-primary-color-active, var(--embla-color-action-primary-fg-active, #ffffff)));
@@ -107,6 +125,8 @@
   border-color: var(--embla-button-disabled-border-color, var(--embla-color-action-disabled-border, #e5e5e5));
   color: var(--embla-button-disabled-color, var(--embla-color-action-disabled-fg, #525252));
   opacity: var(--embla-button-disabled-opacity, 1);
+  box-shadow: var(--embla-button-disabled-shadow, none);
+  transform: var(--embla-button-disabled-transform, none);
   cursor: not-allowed;
 }
 
@@ -114,6 +134,8 @@
   background-color: var(--embla-button-loading-background, var(--embla-color-action-loading-bg, #f5f5f5));
   border-color: var(--embla-button-loading-border-color, var(--embla-color-action-loading-border, #737373));
   color: var(--embla-button-loading-color, var(--embla-color-action-loading-fg, #525252));
+  box-shadow: var(--embla-button-loading-shadow, none);
+  transform: var(--embla-button-loading-transform, none);
 }
 
 @media (forced-colors: active) {
@@ -129,5 +151,6 @@
 @media (prefers-reduced-motion: reduce) {
   .embla-button {
     transition: none;
+    transform: none;
   }
 }

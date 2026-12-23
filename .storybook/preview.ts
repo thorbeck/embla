@@ -26,11 +26,14 @@ const preview: Preview = {
   decorators: [
     (story, context) => {
       const selectedTheme = context.globals.theme as ThemeOption;
+      const { documentElement } = document;
 
       if (selectedTheme === 'system') {
-        document.documentElement.removeAttribute('data-theme');
+        documentElement.removeAttribute('data-theme');
+        documentElement.style.removeProperty('color-scheme');
       } else {
-        document.documentElement.setAttribute('data-theme', selectedTheme);
+        documentElement.setAttribute('data-theme', selectedTheme);
+        documentElement.style.colorScheme = selectedTheme;
       }
 
       return story();

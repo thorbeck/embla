@@ -211,14 +211,26 @@
     var(--embla-color-error-700),
     #b91c1c
   );
-  --embla-color-action-danger-bg-hover: #991b1b;
-  --embla-color-action-danger-bg-active: #7f1d1d;
+  --embla-color-action-danger-bg-hover: light-dark(
+    #991b1b,
+    #dc2626
+  );
+  --embla-color-action-danger-bg-active: light-dark(
+    #7f1d1d,
+    #f87171
+  );
   --embla-color-action-danger-fg-default: light-dark(
     var(--embla-color-neutral-0),
     #fee2e2
   );
-  --embla-color-action-danger-fg-hover: var(--embla-color-neutral-0);
-  --embla-color-action-danger-fg-active: var(--embla-color-neutral-0);
+  --embla-color-action-danger-fg-hover: light-dark(
+    var(--embla-color-neutral-0),
+    var(--embla-color-neutral-950)
+  );
+  --embla-color-action-danger-fg-active: light-dark(
+    var(--embla-color-neutral-0),
+    var(--embla-color-neutral-950)
+  );
   --embla-color-action-danger-border-default: light-dark(
     var(--embla-color-error-700),
     #ef4444
@@ -280,9 +292,32 @@
 :root[data-theme='light'],
 :where([data-theme='light']) {
   color-scheme: light;
+  --embla-color-action-primary-bg-default: var(--embla-color-orange-500);
+  --embla-color-action-primary-bg-hover: var(--embla-color-orange-600);
+  --embla-color-action-primary-bg-active: var(--embla-color-orange-700);
+  --embla-color-action-primary-fg-default: var(--embla-color-neutral-900);
+  --embla-color-action-primary-fg-hover: var(--embla-color-neutral-900);
+  --embla-color-action-primary-fg-active: var(--embla-color-neutral-0);
 }
 
 :root[data-theme='dark'],
 :where([data-theme='dark']) {
   color-scheme: dark;
+  --embla-color-action-primary-bg-default: var(--embla-color-orange-400);
+  --embla-color-action-primary-bg-hover: var(--embla-color-orange-300);
+  --embla-color-action-primary-bg-active: var(--embla-color-orange-200);
+  --embla-color-action-primary-fg-default: var(--embla-color-neutral-950);
+  --embla-color-action-primary-fg-hover: var(--embla-color-neutral-950);
+  --embla-color-action-primary-fg-active: var(--embla-color-neutral-950);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --embla-color-action-primary-bg-default: var(--embla-color-orange-400);
+    --embla-color-action-primary-bg-hover: var(--embla-color-orange-300);
+    --embla-color-action-primary-bg-active: var(--embla-color-orange-200);
+    --embla-color-action-primary-fg-default: var(--embla-color-neutral-950);
+    --embla-color-action-primary-fg-hover: var(--embla-color-neutral-950);
+    --embla-color-action-primary-fg-active: var(--embla-color-neutral-950);
+  }
 }

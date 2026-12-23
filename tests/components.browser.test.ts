@@ -332,6 +332,33 @@ describe('native browser component behavior', () => {
     );
   });
 
+  it('updates native and shadow button colors when the global theme changes', async () => {
+    addTestStyles(resetStyles, tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    const native = document.createElement('button');
+    native.className = 'embla-button';
+    const shadow = document.createElement('embla-button');
+    document.body.append(native, shadow);
+
+    const inner = shadow.shadowRoot?.querySelector('button') as HTMLButtonElement | null;
+    expect(inner).not.toBeNull();
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    const lightNative = getComputedStyle(native).backgroundColor;
+    const lightShadow = getComputedStyle(inner as HTMLButtonElement).backgroundColor;
+
+    document.documentElement.setAttribute('data-theme', 'dark');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    const darkNative = getComputedStyle(native).backgroundColor;
+    const darkShadow = getComputedStyle(inner as HTMLButtonElement).backgroundColor;
+
+    expect(lightNative).toBe(lightShadow);
+    expect(darkNative).toBe(darkShadow);
+    expect(lightNative).not.toBe(darkNative);
+  });
+
   it('keeps usable button fallbacks without optional token CSS', () => {
     embla.register(EmblaButton);
     const shadow = document.createElement('embla-button');
