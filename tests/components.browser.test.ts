@@ -1,15 +1,214 @@
-import { userEvent } from '@vitest/browser/context';
+import { cdp, userEvent } from '@vitest/browser/context';
 import { afterEach, describe, expect, it } from 'vitest';
 import { EmblaComponent } from '../src/component';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button';
+import resetStyles from '../src/styles/reset.css?inline';
+import tokensStyles from '../src/styles/tokens.css?inline';
+import buttonStyles from '../src/styles/button.css?inline';
+
+function addTestStyles(...styles: readonly string[]): void {
+  for (const css of styles) {
+    const style = document.createElement('style');
+    style.dataset.emblaTestStyle = 'true';
+    style.textContent = css;
+    document.head.append(style);
+  }
+}
+
+function contrastRatio(first: string, second: string): number {
+  const parse = (value: string): number[] => {
+    const match = value.match(/[\d.]+/g);
+    if (!match || match.length < 3) return [0, 0, 0];
+    return match.slice(0, 3).map(Number);
+  };
+  const luminance = (value: string): number => {
+    const channels = parse(value).map((channel) => {
+      const srgb = channel / 255;
+      return srgb <= 0.03928
+        ? srgb / 12.92
+        : ((srgb + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const lighter = Math.max(luminance(first), luminance(second));
+  const darker = Math.min(luminance(first), luminance(second));
+  return (lighter + 0.05) / (darker + 0.05);
+}
 
 afterEach(() => {
   document.body.replaceChildren();
+  document.querySelectorAll('[data-embla-test-style]').forEach((style) => style.remove());
+  document.documentElement.removeAttribute('data-theme');
+  document.documentElement.removeAttribute('style');
   window.history.replaceState({}, '', '/');
 });
 
 describe('native browser component behavior', () => {
+  it('supports explicit, system, and scoped color schemes', async () => {
+    addTestStyles(resetStyles, tokensStyles);
+    const probe = document.createElement('div');
+    document.body.append(probe);
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    probe.style.color = 'var(--embla-color-text-primary)';
+    probe.style.background = 'var(--embla-color-background)';
+    expect(getComputedStyle(probe).color).toBe('rgb(23, 23, 23)');
+    expect(getComputedStyle(probe).backgroundColor).toBe('rgb(250, 250, 250)');
+
+    const darkScope = document.createElement('div');
+    darkScope.setAttribute('data-theme', 'dark');
+    darkScope.style.color = 'var(--embla-color-text-primary)';
+    darkScope.style.background = 'var(--embla-color-background)';
+    probe.append(darkScope);
+    expect(getComputedStyle(darkScope).color).toBe('rgb(250, 250, 250)');
+    expect(getComputedStyle(darkScope).backgroundColor).toBe('rgb(10, 10, 10)');
+
+    const lightScope = document.createElement('div');
+    lightScope.setAttribute('data-theme', 'light');
+    lightScope.style.color = 'var(--embla-color-text-primary)';
+    lightScope.style.background = 'var(--embla-color-background)';
+    darkScope.append(lightScope);
+    expect(getComputedStyle(lightScope).color).toBe('rgb(23, 23, 23)');
+    expect(getComputedStyle(lightScope).backgroundColor).toBe('rgb(250, 250, 250)');
+
+    document.documentElement.removeAttribute('data-theme');
+    await cdp().send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-color-scheme', value: 'dark' }],
+    });
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(getComputedStyle(probe).color).toBe('rgb(250, 250, 250)');
+    expect(getComputedStyle(probe).backgroundColor).toBe('rgb(10, 10, 10)');
+
+    await cdp().send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-color-scheme', value: 'light' }],
+    });
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(getComputedStyle(probe).color).toBe('rgb(23, 23, 23)');
+  });
+
+  it('recomputes primitive and semantic overrides through nested Shadow DOM scopes', () => {
+    addTestStyles(tokensStyles);
+    const nested = document.createElement('div');
+    nested.setAttribute('data-theme', 'dark');
+    nested.style.setProperty('--embla-color-orange-500', 'rgb(20, 120, 180)');
+    nested.style.setProperty(
+      '--embla-color-action-secondary-bg-default',
+      'rgb(30, 60, 90)'
+    );
+    document.body.append(nested);
+
+    embla.register(EmblaButton);
+    const semanticButton = document.createElement('embla-button');
+    semanticButton.setAttribute('variant', 'secondary');
+    nested.append(semanticButton);
+
+    const semanticInner = semanticButton.shadowRoot?.querySelector('button');
+    expect(semanticInner).not.toBeNull();
+    expect(getComputedStyle(semanticInner as HTMLButtonElement).backgroundColor).toBe(
+      'rgb(30, 60, 90)'
+    );
+
+    const publicButton = document.createElement('embla-button');
+    publicButton.setAttribute('variant', 'secondary');
+    publicButton.style.setProperty('--embla-button-background', 'rgb(40, 50, 60)');
+    nested.append(publicButton);
+
+    const publicInner = publicButton.shadowRoot?.querySelector('button');
+    expect(getComputedStyle(publicInner as HTMLButtonElement).backgroundColor).toBe(
+      'rgb(40, 50, 60)'
+    );
+
+    const primitiveProbe = document.createElement('div');
+    primitiveProbe.style.background = 'var(--embla-color-orange-500)';
+    nested.append(primitiveProbe);
+    expect(getComputedStyle(primitiveProbe).backgroundColor).toBe(
+      'rgb(20, 120, 180)'
+    );
+  });
+
+  it('uses the same semantic action colors for native and shadow buttons', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.style.setProperty(
+      '--embla-color-action-primary-bg-default',
+      'rgb(12, 34, 56)'
+    );
+
+    const native = document.createElement('button');
+    native.className = 'embla-button';
+    const shadow = document.createElement('embla-button');
+    document.body.append(native, shadow);
+
+    const inner = shadow.shadowRoot?.querySelector('button');
+    expect(getComputedStyle(native).backgroundColor).toBe('rgb(12, 34, 56)');
+    expect(getComputedStyle(inner as HTMLButtonElement).backgroundColor).toBe(
+      'rgb(12, 34, 56)'
+    );
+  });
+
+  it('keeps usable button fallbacks without optional token CSS', () => {
+    embla.register(EmblaButton);
+    const shadow = document.createElement('embla-button');
+    const native = document.createElement('button');
+    native.className = 'embla-button';
+    native.setAttribute('aria-busy', 'true');
+    document.body.append(native, shadow);
+
+    const inner = shadow.shadowRoot?.querySelector('button');
+    expect(getComputedStyle(native).backgroundColor).not.toBe('');
+    expect(getComputedStyle(inner as HTMLButtonElement).backgroundColor).not.toBe('');
+  });
+
+  it('preserves contrast pairs, focus, forced colors, and reduced motion', async () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    const pairs: readonly [string, string][] = [
+      ['--embla-color-text-primary', '--embla-color-background'],
+      ['--embla-color-text-secondary', '--embla-color-surface'],
+      ['--embla-color-feedback-success-fg', '--embla-color-feedback-success-bg'],
+      ['--embla-color-feedback-error-fg', '--embla-color-feedback-error-bg'],
+      ['--embla-color-feedback-warning-fg', '--embla-color-feedback-warning-bg'],
+      ['--embla-color-feedback-info-fg', '--embla-color-feedback-info-bg'],
+      ['--embla-color-action-primary-fg-default', '--embla-color-action-primary-bg-default'],
+    ];
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.setAttribute('data-theme', theme);
+      for (const [foreground, background] of pairs) {
+        const probe = document.createElement('div');
+        probe.style.color = `var(${foreground})`;
+        probe.style.background = `var(${background})`;
+        document.body.append(probe);
+        const style = getComputedStyle(probe);
+        expect(contrastRatio(style.color, style.backgroundColor)).toBeGreaterThanOrEqual(
+          4.5
+        );
+        probe.remove();
+      }
+    }
+
+    await cdp().send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'forced-colors', value: 'active' }],
+    });
+    await cdp().send('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    });
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    const button = document.createElement('button');
+    button.className = 'embla-button';
+    button.textContent = 'Check';
+    document.body.append(button);
+    button.focus();
+    const style = getComputedStyle(button);
+    expect(style.outlineStyle).not.toBe('none');
+    expect(style.transitionDuration).toBe('0s');
+  });
+
   it('registers, connects, reconnects, and renders observed attributes', () => {
     class BrowserProfileCard extends EmblaComponent {
       static get observedAttributes(): readonly string[] {

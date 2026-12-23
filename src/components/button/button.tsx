@@ -19,8 +19,16 @@ export class EmblaButton extends EmblaComponent {
     if (!this.shadowRoot) return;
 
     const disabled = this.hasAttribute('disabled') || this.hasAttribute('loading');
+    const loading = this.hasAttribute('loading');
+    const variant = this.getAttribute('variant') ?? 'primary';
     this.shadowRoot.replaceChildren(
-      <button part="button" type="button" disabled={disabled}>
+      <button
+        part="button"
+        type="button"
+        disabled={disabled}
+        data-variant={variant}
+        aria-busy={loading ? 'true' : 'false'}
+      >
         <slot></slot>
       </button>
     );

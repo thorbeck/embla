@@ -194,6 +194,39 @@ coherent: one component class, one `render()` path, native DOM nodes, and
 targeted updates. Do not add diffing, a virtual DOM, or a separate reactive
 rendering framework.
 
+## CSS schemes and themes
+
+Embla separates scheme selection from consumer visual identity:
+
+- Primitive palette tokens are stable named colors.
+- Semantic role/state/action tokens describe interface meaning.
+- Component aliases such as `--embla-button-*` are public component hooks.
+
+Import `@thorbeck/embla/tokens.css` for the package defaults. No
+`data-theme` attribute selects the system scheme, and `prefers-color-scheme`
+updates while the page remains open. Use `data-theme="light"` or
+`data-theme="dark"` for an explicit document or nested scope. Direct
+`color-scheme: light` or `color-scheme: dark` declarations are also supported.
+An explicit local or root selector takes precedence over the system fallback.
+
+Consumer-owned selectors and custom properties own visual identity and may
+change primitives, semantic tokens, or public component hooks. Custom
+properties inherit through Shadow DOM; package aliases must not mask a public
+override set on an ancestor or component element. Normal CSS cascade
+specificity applies, without requiring Embla cascade layers.
+
+`reset.css`, `tokens.css`, `button.css`, and component stylesheets are optional
+and independently usable. In particular, reset import order must not defeat an
+explicit scheme. For native controls, import `button.css` and use its
+`embla-button` class. For package components, the component stylesheet supplies
+usable fallbacks and public `--embla-*` hooks.
+
+Preference persistence, initial selection before first paint, switch controls,
+and application-wide styling belong to the consumer. Do not require a theme
+JavaScript controller or runtime dependency.
+An optional early `<meta name="color-scheme" content="light dark">` hint can
+make native browser UI available before application CSS loads.
+
 ## Public attributes and events
 
 - Keep tag names, attributes, slot names, and event names lowercase and

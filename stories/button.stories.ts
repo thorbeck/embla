@@ -115,3 +115,48 @@ export const NativeForm: Story = {
     return form;
   },
 };
+
+export const NativeAndShadow: Story = {
+  render: () => {
+    const section = document.createElement('section');
+    section.style.display = 'grid';
+    section.style.gap = '1rem';
+
+    const native = document.createElement('button');
+    native.className = 'embla-button embla-button--secondary';
+    native.type = 'button';
+    native.textContent = 'Native button';
+
+    const shadow = document.createElement('embla-button');
+    shadow.setAttribute('variant', 'secondary');
+    shadow.textContent = 'Shadow button';
+
+    section.append(native, shadow);
+    return section;
+  },
+};
+
+export const ScopedTheme: Story = {
+  render: () => {
+    const darkPage = document.createElement('section');
+    darkPage.setAttribute('data-theme', 'dark');
+    darkPage.style.padding = '1rem';
+    darkPage.style.background = 'var(--embla-color-background)';
+    darkPage.style.color = 'var(--embla-color-text-primary)';
+
+    const lightScope = document.createElement('div');
+    lightScope.setAttribute('data-theme', 'light');
+    lightScope.style.marginTop = '1rem';
+    lightScope.style.padding = '1rem';
+    lightScope.style.background = 'var(--embla-color-surface)';
+    lightScope.style.color = 'var(--embla-color-text-primary)';
+
+    const shadow = document.createElement('embla-button');
+    shadow.setAttribute('variant', 'secondary');
+    shadow.textContent = 'Scoped shadow button';
+    lightScope.append(shadow);
+
+    darkPage.append(document.createTextNode('Dark page'), lightScope);
+    return darkPage;
+  },
+};

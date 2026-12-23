@@ -160,7 +160,11 @@ function createTokenCard(token: string): HTMLElement {
     .trim();
 
   const value = document.createElement('div');
-  value.textContent = resolvedValue || '(not resolved)';
+  const resolvedColor = getComputedStyle(swatch).backgroundColor;
+  value.textContent =
+    resolvedColor !== 'rgba(0, 0, 0, 0)'
+      ? `${resolvedColor} (${resolvedValue})`
+      : resolvedValue || '(not resolved)';
   value.style.fontSize = '0.75rem';
   value.style.opacity = '0.85';
   value.style.color = 'var(--embla-color-text-secondary)';

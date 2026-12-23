@@ -147,6 +147,44 @@ The canonical token contract is [src/styles/tokens.css](src/styles/tokens.css).
 
 These entrypoints still do not establish an application theme. Consuming applications remain
 responsible for their visual language and may replace the supplied styles.
+
+When `tokens.css` is present, document schemes are CSS-native:
+
+```html
+<html data-theme="light">
+  <!-- No data-theme follows prefers-color-scheme. -->
+</html>
+```
+
+`data-theme="light"` and `data-theme="dark"` remain supported explicit
+selectors. With no `data-theme`, the document follows the operating-system
+preference and updates without JavaScript. A subtree can use the same selector
+for a local scheme:
+
+```html
+<section data-theme="dark">
+  <article data-theme="light">Scoped light theme</article>
+</section>
+```
+
+Consumers may also set `color-scheme: light` or `color-scheme: dark`
+directly. Custom properties cascade normally through document, subtree,
+element, and Shadow DOM boundaries. Override primitives, semantic roles, or
+public `--embla-*` component hooks rather than introducing a second token
+system. Package component aliases are fallbacks; an element or ancestor
+override for a public component property reaches the rendered control.
+
+Importing `reset.css` does not replace an explicit scheme. The reset and all
+other Embla CSS entrypoints remain optional and independently importable.
+Preference persistence, initial selection before first paint, theme controls,
+and application-wide presentation remain consumer-owned.
+To allow native controls and the browser itself to choose before application
+CSS loads, an optional early head hint is:
+
+```html
+<meta name="color-scheme" content="light dark">
+```
+
 `EmblaButton` exposes `--embla-button-background`,
 `--embla-button-background-hover`, `--embla-button-border-color`,
 `--embla-button-background-active`, `--embla-button-border-color-hover`,

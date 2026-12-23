@@ -1,150 +1,5 @@
 :host {
   display: inline-block;
-
-  /* Component tokens (semantic aliases) */
-  --embla-button-primary-background: var(
-    --embla-color-action-primary-bg-default,
-    #f97316
-  );
-  --embla-button-primary-background-hover: var(
-    --embla-color-action-primary-bg-hover,
-    #ea580c
-  );
-  --embla-button-primary-background-active: var(
-    --embla-color-action-primary-bg-active,
-    #c2410c
-  );
-  --embla-button-primary-border-color: var(
-    --embla-color-action-primary-border-default,
-    #ea580c
-  );
-  --embla-button-primary-border-color-hover: var(
-    --embla-color-action-primary-border-hover,
-    #c2410c
-  );
-  --embla-button-primary-border-color-active: var(
-    --embla-color-action-primary-border-active,
-    #c2410c
-  );
-  --embla-button-primary-color: var(--embla-color-action-primary-fg-default, #171717);
-  --embla-button-primary-color-hover: var(
-    --embla-color-action-primary-fg-hover,
-    #171717
-  );
-  --embla-button-primary-color-active: var(
-    --embla-color-action-primary-fg-active,
-    #ffffff
-  );
-
-  --embla-button-secondary-background: var(
-    --embla-color-action-secondary-bg-default,
-    transparent
-  );
-  --embla-button-secondary-background-hover: var(
-    --embla-color-action-secondary-bg-hover,
-    #fff7ed
-  );
-  --embla-button-secondary-background-active: var(
-    --embla-color-action-secondary-bg-active,
-    #ffedd5
-  );
-  --embla-button-secondary-border-color: var(
-    --embla-color-action-secondary-border-default,
-    #c2410c
-  );
-  --embla-button-secondary-border-color-hover: var(
-    --embla-color-action-secondary-border-hover,
-    #c2410c
-  );
-  --embla-button-secondary-border-color-active: var(
-    --embla-color-action-secondary-border-active,
-    #9a3412
-  );
-  --embla-button-secondary-color: var(
-    --embla-color-action-secondary-fg-default,
-    #c2410c
-  );
-  --embla-button-secondary-color-hover: var(
-    --embla-color-action-secondary-fg-hover,
-    #c2410c
-  );
-  --embla-button-secondary-color-active: var(
-    --embla-color-action-secondary-fg-active,
-    #9a3412
-  );
-
-  --embla-button-tertiary-background: var(
-    --embla-color-action-tertiary-bg-default,
-    transparent
-  );
-  --embla-button-tertiary-background-hover: var(
-    --embla-color-action-tertiary-bg-hover,
-    #fff7ed
-  );
-  --embla-button-tertiary-background-active: var(
-    --embla-color-action-tertiary-bg-active,
-    #ffedd5
-  );
-  --embla-button-tertiary-border-color: var(
-    --embla-color-action-tertiary-border-default,
-    transparent
-  );
-  --embla-button-tertiary-border-color-hover: var(
-    --embla-color-action-tertiary-border-hover,
-    transparent
-  );
-  --embla-button-tertiary-border-color-active: var(
-    --embla-color-action-tertiary-border-active,
-    transparent
-  );
-  --embla-button-tertiary-color: var(
-    --embla-color-action-tertiary-fg-default,
-    #c2410c
-  );
-  --embla-button-tertiary-color-hover: var(
-    --embla-color-action-tertiary-fg-hover,
-    #9a3412
-  );
-  --embla-button-tertiary-color-active: var(
-    --embla-color-action-tertiary-fg-active,
-    #7c2d12
-  );
-
-  --embla-button-danger-background: var(--embla-color-action-danger-bg-default, #b91c1c);
-  --embla-button-danger-background-hover: var(
-    --embla-color-action-danger-bg-hover,
-    #991b1b
-  );
-  --embla-button-danger-background-active: var(
-    --embla-color-action-danger-bg-active,
-    #7f1d1d
-  );
-  --embla-button-danger-border-color: var(
-    --embla-color-action-danger-border-default,
-    #b91c1c
-  );
-  --embla-button-danger-border-color-hover: var(
-    --embla-color-action-danger-border-hover,
-    #991b1b
-  );
-  --embla-button-danger-border-color-active: var(
-    --embla-color-action-danger-border-active,
-    #7f1d1d
-  );
-  --embla-button-danger-color: var(--embla-color-action-danger-fg-default, #ffffff);
-  --embla-button-danger-color-hover: var(--embla-color-action-danger-fg-hover, #ffffff);
-  --embla-button-danger-color-active: var(--embla-color-action-danger-fg-active, #ffffff);
-
-  /* Public compatibility aliases */
-  --embla-button-background: var(--embla-button-primary-background);
-  --embla-button-background-hover: var(--embla-button-primary-background-hover);
-  --embla-button-background-active: var(--embla-button-primary-background-active);
-  --embla-button-border-color: var(--embla-button-primary-border-color);
-  --embla-button-border-color-hover: var(--embla-button-primary-border-color-hover);
-  --embla-button-border-color-active: var(--embla-button-primary-border-color-active);
-  --embla-button-color: var(--embla-button-primary-color);
-  --embla-button-color-hover: var(--embla-button-primary-color-hover);
-  --embla-button-color-active: var(--embla-button-primary-color-active);
 }
 
 :host([disabled]),
@@ -160,33 +15,28 @@ button {
   padding: var(--embla-button-padding, 0.5rem 1.25rem);
   border-radius: var(--embla-button-border-radius, 6px);
   border: var(--embla-button-border-width, 1px) solid
-    var(--embla-button-border-color);
+    var(--embla-button-border-color, var(--embla-button-primary-border-color, var(--embla-color-action-primary-border-default, #ea580c)));
   font-size: var(--embla-button-font-size, 0.875rem);
   font-weight: var(--embla-button-font-weight, 500);
   font-family: inherit;
   line-height: var(--embla-button-line-height, 1.5);
   cursor: pointer;
-  transition: var(
-    --embla-button-transition,
-    background-color 0.15s,
-    border-color 0.15s,
-    color 0.15s
-  );
+  transition: var(--embla-button-transition, background-color 0.15s, border-color 0.15s, color 0.15s);
   white-space: nowrap;
-  background-color: var(--embla-button-background);
-  color: var(--embla-button-color);
+  background-color: var(--embla-button-background, var(--embla-button-primary-background, var(--embla-color-action-primary-bg-default, #f97316)));
+  color: var(--embla-button-color, var(--embla-button-primary-color, var(--embla-color-action-primary-fg-default, #171717)));
 }
 
 button:hover:not(:disabled) {
-  background-color: var(--embla-button-background-hover, var(--embla-button-background));
-  border-color: var(--embla-button-border-color-hover, var(--embla-button-border-color));
-  color: var(--embla-button-color-hover, var(--embla-button-color));
+  background-color: var(--embla-button-background-hover, var(--embla-button-primary-background-hover, var(--embla-color-action-primary-bg-hover, #ea580c)));
+  border-color: var(--embla-button-border-color-hover, var(--embla-button-primary-border-color-hover, var(--embla-color-action-primary-border-hover, #c2410c)));
+  color: var(--embla-button-color-hover, var(--embla-button-primary-color-hover, var(--embla-color-action-primary-fg-hover, #171717)));
 }
 
 button:active:not(:disabled) {
-  background-color: var(--embla-button-background-active, var(--embla-button-background-hover));
-  border-color: var(--embla-button-border-color-active, var(--embla-button-border-color-hover));
-  color: var(--embla-button-color-active, var(--embla-button-color-hover));
+  background-color: var(--embla-button-background-active, var(--embla-button-primary-background-active, var(--embla-color-action-primary-bg-active, #c2410c)));
+  border-color: var(--embla-button-border-color-active, var(--embla-button-primary-border-color-active, var(--embla-color-action-primary-border-active, #c2410c)));
+  color: var(--embla-button-color-active, var(--embla-button-primary-color-active, var(--embla-color-action-primary-fg-active, #ffffff)));
 }
 
 button:focus-visible {
@@ -195,72 +45,73 @@ button:focus-visible {
   outline-offset: var(--embla-button-focus-offset, 2px);
 }
 
+button[data-variant='secondary'] {
+  background-color: var(--embla-button-background, var(--embla-button-secondary-background, var(--embla-color-action-secondary-bg-default, transparent)));
+  border-color: var(--embla-button-border-color, var(--embla-button-secondary-border-color, var(--embla-color-action-secondary-border-default, #c2410c)));
+  color: var(--embla-button-color, var(--embla-button-secondary-color, var(--embla-color-action-secondary-fg-default, #c2410c)));
+}
+
+button[data-variant='secondary']:hover:not(:disabled) {
+  background-color: var(--embla-button-background-hover, var(--embla-button-secondary-background-hover, var(--embla-color-action-secondary-bg-hover, #fff7ed)));
+  border-color: var(--embla-button-border-color-hover, var(--embla-button-secondary-border-color-hover, var(--embla-color-action-secondary-border-hover, #c2410c)));
+  color: var(--embla-button-color-hover, var(--embla-button-secondary-color-hover, var(--embla-color-action-secondary-fg-hover, #c2410c)));
+}
+
+button[data-variant='secondary']:active:not(:disabled) {
+  background-color: var(--embla-button-background-active, var(--embla-button-secondary-background-active, var(--embla-color-action-secondary-bg-active, #ffedd5)));
+  border-color: var(--embla-button-border-color-active, var(--embla-button-secondary-border-color-active, var(--embla-color-action-secondary-border-active, #9a3412)));
+  color: var(--embla-button-color-active, var(--embla-button-secondary-color-active, var(--embla-color-action-secondary-fg-active, #9a3412)));
+}
+
+button[data-variant='tertiary'] {
+  background-color: var(--embla-button-background, var(--embla-button-tertiary-background, var(--embla-color-action-tertiary-bg-default, transparent)));
+  border-color: var(--embla-button-border-color, var(--embla-button-tertiary-border-color, var(--embla-color-action-tertiary-border-default, transparent)));
+  color: var(--embla-button-color, var(--embla-button-tertiary-color, var(--embla-color-action-tertiary-fg-default, #c2410c)));
+}
+
+button[data-variant='tertiary']:hover:not(:disabled) {
+  background-color: var(--embla-button-background-hover, var(--embla-button-tertiary-background-hover, var(--embla-color-action-tertiary-bg-hover, #fff7ed)));
+  border-color: var(--embla-button-border-color-hover, var(--embla-button-tertiary-border-color-hover, var(--embla-color-action-tertiary-border-hover, transparent)));
+  color: var(--embla-button-color-hover, var(--embla-button-tertiary-color-hover, var(--embla-color-action-tertiary-fg-hover, #9a3412)));
+}
+
+button[data-variant='tertiary']:active:not(:disabled) {
+  background-color: var(--embla-button-background-active, var(--embla-button-tertiary-background-active, var(--embla-color-action-tertiary-bg-active, #ffedd5)));
+  border-color: var(--embla-button-border-color-active, var(--embla-button-tertiary-border-color-active, var(--embla-color-action-tertiary-border-active, transparent)));
+  color: var(--embla-button-color-active, var(--embla-button-tertiary-color-active, var(--embla-color-action-tertiary-fg-active, #7c2d12)));
+}
+
+button[data-variant='danger'] {
+  background-color: var(--embla-button-background, var(--embla-button-danger-background, var(--embla-color-action-danger-bg-default, #b91c1c)));
+  border-color: var(--embla-button-border-color, var(--embla-button-danger-border-color, var(--embla-color-action-danger-border-default, #b91c1c)));
+  color: var(--embla-button-color, var(--embla-button-danger-color, var(--embla-color-action-danger-fg-default, #ffffff)));
+}
+
+button[data-variant='danger']:hover:not(:disabled) {
+  background-color: var(--embla-button-background-hover, var(--embla-button-danger-background-hover, var(--embla-color-action-danger-bg-hover, #991b1b)));
+  border-color: var(--embla-button-border-color-hover, var(--embla-button-danger-border-color-hover, var(--embla-color-action-danger-border-hover, #991b1b)));
+  color: var(--embla-button-color-hover, var(--embla-button-danger-color-hover, var(--embla-color-action-danger-fg-hover, #ffffff)));
+}
+
+button[data-variant='danger']:active:not(:disabled) {
+  background-color: var(--embla-button-background-active, var(--embla-button-danger-background-active, var(--embla-color-action-danger-bg-active, #7f1d1d)));
+  border-color: var(--embla-button-border-color-active, var(--embla-button-danger-border-color-active, var(--embla-color-action-danger-border-active, #7f1d1d)));
+  color: var(--embla-button-color-active, var(--embla-button-danger-color-active, var(--embla-color-action-danger-fg-active, #ffffff)));
+}
+
 button:disabled {
-  background-color: var(
-    --embla-button-disabled-background,
-    var(--embla-color-action-disabled-bg, #e5e5e5)
-  );
-  border-color: var(
-    --embla-button-disabled-border-color,
-    var(--embla-color-action-disabled-border, #e5e5e5)
-  );
-  color: var(
-    --embla-button-disabled-color,
-    var(--embla-color-action-disabled-fg, #525252)
-  );
+  background-color: var(--embla-button-disabled-background, var(--embla-color-action-disabled-bg, #e5e5e5));
+  border-color: var(--embla-button-disabled-border-color, var(--embla-color-action-disabled-border, #e5e5e5));
+  color: var(--embla-button-disabled-color, var(--embla-color-action-disabled-fg, #525252));
   opacity: var(--embla-button-disabled-opacity, 1);
   cursor: not-allowed;
 }
 
-:host([loading]) button {
-  background-color: var(
-    --embla-button-loading-background,
-    var(--embla-color-action-loading-bg, #f5f5f5)
-  );
-  border-color: var(
-    --embla-button-loading-border-color,
-    var(--embla-color-action-loading-border, #737373)
-  );
-  color: var(
-    --embla-button-loading-color,
-    var(--embla-color-action-loading-fg, #525252)
-  );
-}
-
-:host([variant='secondary']) {
-  --embla-button-background: var(--embla-button-secondary-background);
-  --embla-button-background-hover: var(--embla-button-secondary-background-hover);
-  --embla-button-background-active: var(--embla-button-secondary-background-active);
-  --embla-button-border-color: var(--embla-button-secondary-border-color);
-  --embla-button-border-color-hover: var(--embla-button-secondary-border-color-hover);
-  --embla-button-border-color-active: var(--embla-button-secondary-border-color-active);
-  --embla-button-color: var(--embla-button-secondary-color);
-  --embla-button-color-hover: var(--embla-button-secondary-color-hover);
-  --embla-button-color-active: var(--embla-button-secondary-color-active);
-}
-
-:host([variant='tertiary']) {
-  --embla-button-background: var(--embla-button-tertiary-background);
-  --embla-button-background-hover: var(--embla-button-tertiary-background-hover);
-  --embla-button-background-active: var(--embla-button-tertiary-background-active);
-  --embla-button-border-color: var(--embla-button-tertiary-border-color);
-  --embla-button-border-color-hover: var(--embla-button-tertiary-border-color-hover);
-  --embla-button-border-color-active: var(--embla-button-tertiary-border-color-active);
-  --embla-button-color: var(--embla-button-tertiary-color);
-  --embla-button-color-hover: var(--embla-button-tertiary-color-hover);
-  --embla-button-color-active: var(--embla-button-tertiary-color-active);
-}
-
-:host([variant='danger']) {
-  --embla-button-background: var(--embla-button-danger-background);
-  --embla-button-background-hover: var(--embla-button-danger-background-hover);
-  --embla-button-background-active: var(--embla-button-danger-background-active);
-  --embla-button-border-color: var(--embla-button-danger-border-color);
-  --embla-button-border-color-hover: var(--embla-button-danger-border-color-hover);
-  --embla-button-border-color-active: var(--embla-button-danger-border-color-active);
-  --embla-button-color: var(--embla-button-danger-color);
-  --embla-button-color-hover: var(--embla-button-danger-color-hover);
-  --embla-button-color-active: var(--embla-button-danger-color-active);
+:host([loading]) button,
+button[aria-busy='true'] {
+  background-color: var(--embla-button-loading-background, var(--embla-color-action-loading-bg, #f5f5f5));
+  border-color: var(--embla-button-loading-border-color, var(--embla-color-action-loading-border, #737373));
+  color: var(--embla-button-loading-color, var(--embla-color-action-loading-fg, #525252));
 }
 
 @media (forced-colors: active) {
@@ -270,5 +121,11 @@ button:disabled {
 
   button:focus-visible {
     outline-color: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
   }
 }
