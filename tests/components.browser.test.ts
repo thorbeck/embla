@@ -6,6 +6,7 @@ import { EmblaButton } from '../src/components/button';
 import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
 import buttonStyles from '../src/styles/button.css?inline';
+import layoutStyles from '../src/styles/layout.css?inline';
 
 function addTestStyles(...styles: readonly string[]): void {
   for (const css of styles) {
@@ -45,6 +46,100 @@ afterEach(() => {
 });
 
 describe('native browser component behavior', () => {
+  it('renders fixed and intrinsically responsive Grid layouts', () => {
+    addTestStyles(tokensStyles, layoutStyles);
+
+    const fixed = document.createElement('embla-grid');
+    fixed.style.width = '600px';
+    fixed.style.setProperty('--embla-grid-columns', '3');
+    fixed.style.setProperty('--embla-grid-gap', '1rem');
+    for (const tagName of ['div', 'article', 'section']) {
+      fixed.append(document.createElement(tagName));
+    }
+    document.body.append(fixed);
+
+    const fixedStyle = getComputedStyle(fixed);
+    const fixedColumns = fixedStyle.gridTemplateColumns
+      .split(' ')
+      .map((value) => parseFloat(value));
+    expect(fixedColumns).toHaveLength(3);
+    expect(Math.max(...fixedColumns) - Math.min(...fixedColumns)).toBeLessThan(1);
+    expect(fixedStyle.gap).toBe('16px');
+
+    const responsive = document.createElement('embla-grid');
+    responsive.setAttribute('responsive', '');
+    responsive.style.width = '500px';
+    responsive.style.setProperty('--embla-grid-min', '120px');
+    responsive.style.setProperty('--embla-grid-gap', '16px');
+    for (let index = 0; index < 6; index += 1) {
+      const item = document.createElement(index % 2 === 0 ? 'div' : 'article');
+      responsive.append(item);
+    }
+    document.body.append(responsive);
+
+    let responsiveColumns = getComputedStyle(responsive).gridTemplateColumns
+      .split(' ')
+      .filter(Boolean);
+    expect(responsiveColumns.length).toBeGreaterThanOrEqual(3);
+
+    responsive.style.width = '260px';
+    responsiveColumns = getComputedStyle(responsive).gridTemplateColumns
+      .split(' ')
+      .filter(Boolean);
+    expect(responsiveColumns).toHaveLength(2);
+  });
+
+  it('supports mixed and nested layout children with spacing overrides', () => {
+    addTestStyles(tokensStyles, layoutStyles);
+    document.documentElement.style.setProperty('--embla-space-4', '0.625rem');
+
+    const grid = document.createElement('embla-grid');
+    grid.style.width = '400px';
+    grid.style.setProperty('--embla-grid-columns', '2');
+    const native = document.createElement('article');
+    const custom = document.createElement('custom-layout-child');
+    const nested = document.createElement('embla-stack');
+    nested.append(document.createElement('span'), document.createElement('strong'));
+    custom.append(nested);
+    grid.append(native, custom);
+    document.body.append(grid);
+
+    expect(getComputedStyle(grid).gap).toBe('10px');
+    expect(grid.children).toHaveLength(2);
+    expect(grid.children.item(0)).toBe(native);
+    expect(grid.children.item(1)).toBe(custom);
+    expect(getComputedStyle(nested).gridTemplateColumns).not.toBe('none');
+    expect(getComputedStyle(nested).gap).toBe('10px');
+
+    grid.style.setProperty('--embla-grid-gap', '24px');
+    nested.style.setProperty('--embla-stack-gap', '8px');
+    expect(getComputedStyle(grid).gap).toBe('24px');
+    expect(getComputedStyle(nested).gap).toBe('8px');
+  });
+
+  it('keeps Stack natural by default and equal rows as an explicit opt-in', () => {
+    addTestStyles(layoutStyles);
+
+    const stack = document.createElement('embla-stack');
+    stack.style.width = '320px';
+    const short = document.createElement('p');
+    short.textContent = 'Short';
+    const tall = document.createElement('article');
+    tall.textContent = 'This item has variable-height natural content.';
+    tall.style.minHeight = '80px';
+    stack.append(short, tall);
+    document.body.append(stack);
+
+    const natural = getComputedStyle(stack);
+    expect(natural.gridTemplateColumns).not.toBe('none');
+    expect(natural.gap).toBe('16px');
+    expect(natural.gridAutoRows).toBe('auto');
+
+    stack.setAttribute('equal', '');
+    const equal = getComputedStyle(stack);
+    expect(equal.gridAutoRows).toBe('1fr');
+  });
+
   it('supports explicit, system, and scoped color schemes', async () => {
     addTestStyles(resetStyles, tokensStyles);
     const probe = document.createElement('div');

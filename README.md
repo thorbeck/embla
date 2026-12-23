@@ -44,7 +44,7 @@ not a commitment to ship or a claim that the item already exists.
 
 | Group | Current Embla capabilities | Examples and candidates |
 | --- | --- | --- |
-| **Layout** | Optional CSS supports project-specific layout. Grid and Stack are not shipped components. | Declarative **Grid** and **Stack** primitives may be considered for uniform composition; unequal or asymmetric layouts remain consumer-owned CSS. |
+| **Layout** | Optional CSS ships CSS-only `embla-grid` and `embla-stack` layout primitives. | Unequal or asymmetric layouts remain consumer-owned CSS. |
 | **Actions** | `EmblaButton`, `EmblaIcon`, and the native `<button>` plus `embla-button` stylesheet. | Button group, toggle button, and menu. |
 | **Forms and input** | Native input, textarea, select, checkbox, radio, and Embla's native-control styling guidance. | Field, switch, slider, and any more specialized form primitive. |
 | **Overlays** | No overlay component is currently shipped. | Dialog, popover, tooltip, and drawer. |
@@ -60,6 +60,44 @@ fits. These are preferences, not prohibitions. Any Grid child should be usable
 as a native element directly; no mandatory grid-item wrapper should be imposed.
 Native CSS remains the appropriate tool for unequal or project-specific layout
 patterns.
+
+### Layout primitives
+
+Import the optional layout stylesheet:
+
+```ts
+import '@thorbeck/embla/layout.css';
+```
+
+Use semantic elements or ordinary custom elements directly as Grid children:
+
+```html
+<embla-grid style="--embla-grid-columns: 3;">
+  <article>One</article>
+  <div>Two</div>
+  <section>Three</section>
+</embla-grid>
+
+<embla-grid responsive style="--embla-grid-min: 12rem;">
+  <article>Reflows by available width</article>
+  <div>Another item</div>
+</embla-grid>
+
+<embla-stack>
+  <h2>Natural height</h2>
+  <p>Variable-height content remains natural.</p>
+</embla-stack>
+```
+
+Grid defaults to one equal column. Set `--embla-grid-columns` for a fixed
+equal-column count, or add `responsive` for intrinsic reflow. Set
+`--embla-grid-min` to control the minimum responsive item size. Stack uses
+natural row sizing by default; add `equal` to opt into equal implicit rows.
+
+Spacing uses `--embla-grid-gap` or `--embla-stack-gap`. Both fall back to
+`--embla-space-4` and retain a literal `1rem` fallback when `tokens.css` is
+not imported. Layout elements do not create accessibility roles or runtime
+behavior.
 
 Embla will grow based on project needs rather than as a promise to provide a
 comprehensive widget library. Prefer native elements and CSS when they already
@@ -159,6 +197,7 @@ The package also publishes optional CSS entrypoints:
 ```ts
 import '@thorbeck/embla/reset.css';
 import '@thorbeck/embla/tokens.css';
+import '@thorbeck/embla/layout.css';
 import componentStyles from '@thorbeck/embla/component.css?inline';
 
 const componentSheet = new CSSStyleSheet();

@@ -38,6 +38,7 @@
     "./reset.css": "./dist/reset.css",
     "./component.css": "./dist/component.css",
     "./button.css": "./dist/button.css",
+    "./layout.css": "./dist/layout.css",
     "./COMPONENT_AUTHORING.md": "./COMPONENT_AUTHORING.md"
   },
   "sideEffects": [

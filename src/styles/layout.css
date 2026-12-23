@@ -1,0 +1,30 @@
+embla-grid {
+  --embla-grid-columns: 1;
+  --embla-grid-min: 15rem;
+
+  display: grid;
+  grid-template-columns:
+    repeat(var(--embla-grid-columns), minmax(0, 1fr));
+  gap: var(--embla-grid-gap, var(--embla-space-4, 1rem));
+  min-width: 0;
+}
+
+embla-grid[responsive] {
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(min(100%, var(--embla-grid-min)), 1fr)
+    );
+}
+
+embla-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
+  gap: var(--embla-stack-gap, var(--embla-space-4, 1rem));
+  min-width: 0;
+}
+
+embla-stack[equal] {
+  grid-auto-rows: 1fr;
+}

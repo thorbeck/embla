@@ -5,6 +5,7 @@ import {
   h,
   type JSXChildren,
 } from '@thorbeck/embla';
+import '@thorbeck/embla/layout.css';
 
 declare global {
   namespace JSX {
@@ -40,6 +41,12 @@ const content = (
     <embla-button type="button" variant="primary">
       {label}
     </embla-button>
+    <embla-grid responsive>
+      <article>Grid item</article>
+    </embla-grid>
+    <embla-stack equal>
+      <p>Stack item</p>
+    </embla-stack>
   </>
 );
 
