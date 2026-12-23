@@ -405,6 +405,59 @@ describe('native browser component behavior', () => {
     document.documentElement.removeAttribute('style');
   });
 
+  it('keeps native and shadow button geometry stable across pointer states', async () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    const native = document.createElement('button');
+    native.className = 'embla-button';
+    native.textContent = 'Native';
+    const shadow = document.createElement('embla-button');
+    shadow.textContent = 'Shadow';
+    document.body.append(native, shadow);
+
+    const shadowButton = shadow.shadowRoot?.querySelector('button');
+    expect(shadowButton).not.toBeNull();
+
+    for (const button of [native, shadowButton as HTMLButtonElement]) {
+      const normalRect = button.getBoundingClientRect();
+      await userEvent.hover(button);
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+      const hoverRect = button.getBoundingClientRect();
+      expect(getComputedStyle(button).transform).toBe('none');
+      expect(hoverRect.width).toBe(normalRect.width);
+      expect(hoverRect.height).toBe(normalRect.height);
+      expect(hoverRect.x).toBe(normalRect.x);
+      expect(hoverRect.y).toBe(normalRect.y);
+
+      await cdp().send('Input.dispatchMouseEvent', {
+        type: 'mousePressed',
+        x: normalRect.x + normalRect.width / 2,
+        y: normalRect.y + normalRect.height / 2,
+        button: 'left',
+        clickCount: 1,
+      });
+      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+      const activeRect = button.getBoundingClientRect();
+      expect(getComputedStyle(button).transform).toBe('none');
+      expect(activeRect.width).toBe(normalRect.width);
+      expect(activeRect.height).toBe(normalRect.height);
+      expect(activeRect.x).toBe(normalRect.x);
+      expect(activeRect.y).toBe(normalRect.y);
+
+      await cdp().send('Input.dispatchMouseEvent', {
+        type: 'mouseReleased',
+        x: normalRect.x + normalRect.width / 2,
+        y: normalRect.y + normalRect.height / 2,
+        button: 'left',
+        clickCount: 1,
+      });
+      await userEvent.unhover(button);
+    }
+  });
+
   it('preserves contrast pairs, focus, forced colors, and reduced motion', async () => {
     addTestStyles(tokensStyles, buttonStyles);
     embla.register(EmblaButton);

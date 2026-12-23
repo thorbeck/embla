@@ -278,7 +278,7 @@ a[data-size='xl'] {
       var(--embla-button-color));
     box-shadow: var(--embla-button-shadow-hover,
       var(--embla-shadow-md, 0 4px 12px rgb(0 0 0 / 0.16)));
-    transform: var(--embla-button-transform-hover, translateY(-1px));
+    transform: var(--embla-button-transform-hover, none);
   }
 
   button[data-appearance='outlined']:hover:not(:disabled):not([aria-disabled='true']),
@@ -304,7 +304,7 @@ a:active:not([aria-disabled='true']) {
     var(--embla-button-color));
   box-shadow: var(--embla-button-shadow-active,
     var(--embla-shadow-sm, 0 1px 2px rgb(0 0 0 / 0.12)));
-  transform: var(--embla-button-transform-active, translateY(0));
+  transform: var(--embla-button-transform-active, none);
 }
 
 button:focus-visible,
