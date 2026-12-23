@@ -21,6 +21,8 @@ declare global {
       a: AnchorHTMLAttributes;
       button: ButtonHTMLAttributes;
       input: InputHTMLAttributes;
+      textarea: TextareaHTMLAttributes;
+      select: SelectHTMLAttributes;
       label: HTMLAttributes;
       form: FormHTMLAttributes;
       h1: HTMLAttributes;
@@ -73,6 +75,7 @@ declare global {
       part?: string;
       style?: Partial<CSSStyleDeclaration> | string;
       title?: string;
+      htmlFor?: string;
       tabIndex?: number;
       children?: PackagedJSXChildren;
 
@@ -93,6 +96,7 @@ declare global {
       'aria-labelledby'?: string;
       'aria-describedby'?: string;
       'aria-hidden'?: boolean | 'true' | 'false';
+      'aria-invalid'?: boolean | 'true' | 'false';
       'aria-expanded'?: boolean | 'true' | 'false';
       'aria-controls'?: string;
       'aria-live'?: 'off' | 'polite' | 'assertive';
@@ -115,6 +119,22 @@ declare global {
       type?: string;
       value?: string | number;
       placeholder?: string;
+      disabled?: boolean;
+      required?: boolean;
+      name?: string;
+    }
+
+    interface TextareaHTMLAttributes extends HTMLAttributes {
+      value?: string | number;
+      placeholder?: string;
+      disabled?: boolean;
+      required?: boolean;
+      name?: string;
+      rows?: number;
+    }
+
+    interface SelectHTMLAttributes extends HTMLAttributes {
+      value?: string | number;
       disabled?: boolean;
       required?: boolean;
       name?: string;

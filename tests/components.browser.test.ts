@@ -6,6 +6,7 @@ import { EmblaButton } from '../src/components/button';
 import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
 import buttonStyles from '../src/styles/button.css?inline';
+import formStyles from '../src/styles/form.css?inline';
 import layoutStyles from '../src/styles/layout.css?inline';
 import surfaceStyles from '../src/styles/surface.css?inline';
 
@@ -521,6 +522,150 @@ describe('native browser component behavior', () => {
     reset.focus();
     await userEvent.keyboard('{Enter}');
     expect(resetCount).toBe(1);
+  });
+
+  it('supports native labeled Fields, hints, choices, validation, and reset', async () => {
+    addTestStyles(tokensStyles, formStyles);
+
+    document.body.innerHTML = `
+      <form>
+        <div class="embla-field">
+          <label class="embla-label" for="name">Name</label>
+          <input
+            id="name"
+            class="embla-control"
+            name="name"
+            required
+            aria-describedby="name-hint name-error"
+          >
+          <p id="name-hint" class="embla-hint">Use the name you prefer.</p>
+          <p id="name-error" class="embla-error">A name is required.</p>
+        </div>
+        <div class="embla-field">
+          <label class="embla-label" for="notes">Notes</label>
+          <textarea id="notes" class="embla-control" name="notes"></textarea>
+        </div>
+        <div class="embla-field">
+          <label class="embla-label" for="role">Role</label>
+          <select id="role" class="embla-control" name="role">
+            <option>Designer</option>
+            <option>Developer</option>
+          </select>
+        </div>
+        <fieldset class="embla-choice-group">
+          <legend>Plan</legend>
+          <div class="embla-choice-list">
+            <label class="embla-choice-row">
+              <input class="embla-choice" type="radio" name="plan" value="basic" checked>
+              Basic
+            </label>
+            <label class="embla-choice-row">
+              <input class="embla-choice" type="radio" name="plan" value="plus">
+              Plus
+            </label>
+          </div>
+        </fieldset>
+        <label class="embla-choice-row">
+          <input class="embla-choice" type="checkbox" name="updates" checked>
+          Receive updates
+        </label>
+        <button type="submit">Save</button>
+        <button type="reset">Reset</button>
+      </form>
+    `;
+
+    const form = document.querySelector('form') as HTMLFormElement;
+    const nameLabel = form.querySelector('label[for="name"]') as HTMLLabelElement;
+    const name = form.querySelector('#name') as HTMLInputElement;
+    const notes = form.querySelector('#notes') as HTMLTextAreaElement;
+    const role = form.querySelector('#role') as HTMLSelectElement;
+    const radio = form.querySelector('input[value="basic"]') as HTMLInputElement;
+    const checkbox = form.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    const submit = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const reset = form.querySelector('button[type="reset"]') as HTMLButtonElement;
+
+    await userEvent.click(nameLabel);
+    expect(document.activeElement).toBe(name);
+    expect(name.getAttribute('aria-describedby')).toContain('name-hint');
+    expect(name.getAttribute('aria-describedby')).toContain('name-error');
+
+    name.focus();
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement).toBe(notes);
+    await userEvent.keyboard('{Tab}');
+    expect(document.activeElement).toBe(role);
+
+    radio.focus();
+    await userEvent.keyboard('{ArrowDown}');
+    expect(radio.checked).toBe(false);
+    expect(form.querySelector('input[value="plus"]')?.checked).toBe(true);
+
+    checkbox.focus();
+    await userEvent.keyboard(' ');
+    expect(checkbox.checked).toBe(false);
+
+    let submitCount = 0;
+    let resetCount = 0;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      submitCount += 1;
+    });
+    form.addEventListener('reset', () => {
+      resetCount += 1;
+    });
+
+    submit.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(submitCount).toBe(0);
+    expect(name.checkValidity()).toBe(false);
+    expect(getComputedStyle(name).borderTopColor).not.toBe('');
+
+    name.value = 'Ada';
+    name.setAttribute('aria-invalid', 'false');
+    submit.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(submitCount).toBe(1);
+
+    notes.value = 'Keep this until reset';
+    reset.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(resetCount).toBe(1);
+    expect(notes.value).toBe('');
+  });
+
+  it('uses form shared tokens and retains literal fallbacks', () => {
+    addTestStyles(tokensStyles, formStyles);
+    document.documentElement.style.setProperty('--embla-space-2', '0.625rem');
+    document.documentElement.style.setProperty('--embla-radius-md', '10px');
+    document.documentElement.style.setProperty('--embla-size-control-md', '3rem');
+
+    const field = document.createElement('div');
+    field.className = 'embla-field';
+    const input = document.createElement('input');
+    input.className = 'embla-control';
+    field.append(input);
+    document.body.append(field);
+
+    const defaults = getComputedStyle(input);
+    expect(defaults.minHeight).toBe('48px');
+    expect(defaults.borderRadius).toBe('10px');
+
+    input.style.setProperty('--embla-control-border-radius', '12px');
+    input.style.setProperty('--embla-control-background', 'rgb(240, 240, 240)');
+    expect(getComputedStyle(input).borderRadius).toBe('12px');
+    expect(getComputedStyle(input).backgroundColor).toBe('rgb(240, 240, 240)');
+
+    document.documentElement.removeAttribute('style');
+
+    document.querySelectorAll('[data-embla-test-style]').forEach((style) => style.remove());
+    addTestStyles(formStyles);
+
+    const fallbackInput = document.createElement('input');
+    fallbackInput.className = 'embla-control';
+    document.body.append(fallbackInput);
+    const fallback = getComputedStyle(fallbackInput);
+    expect(fallback.minHeight).toBe('40px');
+    expect(fallback.borderRadius).toBe('6px');
   });
 
   it('does not associate EmblaButton submit with an external form', async () => {

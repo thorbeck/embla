@@ -46,7 +46,7 @@ not a commitment to ship or a claim that the item already exists.
 | --- | --- | --- |
 | **Layout** | Optional CSS ships CSS-only `embla-grid` and `embla-stack` layout primitives. | Unequal or asymmetric layouts remain consumer-owned CSS. |
 | **Actions** | `EmblaButton`, `EmblaIcon`, and the native `<button>` plus `embla-button` stylesheet. | Button group, toggle button, and menu. |
-| **Forms and input** | Native input, textarea, select, checkbox, radio, and Embla's native-control styling guidance. | Field, switch, slider, and any more specialized form primitive. |
+| **Forms and input** | Optional CSS supports native input, textarea, select, checkbox/radio choices, and CSS-only Field composition. | Switch, slider, and more specialized form primitives. |
 | **Overlays** | No overlay component is currently shipped. | Dialog, popover, tooltip, and drawer. |
 | **Navigation** | `EmblaRouter`, `EmblaRoute`, and `EmblaLink`. | Tabs, breadcrumbs, and pagination. |
 | **Feedback** | No dedicated feedback component is currently shipped. | Alert, toast, badge, spinner, progress, and skeleton. |
@@ -144,6 +144,85 @@ is omitted. Elevation is opt-in: set `--embla-surface-shadow` to a
   --embla-surface-padding: var(--embla-space-6, 1.5rem);
 }
 ```
+
+### Native forms and Field composition
+
+Import the optional form stylesheet:
+
+```ts
+import '@thorbeck/embla/form.css';
+```
+
+Use native labels and controls directly. `.embla-field` provides only the shared
+layout; `.embla-label`, `.embla-control`, `.embla-hint`, and `.embla-error`
+provide optional visual defaults. Link a hint or validation message with
+`aria-describedby`, and reflect an invalid state with `aria-invalid="true"`:
+
+```html
+<form>
+  <div class="embla-field">
+    <label class="embla-label" for="name">
+      Name <span class="embla-label-required" aria-hidden="true">*</span>
+    </label>
+    <input
+      id="name"
+      class="embla-control"
+      name="name"
+      required
+      aria-invalid="true"
+      aria-describedby="name-hint name-error"
+    >
+    <p id="name-hint" class="embla-hint">Use the name you prefer.</p>
+    <p id="name-error" class="embla-error" role="alert">A name is required.</p>
+  </div>
+</form>
+```
+
+Textarea and select controls use the same `.embla-control` class:
+
+```html
+<label class="embla-label" for="notes">Notes</label>
+<textarea id="notes" class="embla-control" name="notes"></textarea>
+
+<label class="embla-label" for="role">Role</label>
+<select id="role" class="embla-control" name="role">
+  <option>Designer</option>
+  <option>Developer</option>
+</select>
+```
+
+Keep native checkbox and radio behavior visible. Wrap a radio group in
+`fieldset.embla-choice-group` and use `.embla-choice-row` plus
+`.embla-choice` for spacing:
+
+```html
+<fieldset class="embla-choice-group">
+  <legend>Plan</legend>
+  <div class="embla-choice-list">
+    <label class="embla-choice-row">
+      <input class="embla-choice" type="radio" name="plan" value="basic" checked>
+      Basic
+    </label>
+    <label class="embla-choice-row">
+      <input class="embla-choice" type="radio" name="plan" value="plus">
+      Plus
+    </label>
+  </div>
+</fieldset>
+```
+
+The form stylesheet exposes field and control hooks including
+`--embla-field-gap`, `--embla-field-label-*`, `--embla-field-hint-*`,
+`--embla-field-error-*`, `--embla-control-*`, `--embla-choice-*`,
+and `--embla-choice-row-gap`. Shared spacing, typography, border, radius,
+focus, feedback, disabled, and color tokens remain fallbacks. The stylesheet
+retains literal fallback values when `tokens.css` is omitted.
+
+This is CSS and native HTML only. It does not add a custom element, form
+controller, validation framework, or duplicate native control state. Native
+labels, keyboard focus, disabled state, browser validation, submission, and reset
+remain owned by the browser. Specialized controls remain consumer-owned until a
+stable reusable need emerges.
 
 Embla will grow based on project needs rather than as a promise to provide a
 comprehensive widget library. Prefer native elements and CSS when they already

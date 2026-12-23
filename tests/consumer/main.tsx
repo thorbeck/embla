@@ -7,6 +7,7 @@ import {
 } from '@thorbeck/embla';
 import '@thorbeck/embla/layout.css';
 import '@thorbeck/embla/surface.css';
+import '@thorbeck/embla/form.css';
 
 declare global {
   namespace JSX {
@@ -49,6 +50,10 @@ const content = (
       <p>Stack item</p>
     </embla-stack>
     <article className="embla-surface">Surface card</article>
+    <div className="embla-field">
+      <label className="embla-label" htmlFor="consumer-name">Name</label>
+      <input id="consumer-name" className="embla-control" name="name" />
+    </div>
   </>
 );
 

@@ -36,6 +36,7 @@ export default defineConfig({
         copyFileSync('src/styles/component.css', 'dist/component.css');
         copyFileSync('src/styles/tokens.css', 'dist/tokens.css');
         copyFileSync('src/styles/button.css', 'dist/button.css');
+        copyFileSync('src/styles/form.css', 'dist/form.css');
         copyFileSync('src/styles/layout.css', 'dist/layout.css');
         copyFileSync('src/styles/surface.css', 'dist/surface.css');
 
