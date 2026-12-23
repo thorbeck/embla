@@ -279,8 +279,8 @@
   --embla-text-line-height-tight: 1.25;
   --embla-text-line-height-normal: 1.5;
   --embla-text-weight-medium: 500;
-  --embla-font-sans: 'Nunito Sans', system-ui, sans-serif;
-  --embla-font-heading: 'Lora', Georgia, serif;
+  --embla-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --embla-font-heading: var(--embla-font-sans);
 
   --embla-border-width: 1px;
   --embla-radius-sm: 4px;

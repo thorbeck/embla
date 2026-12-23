@@ -19,12 +19,6 @@ const expectedFiles = [
   'dist/jsx.d.ts',
   'dist/reset.css',
   'dist/styles/fonts.css',
-  'dist/fonts/NunitoSans.ttf',
-  'dist/fonts/NunitoSans-Italic.ttf',
-  'dist/fonts/Lora.ttf',
-  'dist/fonts/Lora-Italic.ttf',
-  'dist/fonts/NunitoSans-OFL.txt',
-  'dist/fonts/Lora-OFL.txt',
   'dist/component.css',
   'dist/tokens.css',
   'dist/button.css',
@@ -46,6 +40,22 @@ const expectedFiles = [
 for (const file of expectedFiles) {
   assert(existsSync(resolve(root, file)), `Missing package file: ${file}`);
 }
+
+assert.equal(
+  existsSync(resolve(root, 'dist/fonts')),
+  false,
+  'Default package distribution must not contain a fonts asset directory'
+);
+
+const compatibilityFonts = readFileSync(
+  resolve(root, 'dist/styles/fonts.css'),
+  'utf8'
+);
+assert.equal(
+  /@font-face|Nunito|Lora/i.test(compatibilityFonts),
+  false,
+  'Compatibility fonts.css must not declare or reference package fonts'
+);
 
 for (const [subpath, entry] of Object.entries(packageJson.exports)) {
   const targets =

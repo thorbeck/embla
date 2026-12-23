@@ -1,33 +1,8 @@
-@font-face {
-  font-family: 'Nunito Sans';
-  src: url('../fonts/NunitoSans.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 200 1000;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Nunito Sans';
-  src: url('../fonts/NunitoSans-Italic.ttf') format('truetype');
-  font-style: italic;
-  font-weight: 200 1000;
-  font-stretch: 75% 125%;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('../fonts/Lora.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Lora';
-  src: url('../fonts/Lora-Italic.ttf') format('truetype');
-  font-style: italic;
-  font-weight: 400 700;
-  font-display: swap;
-}
+/*
+ * Deprecated compatibility export.
+ *
+ * Embla no longer ships or loads packaged custom fonts. This entry remains
+ * available for one compatibility release so existing imports do not break.
+ * Consumers must provide their own font declarations and documented
+ * --embla-font-* public tokens.
+ */

@@ -323,7 +323,6 @@ The package also publishes optional CSS entrypoints:
 ```ts
 import '@thorbeck/embla/reset.css';
 import '@thorbeck/embla/tokens.css';
-import '@thorbeck/embla/fonts.css';
 import '@thorbeck/embla/layout.css';
 import '@thorbeck/embla/surface.css';
 import componentStyles from '@thorbeck/embla/component.css?inline';
@@ -333,7 +332,8 @@ componentSheet.replaceSync(componentStyles);
 ```
 
 - `reset.css` is an optional document-level reset.
-- `fonts.css` self-hosts the Nunito Sans interface font and Lora heading font.
+- `fonts.css` is a deprecated compatibility export. It declares no font
+  faces and no longer downloads or loads font assets.
 - `tokens.css` provides optional primitive and semantic color tokens with
   light/dark mappings.
 - `component.css` contains structural rules for a shadow root.
@@ -382,8 +382,8 @@ Override foundations normally:
   --embla-space-2: 0.625rem;
   --embla-radius-md: 0.5rem;
   --embla-motion-duration-fast: 100ms;
-  --embla-font-sans: 'Nunito Sans', system-ui, sans-serif;
-  --embla-font-heading: 'Lora', Georgia, serif;
+  --embla-font-sans: system-ui, sans-serif;
+  --embla-font-heading: var(--embla-font-sans);
 }
 ```
 
@@ -391,6 +391,34 @@ Component aliases keep precedence. For example,
 `embla-button { --embla-button-gap: 1rem; }` overrides the button's shared
 `--embla-space-2` fallback. If `tokens.css` is omitted, button CSS retains its
 literal fallback values, so the control remains usable.
+
+Typography defaults to native system fonts and makes no font-file requests.
+Consumers that want a custom family own its loading and can override the public
+tokens at document or subtree scope:
+
+```css
+@font-face {
+  font-family: 'Consumer Sans';
+  src: url('/assets/consumer-sans.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --embla-font-sans: 'Consumer Sans', system-ui, sans-serif;
+  --embla-font-heading: 'Consumer Serif', Georgia, serif;
+}
+
+.marketing {
+  --embla-font-sans: 'Consumer Serif', Georgia, serif;
+  font-family: var(--embla-font-sans);
+}
+```
+
+The existing `@thorbeck/embla/fonts.css` subpath remains as a deprecated
+compatibility export, but it does not provide or load any font faces. Package
+binaries from the previous default font distribution are not shipped. Removing
+the compatibility subpath and any remaining migration shim is a later
+major-release change.
 
 A consumer can change the upstream brand hue or override the Embla semantic
 role directly:

@@ -206,6 +206,14 @@ is green, warning is yellow, danger is red, and info is cyan. Spacing uses the
 `--embla-border-*` and `--embla-radius-*`, elevation uses `--embla-shadow-*`,
 motion uses `--embla-motion-*`, and focus use `--embla-focus-*`.
 
+Embla uses platform system fonts by default. The public
+`--embla-font-sans` and `--embla-font-heading` hooks cascade through document,
+subtree, element, and Shadow DOM boundaries. Consumers own custom font loading:
+declare their own `@font-face` rules or use installed families, then override
+the public hooks in a consumer theme. Do not assign branded font families inside
+package component internals. The legacy `fonts.css` subpath is deprecated and
+is retained only as an empty compatibility export for migration.
+
 `tokens.css` is optional and independently importable. Shared foundation
 tokens must use literal fallbacks in package component CSS, while public
 component aliases remain the first override. For example:

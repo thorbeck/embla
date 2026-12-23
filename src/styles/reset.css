@@ -20,8 +20,10 @@ html {
   color-scheme: light dark;
   font-family: var(
     --embla-font-sans,
-    'Nunito Sans',
     system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
     sans-serif
   );
 }
@@ -32,7 +34,15 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--embla-font-heading, 'Lora', serif);
+  font-family: var(
+    --embla-font-heading,
+    var(--embla-font-sans,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif)
+  );
 }
 
 /* Reapply the pointer cursor for anchor tags */

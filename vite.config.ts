@@ -48,9 +48,7 @@ export default defineConfig({
         copyFileSync('src/styles/layers.css', 'dist/layers.css');
         cpSync('src/styles/color', 'dist/color', { recursive: true });
         mkdirSync('dist/styles', { recursive: true });
-        mkdirSync('dist/fonts', { recursive: true });
         copyFileSync('src/styles/fonts.css', 'dist/styles/fonts.css');
-        cpSync('src/fonts', 'dist/fonts', { recursive: true });
 
         const indexPath = 'dist/index.d.ts';
         const indexContent = readFileSync(indexPath, 'utf-8');

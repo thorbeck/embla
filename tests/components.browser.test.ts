@@ -5,7 +5,6 @@ import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button';
 import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
-import fontsStyles from '../src/styles/fonts.css?inline';
 import buttonStyles from '../src/styles/button.css?inline';
 import formStyles from '../src/styles/form.css?inline';
 import layoutStyles from '../src/styles/layout.css?inline';
@@ -61,32 +60,107 @@ afterEach(() => {
 });
 
 describe('native browser component behavior', () => {
-  it('uses the package default font pair and supports public overrides', () => {
-    addTestStyles(fontsStyles, resetStyles, tokensStyles);
+  it('uses system typography and supports document and subtree overrides', () => {
+    addTestStyles(resetStyles, tokensStyles, formStyles, buttonStyles);
+    embla.register(EmblaButton);
 
     const heading = document.createElement('h2');
     heading.textContent = 'Heading';
     const paragraph = document.createElement('p');
     paragraph.textContent = 'Body text';
-    document.body.append(heading, paragraph);
+    const input = document.createElement('input');
+    input.className = 'embla-control';
+    const shadowButton = document.createElement('embla-button');
+    shadowButton.textContent = 'Shadow button';
+    document.body.append(heading, paragraph, input, shadowButton);
 
-    expect(getComputedStyle(document.documentElement).fontFamily).toContain(
-      'Nunito Sans'
-    );
-    expect(getComputedStyle(paragraph).fontFamily).toContain('Nunito Sans');
-    expect(getComputedStyle(heading).fontFamily).toContain('Lora');
+    const paragraphFamily = getComputedStyle(paragraph).fontFamily;
+    const headingFamily = getComputedStyle(heading).fontFamily;
+    const inputFamily = getComputedStyle(input).fontFamily;
+    const shadowControl = shadowButton.shadowRoot?.querySelector('button');
+    const shadowFamily = getComputedStyle(
+      shadowControl as HTMLButtonElement
+    ).fontFamily;
+
+    expect(paragraphFamily).toContain('system-ui');
+    expect(headingFamily).toContain('system-ui');
+    expect(inputFamily).toContain('system-ui');
+    expect(shadowFamily).toContain('system-ui');
+    expect(paragraphFamily).not.toContain('Nunito Sans');
+    expect(headingFamily).not.toContain('Lora');
 
     document.documentElement.style.setProperty(
       '--embla-font-sans',
-      'system-ui, sans-serif'
+      'Verdana, sans-serif'
     );
     document.documentElement.style.setProperty(
       '--embla-font-heading',
       'Georgia, serif'
     );
 
-    expect(getComputedStyle(paragraph).fontFamily).toContain('system-ui');
+    expect(getComputedStyle(paragraph).fontFamily).toContain('Verdana');
     expect(getComputedStyle(heading).fontFamily).toContain('Georgia');
+    expect(getComputedStyle(input).fontFamily).toContain('Verdana');
+    expect(
+      getComputedStyle(shadowControl as HTMLButtonElement).fontFamily
+    ).toContain('Verdana');
+
+    const scoped = document.createElement('section');
+    scoped.style.setProperty('--embla-font-sans', 'Courier New, monospace');
+    scoped.style.setProperty('--embla-font-heading', 'Palatino, serif');
+    scoped.style.fontFamily = 'var(--embla-font-sans)';
+    const scopedParagraph = document.createElement('p');
+    scopedParagraph.textContent = 'Scoped body';
+    const scopedShadow = document.createElement('embla-button');
+    scopedShadow.textContent = 'Scoped shadow';
+    scoped.append(scopedParagraph, scopedShadow);
+    document.body.append(scoped);
+
+    expect(getComputedStyle(scopedParagraph).fontFamily).toContain('Courier New');
+    const scopedControl = scopedShadow.shadowRoot?.querySelector('button');
+    expect(
+      getComputedStyle(scopedControl as HTMLButtonElement).fontFamily
+    ).toContain('Courier New');
+  });
+
+  it('makes no local or third-party font requests with baseline styles', () => {
+    addTestStyles(resetStyles, tokensStyles);
+
+    const paragraph = document.createElement('p');
+    paragraph.textContent = 'No font downloads';
+    document.body.append(paragraph);
+
+    const fontRequests = performance
+      .getEntriesByType('resource')
+      .map((entry) => entry.name)
+      .filter((name) =>
+        /(?:\.ttf|\.woff2?|Nunito|Lora|fonts\.google)/i.test(name)
+      );
+
+    expect(fontRequests).toEqual([]);
+  });
+
+  it('keeps standalone native controls and shadow components usable', () => {
+    embla.register(EmblaButton);
+
+    const nativeInput = document.createElement('input');
+    nativeInput.type = 'text';
+    const nativeButton = document.createElement('button');
+    nativeButton.textContent = 'Native';
+    const shadowButton = document.createElement('embla-button');
+    shadowButton.textContent = 'Shadow';
+    document.body.append(nativeInput, nativeButton, shadowButton);
+
+    const nativeFamily = getComputedStyle(nativeButton).fontFamily;
+    const shadowControl = shadowButton.shadowRoot?.querySelector('button');
+    const shadowFamily = getComputedStyle(
+      shadowControl as HTMLButtonElement
+    ).fontFamily;
+
+    expect(nativeFamily).not.toBe('');
+    expect(shadowFamily).not.toBe('');
+    expect(shadowFamily).not.toContain('Nunito Sans');
+    expect(shadowFamily).not.toContain('Lora');
   });
 
   it('renders fixed and intrinsically responsive Grid layouts', () => {

@@ -265,6 +265,45 @@ export const ConsumerBrandOverride: Story = {
   },
 };
 
+export const Typography: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The shipped default uses system fonts. This story also demonstrates a scoped consumer font override.',
+      },
+    },
+  },
+  render: () => {
+    const container = document.createElement('div');
+    container.style.display = 'grid';
+    container.style.gap = 'var(--embla-space-4, 1rem)';
+    container.style.padding = 'var(--embla-space-4, 1rem)';
+
+    const defaultSection = document.createElement('section');
+    const defaultHeading = document.createElement('h2');
+    defaultHeading.textContent = 'System typography';
+    defaultHeading.style.margin = '0';
+    const defaultBody = document.createElement('p');
+    defaultBody.textContent = 'Body text uses the document system sans-serif font.';
+    defaultSection.append(defaultHeading, defaultBody);
+    container.append(defaultSection);
+
+    const scoped = document.createElement('section');
+    scoped.style.setProperty('--embla-font-sans', 'Georgia, serif');
+    scoped.style.setProperty('--embla-font-heading', 'Courier New, monospace');
+    const scopedHeading = document.createElement('h3');
+    scopedHeading.textContent = 'Scoped consumer typography';
+    const scopedBody = document.createElement('p');
+    scopedBody.textContent =
+      'This subtree overrides Embla font hooks without loading a package font.';
+    scoped.append(scopedHeading, scopedBody);
+    container.append(scoped);
+
+    return container;
+  },
+};
+
 export const Foundations: Story = {
   parameters: {
     docs: {
