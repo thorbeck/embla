@@ -7,7 +7,8 @@ Functional web component library for building native web components with TypeScr
 Embla is an opinionated, standards-based personal UI foundation and design
 system. It provides native web components, reusable behavior and defaults, and
 optional CSS while leaving project-specific themes and presentation to consuming
-projects. It is not a framework.
+projects. It is primarily maintained for the author's own projects and is not a
+framework.
 
 ### What Embla Provides
 
@@ -823,6 +824,7 @@ Modern browsers only - uses native Web Components APIs without fallbacks:
 - Shadow DOM v1
 - Constructable Stylesheets
 - ES2020+ features
+- Older browsers are intentionally out of scope.
 
 ## Releasing
 
