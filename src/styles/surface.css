@@ -1,0 +1,36 @@
+.embla-surface {
+  box-sizing: border-box;
+  padding: var(
+    --embla-surface-padding,
+    var(--embla-space-4, 1rem)
+  );
+  border:
+    var(--embla-surface-border-width, var(--embla-border-width, 1px))
+    solid
+    var(
+      --embla-surface-border-color,
+      var(--embla-color-border-decorative, #e5e5e5)
+    );
+  border-radius: var(
+    --embla-surface-border-radius,
+    var(--embla-radius-md, 6px)
+  );
+  background-color: var(
+    --embla-surface-background,
+    var(--embla-color-surface, #ffffff)
+  );
+  color: var(
+    --embla-surface-color,
+    var(--embla-color-text-primary, #171717)
+  );
+  box-shadow: var(--embla-surface-shadow, none);
+}
+
+@media (forced-colors: active) {
+  .embla-surface {
+    background-color: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+}

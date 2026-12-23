@@ -50,7 +50,7 @@ not a commitment to ship or a claim that the item already exists.
 | **Overlays** | No overlay component is currently shipped. | Dialog, popover, tooltip, and drawer. |
 | **Navigation** | `EmblaRouter`, `EmblaRoute`, and `EmblaLink`. | Tabs, breadcrumbs, and pagination. |
 | **Feedback** | No dedicated feedback component is currently shipped. | Alert, toast, badge, spinner, progress, and skeleton. |
-| **Surfaces** | Optional reset, token, component, and button CSS provide structural foundations. | Surface, card, and panel. |
+| **Surfaces** | Optional CSS ships the semantic `.embla-surface` containment primitive. | Card and panel compositions remain native-element or application-owned patterns. |
 | **Disclosure** | No disclosure component is currently shipped. | Collapsible and accordion. |
 | **Data presentation** | No package data-presentation component is currently shipped. | Table, list, description list, and avatar. |
 
@@ -98,6 +98,52 @@ Spacing uses `--embla-grid-gap` or `--embla-stack-gap`. Both fall back to
 `--embla-space-4` and retain a literal `1rem` fallback when `tokens.css` is
 not imported. Layout elements do not create accessibility roles or runtime
 behavior.
+
+### Surface primitive
+
+Import the optional surface stylesheet:
+
+```ts
+import '@thorbeck/embla/surface.css';
+```
+
+Apply `.embla-surface` to an ordinary semantic element. It adds no tag, heading,
+landmark, region, interactive behavior, or application-specific visual variant:
+
+```html
+<article class="embla-surface">
+  <h2>Card heading</h2>
+  <p>Ordinary card content.</p>
+</article>
+
+<section class="embla-surface">
+  <h2>Panel heading</h2>
+  <p>Ordinary panel content.</p>
+</section>
+```
+
+The surface contract exposes:
+
+- `--embla-surface-background`
+- `--embla-surface-color`
+- `--embla-surface-border-width`
+- `--embla-surface-border-color`
+- `--embla-surface-border-radius`
+- `--embla-surface-padding`
+- `--embla-surface-shadow`
+
+Defaults use `--embla-color-surface`, `--embla-color-text-primary`,
+`--embla-color-border-decorative`, `--embla-border-width`,
+`--embla-radius-md`, `--embla-space-4`, and literal fallbacks when tokens.css
+is omitted. Elevation is opt-in: set `--embla-surface-shadow` to a
+`--embla-shadow-*` token or a consumer-owned shadow value. For example:
+
+```css
+.profile-card {
+  --embla-surface-shadow: var(--embla-shadow-md, 0 4px 12px rgb(0 0 0 / 0.16));
+  --embla-surface-padding: var(--embla-space-6, 1.5rem);
+}
+```
 
 Embla will grow based on project needs rather than as a promise to provide a
 comprehensive widget library. Prefer native elements and CSS when they already
@@ -198,6 +244,7 @@ The package also publishes optional CSS entrypoints:
 import '@thorbeck/embla/reset.css';
 import '@thorbeck/embla/tokens.css';
 import '@thorbeck/embla/layout.css';
+import '@thorbeck/embla/surface.css';
 import componentStyles from '@thorbeck/embla/component.css?inline';
 
 const componentSheet = new CSSStyleSheet();
@@ -208,6 +255,8 @@ componentSheet.replaceSync(componentStyles);
 - `tokens.css` provides optional primitive and semantic color tokens with
   light/dark mappings.
 - `component.css` contains structural rules for a shadow root.
+- `layout.css` provides CSS-only Grid and Stack primitives.
+- `surface.css` provides a CSS-only, semantic-element-friendly Surface class.
 - Built-in component defaults use replaceable custom properties and exposed
   shadow parts. For example, style `EmblaButton` with
   `embla-button::part(button)` or its `--embla-button-*` properties.

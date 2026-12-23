@@ -37,6 +37,7 @@ export default defineConfig({
         copyFileSync('src/styles/tokens.css', 'dist/tokens.css');
         copyFileSync('src/styles/button.css', 'dist/button.css');
         copyFileSync('src/styles/layout.css', 'dist/layout.css');
+        copyFileSync('src/styles/surface.css', 'dist/surface.css');
 
         const indexPath = 'dist/index.d.ts';
         const indexContent = readFileSync(indexPath, 'utf-8');

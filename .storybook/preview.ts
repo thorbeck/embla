@@ -1,6 +1,7 @@
 import type { Preview } from '@storybook/web-components-vite';
 import '../src/styles/tokens.css';
 import '../src/styles/layout.css';
+import '../src/styles/surface.css';
 
 type ThemeOption = 'system' | 'light' | 'dark';
 

@@ -7,6 +7,7 @@ import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
 import buttonStyles from '../src/styles/button.css?inline';
 import layoutStyles from '../src/styles/layout.css?inline';
+import surfaceStyles from '../src/styles/surface.css?inline';
 
 function addTestStyles(...styles: readonly string[]): void {
   for (const css of styles) {
@@ -138,6 +139,63 @@ describe('native browser component behavior', () => {
     stack.setAttribute('equal', '');
     const equal = getComputedStyle(stack);
     expect(equal.gridAutoRows).toBe('1fr');
+  });
+
+  it('provides replaceable native Surface defaults and overrides', () => {
+    addTestStyles(tokensStyles, surfaceStyles);
+
+    const card = document.createElement('article');
+    card.className = 'embla-surface';
+    card.textContent = 'Card content';
+    document.body.append(card);
+
+    const defaults = getComputedStyle(card);
+    expect(defaults.boxSizing).toBe('border-box');
+    expect(defaults.padding).toBe('16px');
+    expect(parseFloat(defaults.borderWidth)).toBeGreaterThanOrEqual(0.8);
+    expect(parseFloat(defaults.borderWidth)).toBeLessThanOrEqual(1);
+    expect(defaults.borderRadius).toBe('6px');
+    expect(defaults.backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    expect(defaults.color).not.toBe(defaults.backgroundColor);
+    expect(defaults.boxShadow).toBe('none');
+
+    card.style.setProperty('--embla-surface-padding', '24px');
+    card.style.setProperty('--embla-surface-border-width', '2px');
+    card.style.setProperty('--embla-surface-border-radius', '12px');
+    card.style.setProperty('--embla-surface-shadow', '0 4px 12px rgb(0 0 0 / 0.16)');
+
+    const overrides = getComputedStyle(card);
+    expect(overrides.padding).toBe('24px');
+    expect(overrides.borderWidth).toBe('2px');
+    expect(overrides.borderRadius).toBe('12px');
+    expect(overrides.boxShadow).not.toBe('none');
+
+    const panel = document.createElement('section');
+    panel.className = 'embla-surface';
+    panel.style.setProperty('--embla-surface-background', 'var(--embla-color-surface-subtle)');
+    panel.style.setProperty('--embla-surface-border-color', 'var(--embla-color-border-interactive)');
+    panel.textContent = 'Panel content';
+    document.body.append(panel);
+
+    expect(getComputedStyle(panel).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    expect(getComputedStyle(panel).borderTopColor).not.toBe('');
+  });
+
+  it('retains literal Surface fallbacks without tokens.css', () => {
+    addTestStyles(surfaceStyles);
+
+    const surface = document.createElement('div');
+    surface.className = 'embla-surface';
+    surface.textContent = 'Fallback surface';
+    document.body.append(surface);
+
+    const style = getComputedStyle(surface);
+    expect(style.padding).toBe('16px');
+    expect(parseFloat(style.borderWidth)).toBeGreaterThanOrEqual(0.8);
+    expect(parseFloat(style.borderWidth)).toBeLessThanOrEqual(1);
+    expect(style.borderRadius).toBe('6px');
+    expect(style.backgroundColor).toBe('rgb(255, 255, 255)');
+    expect(style.color).toBe('rgb(23, 23, 23)');
   });
 
   it('supports explicit, system, and scoped color schemes', async () => {
@@ -294,6 +352,7 @@ describe('native browser component behavior', () => {
 
     const pairs: readonly [string, string][] = [
       ['--embla-color-text-primary', '--embla-color-background'],
+      ['--embla-color-text-primary', '--embla-color-surface'],
       ['--embla-color-text-secondary', '--embla-color-surface'],
       ['--embla-color-feedback-success-fg', '--embla-color-feedback-success-bg'],
       ['--embla-color-feedback-error-fg', '--embla-color-feedback-error-bg'],

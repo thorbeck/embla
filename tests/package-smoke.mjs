@@ -22,6 +22,7 @@ const expectedFiles = [
   'dist/tokens.css',
   'dist/button.css',
   'dist/layout.css',
+  'dist/surface.css',
 ];
 
 for (const file of expectedFiles) {

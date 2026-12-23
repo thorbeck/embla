@@ -6,6 +6,7 @@ import {
   type JSXChildren,
 } from '@thorbeck/embla';
 import '@thorbeck/embla/layout.css';
+import '@thorbeck/embla/surface.css';
 
 declare global {
   namespace JSX {
@@ -47,6 +48,7 @@ const content = (
     <embla-stack equal>
       <p>Stack item</p>
     </embla-stack>
+    <article className="embla-surface">Surface card</article>
   </>
 );
 
