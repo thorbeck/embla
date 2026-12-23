@@ -220,3 +220,130 @@ export const Reference: Story = {
     return container;
   },
 };
+
+export const Foundations: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Representative shared non-color foundations. Override these variables in an app theme or through the containing element.',
+      },
+    },
+  },
+  render: () => {
+    const container = document.createElement('div');
+    container.style.display = 'grid';
+    container.style.gap = 'var(--embla-space-4, 1rem)';
+    container.style.padding = 'var(--embla-space-4, 1rem)';
+    container.style.background = 'var(--embla-color-background)';
+    container.style.color = 'var(--embla-color-text-primary)';
+
+    const intro = document.createElement('p');
+    intro.textContent =
+      'Values use rem, px, ms, or CSS shadow strings. Override a foundation at :root or in a scoped ancestor.';
+    intro.style.margin = '0';
+    container.appendChild(intro);
+
+    const foundationGroups: readonly [string, readonly string[]][] = [
+      [
+        'Spacing',
+        [
+          '--embla-space-1',
+          '--embla-space-2',
+          '--embla-space-3',
+          '--embla-space-4',
+          '--embla-space-5',
+          '--embla-space-6',
+        ],
+      ],
+      [
+        'Sizing',
+        [
+          '--embla-size-control-sm',
+          '--embla-size-control-md',
+          '--embla-size-control-lg',
+        ],
+      ],
+      [
+        'Typography',
+        [
+          '--embla-text-size-xs',
+          '--embla-text-size-sm',
+          '--embla-text-size-md',
+          '--embla-text-line-height-tight',
+          '--embla-text-line-height-normal',
+          '--embla-text-weight-medium',
+        ],
+      ],
+      [
+        'Borders, radii, and elevation',
+        [
+          '--embla-border-width',
+          '--embla-radius-sm',
+          '--embla-radius-md',
+          '--embla-radius-lg',
+          '--embla-shadow-sm',
+          '--embla-shadow-md',
+        ],
+      ],
+      [
+        'Motion and focus',
+        [
+          '--embla-motion-duration-fast',
+          '--embla-motion-duration-base',
+          '--embla-focus-ring-width',
+          '--embla-focus-ring-offset',
+        ],
+      ],
+    ];
+
+    for (const [title, tokens] of foundationGroups) {
+      const section = document.createElement('section');
+      section.style.display = 'grid';
+      section.style.gap = 'var(--embla-space-3, 0.75rem)';
+
+      const heading = document.createElement('h3');
+      heading.textContent = title;
+      heading.style.margin = '0';
+      section.appendChild(heading);
+
+      const grid = document.createElement('div');
+      grid.style.display = 'grid';
+      grid.style.gap = 'var(--embla-space-3, 0.75rem)';
+      grid.style.gridTemplateColumns =
+        'repeat(auto-fit, minmax(210px, 1fr))';
+
+      for (const token of tokens) {
+        const card = document.createElement('article');
+        card.style.padding = 'var(--embla-space-3, 0.75rem)';
+        card.style.border =
+          'var(--embla-border-width, 1px) solid var(--embla-color-border-decorative)';
+        card.style.borderRadius = 'var(--embla-radius-md, 6px)';
+        card.style.background = 'var(--embla-color-surface)';
+        card.style.boxShadow = `var(${token}, none)`;
+
+        const name = document.createElement('code');
+        name.textContent = token;
+        name.style.display = 'block';
+        name.style.wordBreak = 'break-all';
+        card.appendChild(name);
+
+        const value = document.createElement('div');
+        value.textContent =
+          getComputedStyle(document.documentElement)
+            .getPropertyValue(token)
+            .trim() || '(not resolved)';
+        value.style.marginTop = 'var(--embla-space-2, 0.5rem)';
+        value.style.fontSize = 'var(--embla-text-size-xs, 0.75rem)';
+        card.appendChild(value);
+
+        grid.appendChild(card);
+      }
+
+      section.appendChild(grid);
+      container.appendChild(section);
+    }
+
+    return container;
+  },
+};

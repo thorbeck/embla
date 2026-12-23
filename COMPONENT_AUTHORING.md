@@ -194,6 +194,31 @@ coherent: one component class, one `render()` path, native DOM nodes, and
 targeted updates. Do not add diffing, a virtual DOM, or a separate reactive
 rendering framework.
 
+## Shared foundations and overrides
+
+Package foundations are exposed as `--embla-*` CSS custom properties in
+`tokens.css`. Spacing uses the `--embla-space-*` scale, control dimensions use
+`--embla-size-control-*`, typography uses `--embla-text-*`, borders/radii use
+`--embla-border-*` and `--embla-radius-*`, elevation uses `--embla-shadow-*`,
+motion uses `--embla-motion-*`, and focus use `--embla-focus-*`.
+
+`tokens.css` is optional and independently importable. Shared foundation
+tokens must use literal fallbacks in package component CSS, while public
+component aliases remain the first override. For example:
+
+```css
+embla-button {
+  --embla-button-gap: 1rem;
+  --embla-radius-md: 0.5rem;
+}
+```
+
+The element-level button alias wins over the shared radius and spacing
+foundations. Consumers should override the shared foundation for multiple
+components or the component alias for one component, not copy package CSS.
+Custom properties cascade normally through document, subtree, element, and
+Shadow DOM boundaries.
+
 ## CSS schemes and themes
 
 Embla separates scheme selection from consumer visual identity:

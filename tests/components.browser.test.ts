@@ -162,6 +162,37 @@ describe('native browser component behavior', () => {
     expect(getComputedStyle(inner as HTMLButtonElement).backgroundColor).not.toBe('');
   });
 
+  it('adopts shared foundations while preserving button alias and literal fallbacks', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    document.documentElement.style.setProperty('--embla-space-2', '0.625rem');
+    document.documentElement.style.setProperty('--embla-radius-md', '10px');
+    document.documentElement.style.setProperty('--embla-motion-duration-fast', '75ms');
+
+    const native = document.createElement('button');
+    native.className = 'embla-button';
+    const shadow = document.createElement('embla-button');
+    document.body.append(native, shadow);
+
+    const inner = shadow.shadowRoot?.querySelector('button');
+    expect(getComputedStyle(native).gap).toBe('10px');
+    expect(getComputedStyle(inner as HTMLButtonElement).gap).toBe('10px');
+    expect(getComputedStyle(native).borderRadius).toBe('10px');
+    expect(getComputedStyle(inner as HTMLButtonElement).borderRadius).toBe('10px');
+    expect(getComputedStyle(native).transitionDuration).toContain('0.075s');
+    expect(
+      getComputedStyle(inner as HTMLButtonElement).transitionDuration
+    ).toContain('0.075s');
+
+    native.style.setProperty('--embla-button-gap', '1rem');
+    native.style.setProperty('--embla-button-border-radius', '12px');
+    expect(getComputedStyle(native).gap).toBe('16px');
+    expect(getComputedStyle(native).borderRadius).toBe('12px');
+
+    document.documentElement.removeAttribute('style');
+  });
+
   it('preserves contrast pairs, focus, forced colors, and reduced motion', async () => {
     addTestStyles(tokensStyles, buttonStyles);
     embla.register(EmblaButton);

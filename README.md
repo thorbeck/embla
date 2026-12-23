@@ -178,11 +178,36 @@ Embla tokens are organized as:
 - Primitive palette tokens (`--embla-color-neutral-*`, `--embla-color-orange-*`)
 - Semantic role tokens (`--embla-color-background`, `--embla-color-text-primary`,
   `--embla-color-focus-ring`, etc.)
+- Non-color foundations (`--embla-space-*`, `--embla-size-*`,
+  `--embla-text-*`, `--embla-border-*`, `--embla-radius-*`,
+  `--embla-shadow-*`, `--embla-motion-*`, `--embla-focus-*`)
 - Component aliases (`--embla-button-*`)
 
+The non-color foundation contract uses rem for font and spacing values, px for
+border/radius/focus dimensions, ms for motion durations, and shadow strings for
+elevation. The `--embla-space-*` scale uses 0.25rem increments from
+`--embla-space-1` through `--embla-space-6`. Control sizes, typography,
+borders/radii, shadows, motion, and focus rings have separate public names;
+they are not tied to a theme or JavaScript controller.
+
+Override foundations normally:
+
+```css
+:root {
+  --embla-space-2: 0.625rem;
+  --embla-radius-md: 0.5rem;
+  --embla-motion-duration-fast: 100ms;
+}
+```
+
+Component aliases keep precedence. For example,
+`embla-button { --embla-button-gap: 1rem; }` overrides the button's shared
+`--embla-space-2` fallback. If `tokens.css` is omitted, button CSS retains its
+literal fallback values, so the control remains usable.
+
 For a complete, inspectable token reference (including resolved light/dark
-values), run Storybook and open
-`Foundations/Color Tokens` from [stories/tokens.stories.ts](stories/tokens.stories.ts).
+values and representative non-color examples), run Storybook and open the
+`Foundations` stories from [stories/tokens.stories.ts](stories/tokens.stories.ts).
 The canonical token contract is [src/styles/tokens.css](src/styles/tokens.css).
 
 These entrypoints still do not establish an application theme. Consuming applications remain

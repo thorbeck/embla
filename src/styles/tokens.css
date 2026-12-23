@@ -238,6 +238,39 @@
   --embla-color-action-loading-bg: var(--embla-color-surface-subtle);
   --embla-color-action-loading-fg: var(--embla-color-text-secondary);
   --embla-color-action-loading-border: var(--embla-color-border-interactive);
+
+  /* Non-color foundations */
+  --embla-space-1: 0.25rem;
+  --embla-space-2: 0.5rem;
+  --embla-space-3: 0.75rem;
+  --embla-space-4: 1rem;
+  --embla-space-5: 1.25rem;
+  --embla-space-6: 1.5rem;
+
+  --embla-size-control-sm: 2rem;
+  --embla-size-control-md: 2.5rem;
+  --embla-size-control-lg: 3rem;
+
+  --embla-text-size-xs: 0.75rem;
+  --embla-text-size-sm: 0.875rem;
+  --embla-text-size-md: 1rem;
+  --embla-text-line-height-tight: 1.25;
+  --embla-text-line-height-normal: 1.5;
+  --embla-text-weight-medium: 500;
+
+  --embla-border-width: 1px;
+  --embla-radius-sm: 4px;
+  --embla-radius-md: 6px;
+  --embla-radius-lg: 8px;
+
+  --embla-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.12);
+  --embla-shadow-md: 0 4px 12px rgb(0 0 0 / 0.16);
+
+  --embla-motion-duration-fast: 150ms;
+  --embla-motion-duration-base: 200ms;
+
+  --embla-focus-ring-width: 2px;
+  --embla-focus-ring-offset: 2px;
 }
 
 /* Legacy and direct explicit scheme selectors. Local selectors inherit the

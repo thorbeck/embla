@@ -11,17 +11,17 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--embla-button-gap, 0.5rem);
-  padding: var(--embla-button-padding, 0.5rem 1.25rem);
-  border-radius: var(--embla-button-border-radius, 6px);
-  border: var(--embla-button-border-width, 1px) solid
+  gap: var(--embla-button-gap, var(--embla-space-2, 0.5rem));
+  padding: var(--embla-button-padding, var(--embla-space-2, 0.5rem) var(--embla-space-5, 1.25rem));
+  border-radius: var(--embla-button-border-radius, var(--embla-radius-md, 6px));
+  border: var(--embla-button-border-width, var(--embla-border-width, 1px)) solid
     var(--embla-button-border-color, var(--embla-button-primary-border-color, var(--embla-color-action-primary-border-default, #ea580c)));
-  font-size: var(--embla-button-font-size, 0.875rem);
-  font-weight: var(--embla-button-font-weight, 500);
+  font-size: var(--embla-button-font-size, var(--embla-text-size-sm, 0.875rem));
+  font-weight: var(--embla-button-font-weight, var(--embla-text-weight-medium, 500));
   font-family: inherit;
-  line-height: var(--embla-button-line-height, 1.5);
+  line-height: var(--embla-button-line-height, var(--embla-text-line-height-normal, 1.5));
   cursor: pointer;
-  transition: var(--embla-button-transition, background-color 0.15s, border-color 0.15s, color 0.15s);
+  transition: var(--embla-button-transition, background-color var(--embla-motion-duration-fast, 150ms), border-color var(--embla-motion-duration-fast, 150ms), color var(--embla-motion-duration-fast, 150ms));
   white-space: nowrap;
   background-color: var(--embla-button-background, var(--embla-button-primary-background, var(--embla-color-action-primary-bg-default, #f97316)));
   color: var(--embla-button-color, var(--embla-button-primary-color, var(--embla-color-action-primary-fg-default, #171717)));
@@ -40,9 +40,9 @@ button:active:not(:disabled) {
 }
 
 button:focus-visible {
-  outline: var(--embla-button-focus-width, 2px) solid
+  outline: var(--embla-button-focus-width, var(--embla-focus-ring-width, 2px)) solid
     var(--embla-button-focus-color, var(--embla-color-focus-ring, #c2410c));
-  outline-offset: var(--embla-button-focus-offset, 2px);
+  outline-offset: var(--embla-button-focus-offset, var(--embla-focus-ring-offset, 2px));
 }
 
 button[data-variant='secondary'] {
