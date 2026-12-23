@@ -353,6 +353,9 @@ Embla tokens are organized as:
   `--embla-shadow-*`, `--embla-motion-*`, `--embla-focus-*`)
 - Component aliases (`--embla-button-*`)
 
+Primitive color steps are aligned to the Shoelace palette values from Web
+Awesome while preserving Embla token names.
+
 The non-color foundation contract uses rem for font and spacing values, px for
 border/radius/focus dimensions, ms for motion durations, and shadow strings for
 elevation. The `--embla-space-*` scale uses 0.25rem increments from

@@ -236,38 +236,38 @@ describe('native browser component behavior', () => {
     document.documentElement.setAttribute('data-theme', 'light');
     probe.style.color = 'var(--embla-color-text-primary)';
     probe.style.background = 'var(--embla-color-background)';
-    expect(getComputedStyle(probe).color).toBe('rgb(23, 23, 23)');
-    expect(getComputedStyle(probe).backgroundColor).toBe('rgb(250, 250, 250)');
+    expect(getComputedStyle(probe).color).toBe('rgb(29, 29, 32)');
+    expect(getComputedStyle(probe).backgroundColor).toBe('rgb(242, 242, 243)');
 
     const darkScope = document.createElement('div');
     darkScope.setAttribute('data-theme', 'dark');
     darkScope.style.color = 'var(--embla-color-text-primary)';
     darkScope.style.background = 'var(--embla-color-background)';
     probe.append(darkScope);
-    expect(getComputedStyle(darkScope).color).toBe('rgb(250, 250, 250)');
-    expect(getComputedStyle(darkScope).backgroundColor).toBe('rgb(10, 10, 10)');
+    expect(getComputedStyle(darkScope).color).toBe('rgb(242, 242, 243)');
+    expect(getComputedStyle(darkScope).backgroundColor).toBe('rgb(16, 17, 19)');
 
     const lightScope = document.createElement('div');
     lightScope.setAttribute('data-theme', 'light');
     lightScope.style.color = 'var(--embla-color-text-primary)';
     lightScope.style.background = 'var(--embla-color-background)';
     darkScope.append(lightScope);
-    expect(getComputedStyle(lightScope).color).toBe('rgb(23, 23, 23)');
-    expect(getComputedStyle(lightScope).backgroundColor).toBe('rgb(250, 250, 250)');
+    expect(getComputedStyle(lightScope).color).toBe('rgb(29, 29, 32)');
+    expect(getComputedStyle(lightScope).backgroundColor).toBe('rgb(242, 242, 243)');
 
     document.documentElement.removeAttribute('data-theme');
     await cdp().send('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-color-scheme', value: 'dark' }],
     });
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
-    expect(getComputedStyle(probe).color).toBe('rgb(250, 250, 250)');
-    expect(getComputedStyle(probe).backgroundColor).toBe('rgb(10, 10, 10)');
+    expect(getComputedStyle(probe).color).toBe('rgb(242, 242, 243)');
+    expect(getComputedStyle(probe).backgroundColor).toBe('rgb(16, 17, 19)');
 
     await cdp().send('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-color-scheme', value: 'light' }],
     });
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
-    expect(getComputedStyle(probe).color).toBe('rgb(23, 23, 23)');
+    expect(getComputedStyle(probe).color).toBe('rgb(29, 29, 32)');
   });
 
   it('recomputes primitive and semantic overrides through nested Shadow DOM scopes', () => {
@@ -338,9 +338,9 @@ describe('native browser component behavior', () => {
     embla.register(EmblaButton);
 
     const native = document.createElement('button');
-    native.className = 'embla-button embla-button--success';
+    native.className = 'embla-button embla-button--brand';
     const shadow = document.createElement('embla-button');
-    shadow.setAttribute('variant', 'success');
+    shadow.setAttribute('variant', 'brand');
     document.body.append(native, shadow);
 
     const inner = shadow.shadowRoot?.querySelector('button') as HTMLButtonElement | null;
