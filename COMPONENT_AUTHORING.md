@@ -197,7 +197,10 @@ rendering framework.
 ## Shared foundations and overrides
 
 Package foundations are exposed as `--embla-*` CSS custom properties in
-`tokens.css`. Spacing uses the `--embla-space-*` scale, control dimensions use
+`tokens.css`. The default color foundation uses the pinned, locally packaged
+Web Awesome 3.16.0 Shoelace palette. Brand is blue, neutral is gray, success
+is green, warning is yellow, danger is red, and info is cyan. Spacing uses the
+`--embla-space-*` scale, control dimensions use
 `--embla-size-control-*`, typography uses `--embla-text-*` and font-family hooks
 `--embla-font-sans` / `--embla-font-heading`, borders/radii use
 `--embla-border-*` and `--embla-radius-*`, elevation uses `--embla-shadow-*`,

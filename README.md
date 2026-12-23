@@ -345,7 +345,8 @@ componentSheet.replaceSync(componentStyles);
 
 Embla tokens are organized as:
 
-- Primitive palette tokens (`--embla-color-neutral-*`, `--embla-color-orange-*`)
+- Primitive palette compatibility tokens (`--embla-color-neutral-*`,
+  `--embla-color-blue-*`, and legacy `--embla-color-orange-*`)
 - Semantic role tokens (`--embla-color-background`, `--embla-color-text-primary`,
   `--embla-color-focus-ring`, etc.)
 - Non-color foundations (`--embla-space-*`, `--embla-size-*`,
@@ -353,8 +354,19 @@ Embla tokens are organized as:
   `--embla-shadow-*`, `--embla-motion-*`, `--embla-focus-*`)
 - Component aliases (`--embla-button-*`)
 
-Primitive color steps are aligned to the Shoelace palette values from Web
-Awesome while preserving Embla token names.
+Embla's default color foundation uses the pinned Web Awesome 3.16.0 Shoelace
+palette, distributed locally in the package. Brand is blue, neutral is gray,
+success is green, warning is yellow, danger is red, and info is cyan. The
+upstream palette is activated at root scope and also supports
+`wa-palette-shoelace`, `wa-brand-*`, `wa-neutral-*`, `wa-success-*`,
+`wa-warning-*`, and `wa-danger-*` variants for consumers that want to change
+a palette or semantic hue. The optional
+`@thorbeck/embla/shoelace.css` export exposes the pinned palette asset directly.
+
+Existing orange primitive names remain available as documented compatibility
+aliases, but default brand, links, focus, selection, and primary actions no
+longer use orange. Embla does not import Web Awesome themes, components,
+resets, or JavaScript.
 
 The non-color foundation contract uses rem for font and spacing values, px for
 border/radius/focus dimensions, ms for motion durations, and shadow strings for
@@ -379,6 +391,14 @@ Component aliases keep precedence. For example,
 `embla-button { --embla-button-gap: 1rem; }` overrides the button's shared
 `--embla-space-2` fallback. If `tokens.css` is omitted, button CSS retains its
 literal fallback values, so the control remains usable.
+
+A consumer can change the upstream brand hue or override the Embla semantic
+role directly:
+
+```html
+<html class="wa-brand-purple">
+  <body style="--embla-color-link: rgb(126, 42, 194)">
+```
 
 For a complete, inspectable token reference (including resolved light/dark
 values and representative non-color examples), run Storybook and open the

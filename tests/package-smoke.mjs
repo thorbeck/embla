@@ -31,6 +31,16 @@ const expectedFiles = [
   'dist/form.css',
   'dist/layout.css',
   'dist/surface.css',
+  'dist/layers.css',
+  'dist/color/palettes/shoelace.css',
+  'dist/color/palettes/base.css',
+  'dist/color/variants.css',
+  'dist/color/variants/brand.css',
+  'dist/color/variants/neutral.css',
+  'dist/color/variants/success.css',
+  'dist/color/variants/warning.css',
+  'dist/color/variants/danger.css',
+  'dist/color/LICENSE-SHOELACE.md',
 ];
 
 for (const file of expectedFiles) {

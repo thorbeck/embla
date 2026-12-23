@@ -42,6 +42,7 @@
     "./form.css": "./dist/form.css",
     "./layout.css": "./dist/layout.css",
     "./surface.css": "./dist/surface.css",
+    "./shoelace.css": "./dist/color/palettes/shoelace.css",
     "./COMPONENT_AUTHORING.md": "./COMPONENT_AUTHORING.md"
   },
   "sideEffects": [

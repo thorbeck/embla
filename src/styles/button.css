@@ -43,9 +43,9 @@
 .embla-button--brand,
 .embla-button--primary {
   --embla-button-background: var(--embla-color-action-primary-bg-default,
-    var(--embla-color-orange-500, #f97316));
+    var(--embla-color-blue-500, #007bbc));
   --embla-button-border-color: var(--embla-color-action-primary-border-default,
-    var(--embla-color-orange-600, #ea580c));
+    var(--embla-color-blue-600, #005d93));
   --embla-button-color: var(--embla-color-action-primary-fg-default,
     var(--embla-color-neutral-900, #171717));
 }
@@ -86,7 +86,7 @@
   --embla-button-background: transparent;
   --embla-button-color: var(--embla-button-border-color,
     var(--embla-color-action-secondary-fg-default,
-      var(--embla-color-orange-700, #c2410c)));
+      var(--embla-color-blue-700, #004975)));
   background: transparent;
   box-shadow: none;
   border-color: var(--embla-button-border-color);
@@ -98,7 +98,7 @@
   --embla-button-background: transparent;
   --embla-button-border-color: transparent;
   --embla-button-color: var(--embla-color-action-tertiary-fg-default,
-    var(--embla-color-orange-700, #c2410c));
+    var(--embla-color-blue-700, #004975));
   background: transparent;
   border-color: transparent;
   box-shadow: none;
@@ -172,7 +172,7 @@
   outline: var(--embla-button-focus-width,
     var(--embla-focus-ring-width, 2px)) solid
     var(--embla-button-focus-color,
-      var(--embla-color-focus-ring, #c2410c));
+      var(--embla-color-focus-ring, #005d93));
   outline-offset: var(--embla-button-focus-offset,
     var(--embla-focus-ring-offset, 2px));
 }

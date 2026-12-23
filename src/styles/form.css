@@ -54,7 +54,7 @@ textarea.embla-control {
   outline:
     var(--embla-control-focus-width, var(--embla-focus-ring-width, 2px))
     solid
-    var(--embla-control-focus-color, var(--embla-color-focus-ring, #c2410c));
+    var(--embla-control-focus-color, var(--embla-color-focus-ring, #005d93));
   outline-offset: var(--embla-control-focus-offset, var(--embla-focus-ring-offset, 2px));
 }
 
@@ -120,14 +120,14 @@ textarea.embla-control {
   width: var(--embla-choice-size, 1.25rem);
   height: var(--embla-choice-size, 1.25rem);
   margin: 0;
-  accent-color: var(--embla-choice-accent, var(--embla-color-brand, #f97316));
+  accent-color: var(--embla-choice-accent, var(--embla-color-brand, #1f9de2));
 }
 
 .embla-choice:focus-visible {
   outline:
     var(--embla-choice-focus-width, var(--embla-focus-ring-width, 2px))
     solid
-    var(--embla-choice-focus-color, var(--embla-color-focus-ring, #c2410c));
+    var(--embla-choice-focus-color, var(--embla-color-focus-ring, #005d93));
   outline-offset: var(--embla-choice-focus-offset, var(--embla-focus-ring-offset, 2px));
 }
 

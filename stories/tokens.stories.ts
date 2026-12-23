@@ -24,19 +24,19 @@ const TOKEN_GROUPS: readonly TokenGroup[] = [
     ],
   },
   {
-    title: 'Primitive orange',
+    title: 'Primitive blue',
     tokens: [
-      '--embla-color-orange-50',
-      '--embla-color-orange-100',
-      '--embla-color-orange-200',
-      '--embla-color-orange-300',
-      '--embla-color-orange-400',
-      '--embla-color-orange-500',
-      '--embla-color-orange-600',
-      '--embla-color-orange-700',
-      '--embla-color-orange-800',
-      '--embla-color-orange-900',
-      '--embla-color-orange-950',
+      '--embla-color-blue-50',
+      '--embla-color-blue-100',
+      '--embla-color-blue-200',
+      '--embla-color-blue-300',
+      '--embla-color-blue-400',
+      '--embla-color-blue-500',
+      '--embla-color-blue-600',
+      '--embla-color-blue-700',
+      '--embla-color-blue-800',
+      '--embla-color-blue-900',
+      '--embla-color-blue-950',
     ],
   },
   {
@@ -216,6 +216,50 @@ export const Reference: Story = {
     for (const group of TOKEN_GROUPS) {
       container.appendChild(createGroupSection(group));
     }
+
+    return container;
+  },
+};
+
+export const ConsumerBrandOverride: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'A minimal consumer theme demonstrates a scoped Embla brand and semantic override.',
+      },
+    },
+  },
+  render: () => {
+    const container = document.createElement('section');
+    container.className = 'wa-brand-purple';
+    container.style.display = 'grid';
+    container.style.gap = 'var(--embla-space-3, 0.75rem)';
+    container.style.padding = 'var(--embla-space-4, 1rem)';
+    container.style.background = 'var(--embla-color-surface)';
+    container.style.color = 'var(--embla-color-text-primary)';
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'WA brand-hue override';
+    heading.style.margin = '0';
+    container.appendChild(heading);
+
+    const native = document.createElement('button');
+    native.className = 'embla-button embla-button--brand';
+    native.textContent = 'Purple brand';
+    container.appendChild(native);
+
+    const scoped = document.createElement('div');
+    scoped.style.setProperty('--embla-color-action-primary-bg-default', 'rgb(120, 42, 194)');
+    scoped.style.setProperty('--embla-color-action-primary-fg-default', '#ffffff');
+    scoped.style.padding = 'var(--embla-space-3, 0.75rem)';
+    scoped.style.border = '1px solid var(--embla-color-border-decorative)';
+    scoped.style.borderRadius = 'var(--embla-radius-md, 6px)';
+
+    const label = document.createElement('code');
+    label.textContent = '--embla-color-action-primary-bg-default: rgb(120, 42, 194)';
+    scoped.appendChild(label);
+    container.appendChild(scoped);
 
     return container;
   },

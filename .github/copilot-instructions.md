@@ -17,6 +17,9 @@ is the single source of truth for component structure and public APIs.
 - Keep structural CSS separate from visual defaults.
 - Expose visual defaults with documented `--embla-*` custom properties and
   `part` attributes where practical.
+- Use the pinned locally packaged Shoelace palette and Embla semantic color
+  aliases as the default color foundation; do not add Web Awesome components,
+  themes, JavaScript, or CDN-only behavior.
 - Keep project themes and component-specific presentation in consuming
   repositories.
 - Do not introduce framework dependencies, CSS preprocessors, or runtime

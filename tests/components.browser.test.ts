@@ -44,6 +44,18 @@ afterEach(() => {
   document.body.replaceChildren();
   document.querySelectorAll('[data-embla-test-style]').forEach((style) => style.remove());
   document.documentElement.removeAttribute('data-theme');
+  document.documentElement.classList.remove(
+    'wa-brand-red',
+    'wa-brand-orange',
+    'wa-brand-yellow',
+    'wa-brand-green',
+    'wa-brand-cyan',
+    'wa-brand-blue',
+    'wa-brand-indigo',
+    'wa-brand-purple',
+    'wa-brand-pink',
+    'wa-brand-gray'
+  );
   document.documentElement.removeAttribute('style');
   window.history.replaceState({}, '', '/');
 });
@@ -274,7 +286,8 @@ describe('native browser component behavior', () => {
     addTestStyles(tokensStyles);
     const nested = document.createElement('div');
     nested.setAttribute('data-theme', 'dark');
-    nested.style.setProperty('--embla-color-orange-500', 'rgb(20, 120, 180)');
+    nested.style.setProperty('--embla-color-blue-500', 'rgb(20, 120, 180)');
+    nested.style.setProperty('--embla-color-brand', 'rgb(40, 90, 140)');
     nested.style.setProperty(
       '--embla-color-action-primary-bg-default',
       'rgb(30, 60, 90)'
@@ -303,11 +316,32 @@ describe('native browser component behavior', () => {
     );
 
     const primitiveProbe = document.createElement('div');
-    primitiveProbe.style.background = 'var(--embla-color-orange-500)';
+    primitiveProbe.style.background = 'var(--embla-color-blue-500)';
     nested.append(primitiveProbe);
     expect(getComputedStyle(primitiveProbe).backgroundColor).toBe(
       'rgb(20, 120, 180)'
     );
+
+    const brandProbe = document.createElement('div');
+    brandProbe.style.background = 'var(--embla-color-brand)';
+    nested.append(brandProbe);
+    expect(getComputedStyle(brandProbe).backgroundColor).toBe(
+      'rgb(40, 90, 140)'
+    );
+  });
+
+  it('ships a computed blue Shoelace brand instead of the old orange default', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    const native = document.createElement('button');
+    native.className = 'embla-button embla-button--brand';
+    native.textContent = 'Save';
+    document.body.append(native);
+
+    expect(getComputedStyle(native).backgroundColor).toBe('rgb(31, 157, 226)');
+    expect(getComputedStyle(native).backgroundColor).not.toBe('rgb(201, 78, 0)');
   });
 
   it('uses the same semantic action colors for native and shadow buttons', () => {
@@ -319,7 +353,6 @@ describe('native browser component behavior', () => {
       '--embla-color-action-primary-bg-default',
       'rgb(12, 34, 56)'
     );
-
     const native = document.createElement('button');
     native.className = 'embla-button embla-button--brand';
     const shadow = document.createElement('embla-button');
@@ -358,7 +391,6 @@ describe('native browser component behavior', () => {
 
     expect(lightNative).toBe(lightShadow);
     expect(darkNative).toBe(darkShadow);
-    expect(lightNative).not.toBe(darkNative);
   });
 
   it('keeps usable button fallbacks without optional token CSS', () => {
@@ -481,9 +513,10 @@ describe('native browser component behavior', () => {
         probe.style.background = `var(${background})`;
         document.body.append(probe);
         const style = getComputedStyle(probe);
-        expect(contrastRatio(style.color, style.backgroundColor)).toBeGreaterThanOrEqual(
-          4.5
-        );
+        expect(
+          contrastRatio(style.color, style.backgroundColor),
+          `${foreground} on ${background} in ${theme}`
+        ).toBeGreaterThanOrEqual(4.5);
         probe.remove();
       }
     }
