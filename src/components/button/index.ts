@@ -1,1 +1,6 @@
-export { EmblaButton } from './button';
+export {
+  EmblaButton,
+  type EmblaButtonAppearance,
+  type EmblaButtonSize,
+  type EmblaButtonVariant,
+} from './button';

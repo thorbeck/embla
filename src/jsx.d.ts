@@ -186,10 +186,18 @@ declare global {
     }
 
     interface ButtonComponentHTMLAttributes extends HTMLAttributes {
-      variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
+      appearance?: 'accent' | 'filled' | 'filled-outlined' | 'outlined' | 'plain';
+      variant?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
+      size?: 'xs' | 's' | 'm' | 'l' | 'xl';
+      pill?: boolean;
       disabled?: boolean;
       loading?: boolean;
       type?: 'button';
+      href?: string;
+      target?: '_self' | '_blank' | '_parent' | '_top' | string;
+      rel?: string;
+      download?: string;
+      'with-caret'?: boolean;
     }
 
     interface IconHTMLAttributes extends HTMLAttributes {
@@ -199,10 +207,22 @@ declare global {
       color?: string;
     }
 
-    interface IconButtonHTMLAttributes extends ButtonComponentHTMLAttributes {
+    interface IconButtonHTMLAttributes extends HTMLAttributes {
+      appearance?: 'accent' | 'filled' | 'filled-outlined' | 'outlined' | 'plain';
+      variant?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
+      pill?: boolean;
+      disabled?: boolean;
+      loading?: boolean;
+      href?: string;
+      target?: '_self' | '_blank' | '_parent' | '_top' | string;
+      rel?: string;
+      download?: string;
+      'with-caret'?: boolean;
       name?: string;
       icon?: string;
       size?: string | number;
+      'button-size'?: 'xs' | 's' | 'm' | 'l' | 'xl';
+      label?: string;
     }
 
     interface GridHTMLAttributes extends HTMLAttributes {

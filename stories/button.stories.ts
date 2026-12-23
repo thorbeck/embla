@@ -14,19 +14,25 @@ setIconRegistry(iconRegistry);
 
 type ButtonArgs = {
   label: string;
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
+  variant?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
+  appearance?: 'accent' | 'filled' | 'filled-outlined' | 'outlined' | 'plain';
+  size?: 'xs' | 's' | 'm' | 'l' | 'xl';
+  pill: boolean;
   disabled: boolean;
   loading: boolean;
 };
 
 const meta: Meta<ButtonArgs> = {
   title: 'Components/Button',
-  render: ({ label, variant, disabled, loading }) => {
+  render: ({ label, variant, appearance, size, pill, disabled, loading }) => {
     const element = document.createElement('embla-button');
 
     if (variant) {
       element.setAttribute('variant', variant);
     }
+    if (appearance) element.setAttribute('appearance', appearance);
+    if (size) element.setAttribute('size', size);
+    if (pill) element.setAttribute('pill', '');
 
     if (disabled) {
       element.setAttribute('disabled', '');
@@ -41,14 +47,25 @@ const meta: Meta<ButtonArgs> = {
   },
   args: {
     label: 'Click me',
-    variant: 'primary',
+    variant: 'brand',
+    appearance: 'accent',
+    size: 'm',
+    pill: false,
     disabled: false,
     loading: false,
   },
   argTypes: {
     variant: {
       control: { type: 'select' },
-      options: ['primary', 'secondary', 'tertiary', 'danger'],
+      options: ['neutral', 'brand', 'success', 'warning', 'danger'],
+    },
+    appearance: {
+      control: { type: 'select' },
+      options: ['accent', 'filled', 'filled-outlined', 'outlined', 'plain'],
+    },
+    size: {
+      control: { type: 'select' },
+      options: ['xs', 's', 'm', 'l', 'xl'],
     },
   },
 };
@@ -81,9 +98,92 @@ export const IconButton: Story = {
   render: () => {
     const element = document.createElement('embla-icon-button');
     element.setAttribute('name', 'home');
-    element.setAttribute('variant', 'primary');
-    element.textContent = 'Go home';
+    element.setAttribute('variant', 'brand');
+    element.setAttribute('label', 'Go home');
     return element;
+  },
+};
+
+export const VariantAppearanceMatrix: Story = {
+  render: () => {
+    const section = document.createElement('div');
+    section.style.display = 'grid';
+    section.style.gap = '0.75rem';
+
+    const variants = ['neutral', 'brand', 'success', 'warning', 'danger'] as const;
+    const appearances =
+      ['accent', 'filled-outlined', 'filled', 'outlined', 'plain'] as const;
+
+    for (const variant of variants) {
+      const row = document.createElement('div');
+      row.style.display = 'flex';
+      row.style.flexWrap = 'wrap';
+      row.style.gap = '0.5rem';
+
+      for (const appearance of appearances) {
+        const button = document.createElement('embla-button');
+        button.setAttribute('variant', variant);
+        button.setAttribute('appearance', appearance);
+        button.textContent = `${variant} ${appearance}`;
+        row.append(button);
+      }
+      section.append(row);
+    }
+    return section;
+  },
+};
+
+export const SizesPillAndDecorations: Story = {
+  render: () => {
+    const section = document.createElement('div');
+    section.style.display = 'flex';
+    section.style.flexWrap = 'wrap';
+    section.style.alignItems = 'center';
+    section.style.gap = '0.5rem';
+
+    for (const size of ['xs', 's', 'm', 'l', 'xl'] as const) {
+      const button = document.createElement('embla-button');
+      button.setAttribute('variant', 'brand');
+      button.setAttribute('size', size);
+      button.setAttribute('with-caret', '');
+      button.textContent = size;
+      section.append(button);
+    }
+
+    const pill = document.createElement('embla-button');
+    pill.setAttribute('variant', 'success');
+    pill.setAttribute('pill', '');
+    pill.textContent = 'Pill';
+    section.append(pill);
+
+    return section;
+  },
+};
+
+export const LinkAndLoading: Story = {
+  render: () => {
+    const section = document.createElement('div');
+    section.style.display = 'flex';
+    section.style.gap = '0.5rem';
+
+    const link = document.createElement('embla-button');
+    link.setAttribute('href', 'https://example.com');
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+    link.textContent = 'Visit example';
+    section.append(link);
+
+    const loading = document.createElement('embla-button');
+    loading.setAttribute('loading', '');
+    loading.textContent = 'Loading';
+    section.append(loading);
+
+    const disabled = document.createElement('embla-button');
+    disabled.setAttribute('disabled', '');
+    disabled.textContent = 'Disabled';
+    section.append(disabled);
+
+    return section;
   },
 };
 

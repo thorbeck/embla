@@ -40,7 +40,7 @@ const label: JSXChildren = 'Save';
 const content = (
   <>
     <consumer-profile label="Profile" disabled />
-    <embla-button type="button" variant="primary">
+    <embla-button type="button" variant="brand">
       {label}
     </embla-button>
     <embla-grid responsive>

@@ -125,6 +125,57 @@ describe('shipped components', () => {
     expect(element.shadowRoot?.querySelector('button')?.type).toBe('button');
   });
 
+  it('renders EmblaButton as a native link and exposes its visual API', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button');
+    element.setAttribute('variant', 'success');
+    element.setAttribute('appearance', 'outlined');
+    element.setAttribute('size', 'l');
+    element.setAttribute('pill', '');
+    element.setAttribute('with-caret', '');
+    element.setAttribute('href', '/docs');
+    element.setAttribute('target', '_blank');
+    element.setAttribute('rel', 'noopener');
+    element.setAttribute('download', 'guide.pdf');
+    element.textContent = 'Open';
+    document.body.append(element);
+
+    const link = element.shadowRoot?.querySelector('a');
+    expect(link?.href).toContain('/docs');
+    expect(link?.target).toBe('_blank');
+    expect(link?.rel).toBe('noopener');
+    expect(link?.download).toBe('guide.pdf');
+    expect(link?.dataset.variant).toBe('success');
+    expect(link?.dataset.appearance).toBe('outlined');
+    expect(link?.dataset.size).toBe('l');
+    expect(element.shadowRoot?.querySelector('[part="caret"]')).not.toBeNull();
+  });
+
+  it('tracks live button properties and suppresses loading activation', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button') as EmblaButton;
+    document.body.append(element);
+
+    element.variant = 'warning';
+    element.appearance = 'plain';
+    element.size = 'xs';
+    element.pill = true;
+    element.loading = true;
+
+    const control = element.shadowRoot?.querySelector('button');
+    expect(control?.dataset.variant).toBe('warning');
+    expect(control?.dataset.appearance).toBe('plain');
+    expect(control?.dataset.size).toBe('xs');
+    expect(control?.disabled).toBe(true);
+    expect(control?.getAttribute('aria-busy')).toBe('true');
+    expect(element.shadowRoot?.querySelector('[part="spinner"]')).not.toBeNull();
+
+    element.loading = false;
+    element.pill = false;
+    expect(element.shadowRoot?.querySelector('button')?.disabled).toBe(false);
+    expect(element.shadowRoot?.querySelector('[part="spinner"]')).toBeNull();
+  });
+
   it('renders icons from an application registry', () => {
     setIconRegistry({
       home: {

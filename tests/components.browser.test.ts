@@ -276,14 +276,14 @@ describe('native browser component behavior', () => {
     nested.setAttribute('data-theme', 'dark');
     nested.style.setProperty('--embla-color-orange-500', 'rgb(20, 120, 180)');
     nested.style.setProperty(
-      '--embla-color-action-secondary-bg-default',
+      '--embla-color-action-primary-bg-default',
       'rgb(30, 60, 90)'
     );
     document.body.append(nested);
 
     embla.register(EmblaButton);
     const semanticButton = document.createElement('embla-button');
-    semanticButton.setAttribute('variant', 'secondary');
+    semanticButton.setAttribute('variant', 'brand');
     nested.append(semanticButton);
 
     const semanticInner = semanticButton.shadowRoot?.querySelector('button');
@@ -293,7 +293,7 @@ describe('native browser component behavior', () => {
     );
 
     const publicButton = document.createElement('embla-button');
-    publicButton.setAttribute('variant', 'secondary');
+    publicButton.setAttribute('variant', 'brand');
     publicButton.style.setProperty('--embla-button-background', 'rgb(40, 50, 60)');
     nested.append(publicButton);
 
@@ -321,8 +321,9 @@ describe('native browser component behavior', () => {
     );
 
     const native = document.createElement('button');
-    native.className = 'embla-button';
+    native.className = 'embla-button embla-button--brand';
     const shadow = document.createElement('embla-button');
+    shadow.setAttribute('variant', 'brand');
     document.body.append(native, shadow);
 
     const inner = shadow.shadowRoot?.querySelector('button');
@@ -337,8 +338,9 @@ describe('native browser component behavior', () => {
     embla.register(EmblaButton);
 
     const native = document.createElement('button');
-    native.className = 'embla-button';
+    native.className = 'embla-button embla-button--success';
     const shadow = document.createElement('embla-button');
+    shadow.setAttribute('variant', 'success');
     document.body.append(native, shadow);
 
     const inner = shadow.shadowRoot?.querySelector('button') as HTMLButtonElement | null;
@@ -771,6 +773,54 @@ describe('native browser component behavior', () => {
     await userEvent.keyboard('{Enter}');
 
     expect(activationCount).toBe(0);
+  });
+
+  it('renders native link semantics and preserves loading layout', async () => {
+    embla.register(EmblaButton);
+    const link = document.createElement('embla-button');
+    link.setAttribute('href', '#button-link');
+    link.setAttribute('target', '_blank');
+    link.setAttribute('rel', 'noopener');
+    link.setAttribute('variant', 'success');
+    link.setAttribute('appearance', 'outlined');
+    link.setAttribute('size', 'l');
+    link.style.setProperty('--embla-button-width', '10rem');
+    link.textContent = 'Open';
+    document.body.append(link);
+
+    const control = link.shadowRoot?.querySelector('a');
+    expect(control?.tagName).toBe('A');
+    expect(control?.getAttribute('href')).toBe('#button-link');
+    expect(control?.target).toBe('_blank');
+    expect(control?.rel).toBe('noopener');
+    expect(control?.dataset.variant).toBe('success');
+    expect(control?.dataset.appearance).toBe('outlined');
+    expect(control?.dataset.size).toBe('l');
+
+    const normalWidth = control?.getBoundingClientRect().width;
+    link.setAttribute('loading', '');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    const loadingWidth = link.shadowRoot
+      ?.querySelector('a')
+      ?.getBoundingClientRect().width;
+
+    expect(loadingWidth).toBe(normalWidth);
+    expect(link.shadowRoot?.querySelector('[part="spinner"]')).not.toBeNull();
+
+    link.removeAttribute('loading');
+    link.setAttribute('disabled', '');
+    const disabledLink = link.shadowRoot?.querySelector('a');
+    expect(disabledLink?.getAttribute('aria-disabled')).toBe('true');
+    expect(disabledLink?.tabIndex).toBe(-1);
+
+    const disabledClick = new MouseEvent('click', {
+      bubbles: true,
+      cancelable: true,
+    });
+    disabledLink?.dispatchEvent(disabledClick);
+    expect(disabledClick.defaultPrevented).toBe(
+      true
+    );
   });
 
   it('treats false-valued button attributes as present and tracks transitions', () => {

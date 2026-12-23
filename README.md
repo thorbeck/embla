@@ -436,6 +436,11 @@ CSS loads, an optional early head hint is:
 `--embla-button-disabled-border-color`, `--embla-button-disabled-color`,
 `--embla-button-disabled-opacity`, `--embla-button-loading-background`,
 `--embla-button-loading-border-color`, and `--embla-button-loading-color`.
+Button width and height, content spacing, size, pill state, appearances,
+decorations, and loading layout also use the shared
+`--embla-size-control-*`, `--embla-space-*`, `--embla-radius-*`,
+`--embla-text-*`, `--embla-border-*`, `--embla-shadow-*`, and
+`--embla-motion-*` foundations.
 
 ### Built-in Components
 
@@ -448,12 +453,22 @@ import { EmblaButton, embla } from '@thorbeck/embla';
 embla.register(EmblaButton);
 ```
 
-Its public attributes are `variant` (`primary`, `secondary`, `tertiary`, or `danger`),
-`disabled`, and `loading`. Use slotted content for the label. The wrapper
-always uses a native non-submitting `type="button"` internally:
+Its public attributes are `variant` (`neutral`, `brand`, `success`, `warning`,
+or `danger`), `appearance` (`accent`, `filled`, `filled-outlined`, `outlined`,
+or `plain`), `size` (`xs`, `s`, `m`, `l`, or `xl`), `pill`, `disabled`,
+`loading`, `href`, `target`, `rel`, `download`, and `with-caret`. Use the default
+slot for the label, `start` and `end` for decorations, and `part="button"`,
+`label`, `start`, `end`, `caret`, and `spinner` for styling. The `primary`,
+`secondary`, and `tertiary` variant names remain compatibility aliases for
+`brand` plus `accent`, `outlined`, or `plain`.
 
 ```html
-<embla-button variant="primary">Save</embla-button>
+<embla-button variant="brand" appearance="accent">Save</embla-button>
+<embla-button variant="neutral" appearance="outlined" pill>Filter</embla-button>
+<embla-button href="/settings" target="_blank">
+  <embla-icon slot="start" name="settings"></embla-icon>
+  Settings
+</embla-button>
 ```
 
 For an icon plus a text label, use `EmblaIconButton`:
@@ -468,10 +483,12 @@ embla.register(EmblaIconButton);
 <embla-icon-button name="save" variant="primary">Save</embla-icon-button>
 ```
 
-`EmblaIconButton` always renders the icon before the text label and exposes
-`name` (or `icon`) for the registry name, `size`, `variant`, `disabled`, and
-`loading`. It keeps the same native non-submitting button behavior as
-`EmblaButton`.
+`EmblaIconButton` renders the icon before an optional text label and exposes
+`name` (or `icon`) for the registry name, `size` for icon pixels, `button-size`,
+`appearance`, `variant`, `pill`, `disabled`, `loading`, link attributes,
+`with-caret`, and `label`. Supply `label` or an icon/slot accessible name for
+icon-only usage. It keeps the same native non-submitting button behavior as
+`EmblaButton`; use native controls for form submission.
 
 Prefer native HTML for form controls. Import Embla's optional button stylesheet
 and use the `embla-button` class for submit/reset behavior:
