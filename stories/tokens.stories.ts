@@ -68,6 +68,35 @@ const TOKEN_GROUPS: readonly TokenGroup[] = [
     ],
   },
   {
+    title: 'Semantic variant contexts',
+    tokens: [
+      '--embla-color-neutral-normal-fill',
+      '--embla-color-neutral-normal-border',
+      '--embla-color-neutral-normal-on',
+      '--embla-color-brand-normal-fill',
+      '--embla-color-brand-normal-border',
+      '--embla-color-brand-normal-on',
+      '--embla-color-success-loud-fill',
+      '--embla-color-success-loud-border',
+      '--embla-color-success-loud-on',
+      '--embla-color-warning-loud-fill',
+      '--embla-color-warning-loud-border',
+      '--embla-color-warning-loud-on',
+      '--embla-color-danger-loud-fill',
+      '--embla-color-danger-loud-border',
+      '--embla-color-danger-loud-on',
+      '--embla-color-fill',
+      '--embla-color-border',
+      '--embla-color-on',
+      '--embla-color-fill-hover',
+      '--embla-color-border-hover',
+      '--embla-color-on-hover',
+      '--embla-color-fill-active',
+      '--embla-color-border-active',
+      '--embla-color-on-active',
+    ],
+  },
+  {
     title: 'Semantic action',
     tokens: [
       '--embla-color-action-primary-bg-default',
@@ -216,6 +245,54 @@ export const Reference: Story = {
     for (const group of TOKEN_GROUPS) {
       container.appendChild(createGroupSection(group));
     }
+
+    return container;
+  },
+};
+
+export const SemanticContexts: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Utility classes establish fill/border/on context without directly painting arbitrary elements. Explicit nested classes override inherited context.',
+      },
+    },
+  },
+  render: () => {
+    const container = document.createElement('section');
+    container.style.display = 'grid';
+    container.style.gap = '0.75rem';
+    container.style.gridTemplateColumns = 'repeat(auto-fit, minmax(180px, 1fr))';
+    container.style.padding = '1rem';
+
+    for (const variant of ['neutral', 'brand', 'success', 'warning', 'danger']) {
+      const card = document.createElement('div');
+      card.className = `embla-${variant}`;
+      card.style.padding = '1rem';
+      card.style.background = 'var(--embla-color-fill-normal)';
+      card.style.border = '1px solid var(--embla-color-border-normal)';
+      card.style.color = 'var(--embla-color-on-normal)';
+      card.style.borderRadius = 'var(--embla-radius-md, 6px)';
+      card.textContent = `${variant} context`;
+      container.appendChild(card);
+    }
+
+    const nested = document.createElement('div');
+    nested.className = 'embla-brand';
+    nested.style.padding = '1rem';
+    nested.style.background = 'var(--embla-color-fill-normal)';
+    nested.style.color = 'var(--embla-color-on-normal)';
+
+    const override = document.createElement('div');
+    override.className = 'embla-danger';
+    override.style.padding = '0.5rem';
+    override.style.background = 'var(--embla-color-fill-normal)';
+    override.style.border = '1px solid var(--embla-color-border-normal)';
+    override.style.color = 'var(--embla-color-on-normal)';
+    override.textContent = 'Nested danger override';
+    nested.appendChild(override);
+    container.appendChild(nested);
 
     return container;
   },

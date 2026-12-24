@@ -147,7 +147,176 @@
     var(--wa-color-cyan-10)
   );
 
-  /* Interactive state tokens */
+  /* Semantic variant context:
+     palette/role -> quiet, normal, and loud fill/border/on pairs.
+     Utility classes establish these generic aliases on an element or subtree;
+     components consume the generic aliases or public component overrides. */
+  --embla-color-neutral-quiet-fill: transparent;
+  --embla-color-neutral-quiet-border: transparent;
+  --embla-color-neutral-quiet-on: light-dark(
+    var(--wa-color-neutral-40),
+    var(--wa-color-neutral-80)
+  );
+  --embla-color-neutral-normal-fill: light-dark(
+    var(--wa-color-neutral-90),
+    var(--wa-color-neutral-20)
+  );
+  --embla-color-neutral-normal-border: light-dark(
+    var(--wa-color-neutral-40),
+    var(--wa-color-neutral-70)
+  );
+  --embla-color-neutral-normal-on: light-dark(
+    var(--wa-color-neutral-10),
+    var(--wa-color-neutral-95)
+  );
+  --embla-color-neutral-loud-fill: light-dark(
+    var(--wa-color-neutral-40),
+    var(--wa-color-neutral-70)
+  );
+  --embla-color-neutral-loud-border: light-dark(
+    var(--wa-color-neutral-40),
+    var(--wa-color-neutral-70)
+  );
+  --embla-color-neutral-loud-on: light-dark(
+    var(--wa-color-neutral-95),
+    var(--wa-color-neutral-10)
+  );
+
+  --embla-color-brand-quiet-fill: transparent;
+  --embla-color-brand-quiet-border: transparent;
+  --embla-color-brand-quiet-on: light-dark(
+    var(--wa-color-brand-40),
+    var(--wa-color-brand-80)
+  );
+  --embla-color-brand-normal-fill: light-dark(
+    var(--wa-color-brand-95),
+    var(--wa-color-brand-10)
+  );
+  --embla-color-brand-normal-border: light-dark(
+    var(--wa-color-brand-40),
+    var(--wa-color-brand-70)
+  );
+  --embla-color-brand-normal-on: light-dark(
+    var(--wa-color-brand-40),
+    var(--wa-color-brand-80)
+  );
+  --embla-color-brand-loud-fill: light-dark(
+    var(--wa-color-brand-40),
+    var(--wa-color-brand-40)
+  );
+  --embla-color-brand-loud-border: light-dark(
+    var(--wa-color-brand-40),
+    var(--wa-color-brand-40)
+  );
+  --embla-color-brand-loud-on: var(--wa-color-brand-on);
+
+  --embla-color-success-quiet-fill: transparent;
+  --embla-color-success-quiet-border: transparent;
+  --embla-color-success-quiet-on: light-dark(
+    var(--wa-color-success-40),
+    var(--wa-color-success-80)
+  );
+  --embla-color-success-normal-fill: light-dark(
+    var(--wa-color-success-95),
+    var(--wa-color-success-10)
+  );
+  --embla-color-success-normal-border: light-dark(
+    var(--wa-color-success-40),
+    var(--wa-color-success-70)
+  );
+  --embla-color-success-normal-on: light-dark(
+    var(--wa-color-success-40),
+    var(--wa-color-success-80)
+  );
+  --embla-color-success-loud-fill: light-dark(
+    var(--wa-color-success-40),
+    var(--wa-color-success-40)
+  );
+  --embla-color-success-loud-border: light-dark(
+    var(--wa-color-success-40),
+    var(--wa-color-success-40)
+  );
+  --embla-color-success-loud-on: var(--wa-color-success-on);
+
+  --embla-color-warning-quiet-fill: transparent;
+  --embla-color-warning-quiet-border: transparent;
+  --embla-color-warning-quiet-on: light-dark(
+    var(--wa-color-warning-30),
+    var(--wa-color-warning-80)
+  );
+  --embla-color-warning-normal-fill: light-dark(
+    var(--wa-color-warning-95),
+    var(--wa-color-warning-10)
+  );
+  --embla-color-warning-normal-border: light-dark(
+    var(--wa-color-warning-30),
+    var(--wa-color-warning-70)
+  );
+  --embla-color-warning-normal-on: light-dark(
+    var(--wa-color-warning-30),
+    var(--wa-color-warning-80)
+  );
+  --embla-color-warning-loud-fill: light-dark(
+    var(--wa-color-warning-40),
+    var(--wa-color-warning-70)
+  );
+  --embla-color-warning-loud-border: light-dark(
+    var(--wa-color-warning-40),
+    var(--wa-color-warning-70)
+  );
+  --embla-color-warning-loud-on: var(--wa-color-warning-on);
+
+  --embla-color-danger-quiet-fill: transparent;
+  --embla-color-danger-quiet-border: transparent;
+  --embla-color-danger-quiet-on: light-dark(
+    var(--wa-color-danger-40),
+    var(--wa-color-danger-80)
+  );
+  --embla-color-danger-normal-fill: light-dark(
+    var(--wa-color-danger-95),
+    var(--wa-color-danger-10)
+  );
+  --embla-color-danger-normal-border: light-dark(
+    var(--wa-color-danger-40),
+    var(--wa-color-danger-70)
+  );
+  --embla-color-danger-normal-on: light-dark(
+    var(--wa-color-danger-40),
+    var(--wa-color-danger-80)
+  );
+  --embla-color-danger-loud-fill: light-dark(
+    var(--wa-color-danger-40),
+    var(--wa-color-danger-40)
+  );
+  --embla-color-danger-loud-border: light-dark(
+    var(--wa-color-danger-40),
+    var(--wa-color-danger-40)
+  );
+  --embla-color-danger-loud-on: var(--wa-color-danger-on);
+
+  /* Generic contextual aliases default to neutral normal emphasis. */
+  --embla-color-fill-quiet: var(--embla-color-neutral-quiet-fill);
+  --embla-color-border-quiet: var(--embla-color-neutral-quiet-border);
+  --embla-color-on-quiet: var(--embla-color-neutral-quiet-on);
+  --embla-color-fill-normal: var(--embla-color-neutral-normal-fill);
+  --embla-color-border-normal: var(--embla-color-neutral-normal-border);
+  --embla-color-on-normal: var(--embla-color-neutral-normal-on);
+  --embla-color-fill-loud: var(--embla-color-neutral-loud-fill);
+  --embla-color-border-loud: var(--embla-color-neutral-loud-border);
+  --embla-color-on-loud: var(--embla-color-neutral-loud-on);
+  --embla-color-fill: var(--embla-color-fill-normal);
+  --embla-color-border: var(--embla-color-border-normal);
+  --embla-color-on: var(--embla-color-on-normal);
+  --embla-color-fill-hover: var(--embla-color-fill);
+  --embla-color-border-hover: var(--embla-color-border);
+  --embla-color-on-hover: var(--embla-color-on);
+  --embla-color-fill-active: var(--embla-color-fill);
+  --embla-color-border-active: var(--embla-color-border);
+  --embla-color-on-active: var(--embla-color-on);
+
+  /* Temporary compatibility tokens for native and shadow button migration.
+     New general components should use the semantic context and feedback/
+     disabled/loading roles above rather than primary/secondary/tertiary. */
   --embla-color-action-primary-bg-default: light-dark(
     var(--embla-color-brand),
     var(--wa-color-brand-40)
@@ -339,3 +508,110 @@
 .wa-brand-pink { --embla-color-brand: var(--wa-color-pink); --embla-color-action-primary-bg-default: var(--wa-color-pink); }
 :root.wa-brand-gray,
 .wa-brand-gray { --embla-color-brand: var(--wa-color-gray); --embla-color-action-primary-bg-default: var(--wa-color-gray); }
+
+/* Semantic variant utility contexts. These establish inherited fill/border/on
+   aliases without painting the element; nested classes override inherited context. */
+.embla-neutral {
+  --embla-color-fill-quiet: var(--embla-color-neutral-quiet-fill);
+  --embla-color-border-quiet: var(--embla-color-neutral-quiet-border);
+  --embla-color-on-quiet: var(--embla-color-neutral-quiet-on);
+  --embla-color-fill-normal: var(--embla-color-neutral-normal-fill);
+  --embla-color-border-normal: var(--embla-color-neutral-normal-border);
+  --embla-color-on-normal: var(--embla-color-neutral-normal-on);
+  --embla-color-fill-loud: var(--embla-color-neutral-loud-fill);
+  --embla-color-border-loud: var(--embla-color-neutral-loud-border);
+  --embla-color-on-loud: var(--embla-color-neutral-loud-on);
+  --embla-color-fill: var(--embla-color-fill-normal);
+  --embla-color-border: var(--embla-color-border-normal);
+  --embla-color-on: var(--embla-color-on-normal);
+  --embla-color-fill-hover: var(--embla-color-fill-loud);
+  --embla-color-border-hover: var(--embla-color-border-loud);
+  --embla-color-on-hover: var(--embla-color-on-loud);
+  --embla-color-fill-active: var(--embla-color-fill-loud);
+  --embla-color-border-active: var(--embla-color-border-loud);
+  --embla-color-on-active: var(--embla-color-on-loud);
+}
+
+.embla-brand {
+  --embla-color-fill-quiet: var(--embla-color-brand-quiet-fill);
+  --embla-color-border-quiet: var(--embla-color-brand-quiet-border);
+  --embla-color-on-quiet: var(--embla-color-brand-quiet-on);
+  --embla-color-fill-normal: var(--embla-color-brand-normal-fill);
+  --embla-color-border-normal: var(--embla-color-brand-normal-border);
+  --embla-color-on-normal: var(--embla-color-brand-normal-on);
+  --embla-color-fill-loud: var(--embla-color-brand-loud-fill);
+  --embla-color-border-loud: var(--embla-color-brand-loud-border);
+  --embla-color-on-loud: var(--embla-color-brand-loud-on);
+  --embla-color-fill: var(--embla-color-fill-normal);
+  --embla-color-border: var(--embla-color-border-normal);
+  --embla-color-on: var(--embla-color-on-normal);
+  --embla-color-fill-hover: var(--embla-color-fill-loud);
+  --embla-color-border-hover: var(--embla-color-border-loud);
+  --embla-color-on-hover: var(--embla-color-on-loud);
+  --embla-color-fill-active: var(--embla-color-fill-loud);
+  --embla-color-border-active: var(--embla-color-border-loud);
+  --embla-color-on-active: var(--embla-color-on-loud);
+}
+
+.embla-success {
+  --embla-color-fill-quiet: var(--embla-color-success-quiet-fill);
+  --embla-color-border-quiet: var(--embla-color-success-quiet-border);
+  --embla-color-on-quiet: var(--embla-color-success-quiet-on);
+  --embla-color-fill-normal: var(--embla-color-success-normal-fill);
+  --embla-color-border-normal: var(--embla-color-success-normal-border);
+  --embla-color-on-normal: var(--embla-color-success-normal-on);
+  --embla-color-fill-loud: var(--embla-color-success-loud-fill);
+  --embla-color-border-loud: var(--embla-color-success-loud-border);
+  --embla-color-on-loud: var(--embla-color-success-loud-on);
+  --embla-color-fill: var(--embla-color-fill-normal);
+  --embla-color-border: var(--embla-color-border-normal);
+  --embla-color-on: var(--embla-color-on-normal);
+  --embla-color-fill-hover: var(--embla-color-fill-loud);
+  --embla-color-border-hover: var(--embla-color-border-loud);
+  --embla-color-on-hover: var(--embla-color-on-loud);
+  --embla-color-fill-active: var(--embla-color-fill-loud);
+  --embla-color-border-active: var(--embla-color-border-loud);
+  --embla-color-on-active: var(--embla-color-on-loud);
+}
+
+.embla-warning {
+  --embla-color-fill-quiet: var(--embla-color-warning-quiet-fill);
+  --embla-color-border-quiet: var(--embla-color-warning-quiet-border);
+  --embla-color-on-quiet: var(--embla-color-warning-quiet-on);
+  --embla-color-fill-normal: var(--embla-color-warning-normal-fill);
+  --embla-color-border-normal: var(--embla-color-warning-normal-border);
+  --embla-color-on-normal: var(--embla-color-warning-normal-on);
+  --embla-color-fill-loud: var(--embla-color-warning-loud-fill);
+  --embla-color-border-loud: var(--embla-color-warning-loud-border);
+  --embla-color-on-loud: var(--embla-color-warning-loud-on);
+  --embla-color-fill: var(--embla-color-fill-normal);
+  --embla-color-border: var(--embla-color-border-normal);
+  --embla-color-on: var(--embla-color-on-normal);
+  --embla-color-fill-hover: var(--embla-color-fill-loud);
+  --embla-color-border-hover: var(--embla-color-border-loud);
+  --embla-color-on-hover: var(--embla-color-on-loud);
+  --embla-color-fill-active: var(--embla-color-fill-loud);
+  --embla-color-border-active: var(--embla-color-border-loud);
+  --embla-color-on-active: var(--embla-color-on-loud);
+}
+
+.embla-danger {
+  --embla-color-fill-quiet: var(--embla-color-danger-quiet-fill);
+  --embla-color-border-quiet: var(--embla-color-danger-quiet-border);
+  --embla-color-on-quiet: var(--embla-color-danger-quiet-on);
+  --embla-color-fill-normal: var(--embla-color-danger-normal-fill);
+  --embla-color-border-normal: var(--embla-color-danger-normal-border);
+  --embla-color-on-normal: var(--embla-color-danger-normal-on);
+  --embla-color-fill-loud: var(--embla-color-danger-loud-fill);
+  --embla-color-border-loud: var(--embla-color-danger-loud-border);
+  --embla-color-on-loud: var(--embla-color-danger-loud-on);
+  --embla-color-fill: var(--embla-color-fill-normal);
+  --embla-color-border: var(--embla-color-border-normal);
+  --embla-color-on: var(--embla-color-on-normal);
+  --embla-color-fill-hover: var(--embla-color-fill-loud);
+  --embla-color-border-hover: var(--embla-color-border-loud);
+  --embla-color-on-hover: var(--embla-color-on-loud);
+  --embla-color-fill-active: var(--embla-color-fill-loud);
+  --embla-color-border-active: var(--embla-color-border-loud);
+  --embla-color-on-active: var(--embla-color-on-loud);
+}

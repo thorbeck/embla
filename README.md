@@ -347,6 +347,8 @@ Embla tokens are organized as:
 
 - Primitive palette compatibility tokens (`--embla-color-neutral-*`,
   `--embla-color-blue-*`, and legacy `--embla-color-orange-*`)
+- Semantic variant contexts (`embla-neutral`, `embla-brand`, `embla-success`,
+  `embla-warning`, and `embla-danger`) and paired fill/border/on aliases
 - Semantic role tokens (`--embla-color-background`, `--embla-color-text-primary`,
   `--embla-color-focus-ring`, etc.)
 - Non-color foundations (`--embla-space-*`, `--embla-size-*`,
@@ -367,6 +369,26 @@ Existing orange primitive names remain available as documented compatibility
 aliases, but default brand, links, focus, selection, and primary actions no
 longer use orange. Embla does not import Web Awesome themes, components,
 resets, or JavaScript.
+
+Semantic utility classes establish context rather than painting arbitrary
+elements. They expose quiet, normal, and loud fill/border/on pairs for their
+variant, plus generic `--embla-color-fill`, `--embla-color-border`,
+`--embla-color-on`, and hover/active aliases. For example:
+
+```html
+<section class="embla-success">
+  <button style="background: var(--embla-color-fill-loud);
+                 border: 1px solid var(--embla-color-border-loud);
+                 color: var(--embla-color-on-loud)">
+    Saved
+  </button>
+</section>
+```
+
+Nested utility classes override inherited contexts. Shadow hosts receive the
+same custom properties across the Shadow DOM boundary. Consumers may override
+variant pairs or component-specific `--embla-*` hooks without changing Embla
+JavaScript.
 
 The non-color foundation contract uses rem for font and spacing values, px for
 border/radius/focus dimensions, ms for motion durations, and shadow strings for

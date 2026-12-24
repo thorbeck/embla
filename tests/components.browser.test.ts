@@ -404,6 +404,66 @@ describe('native browser component behavior', () => {
     );
   });
 
+  it('provides nested semantic fill border and on contexts to native and shadow elements', async () => {
+    addTestStyles(tokensStyles);
+    embla.register(EmblaButton);
+    document.documentElement.setAttribute('data-theme', 'light');
+
+    const brand = document.createElement('section');
+    brand.className = 'embla-brand';
+    brand.style.background = 'var(--embla-color-fill-normal)';
+    brand.style.border = '1px solid var(--embla-color-border-normal)';
+    brand.style.color = 'var(--embla-color-on-normal)';
+
+    const danger = document.createElement('div');
+    danger.className = 'embla-danger';
+    danger.style.background = 'var(--embla-color-fill-normal)';
+    danger.style.border = '1px solid var(--embla-color-border-normal)';
+    danger.style.color = 'var(--embla-color-on-normal)';
+    brand.append(danger);
+    document.body.append(brand);
+
+    const brandStyle = getComputedStyle(brand);
+    const dangerStyle = getComputedStyle(danger);
+    expect(brandStyle.backgroundColor).not.toBe(dangerStyle.backgroundColor);
+    expect(dangerStyle.borderTopColor).not.toBe('');
+    expect(dangerStyle.color).not.toBe('');
+
+    const neutralFallback = document.createElement('div');
+    neutralFallback.className = 'embla-neutral';
+    neutralFallback.style.background = 'var(--embla-color-fill-normal)';
+    neutralFallback.style.border = '1px solid var(--embla-color-border-normal)';
+    neutralFallback.style.color = 'var(--embla-color-on-normal)';
+    document.body.append(neutralFallback);
+    expect(getComputedStyle(neutralFallback).backgroundColor).not.toBe(
+      'rgba(0, 0, 0, 0)'
+    );
+
+    document.documentElement.setAttribute('data-theme', 'dark');
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(getComputedStyle(danger).backgroundColor).not.toBe('');
+
+    brand.style.setProperty('--embla-color-brand-normal-fill', 'rgb(12, 34, 56)');
+    brand.style.setProperty('--embla-color-brand-normal-border', 'rgb(12, 34, 56)');
+    brand.style.setProperty('--embla-color-brand-normal-on', 'rgb(255, 255, 255)');
+    brand.className = 'embla-brand';
+    expect(getComputedStyle(brand).backgroundColor).toBe('rgb(12, 34, 56)');
+    expect(getComputedStyle(brand).borderTopColor).toBe('rgb(12, 34, 56)');
+
+    const successHost = document.createElement('embla-button');
+    successHost.className = 'embla-success';
+    successHost.textContent = 'Success';
+    document.body.append(successHost);
+    const inner = successHost.shadowRoot?.querySelector('button');
+    expect(inner).not.toBeNull();
+    (inner as HTMLButtonElement).style.background = 'var(--embla-color-fill-normal)';
+    (inner as HTMLButtonElement).style.border = '1px solid var(--embla-color-border-normal)';
+    (inner as HTMLButtonElement).style.color = 'var(--embla-color-on-normal)';
+    expect(getComputedStyle(inner as HTMLButtonElement).backgroundColor).not.toBe('');
+    expect(getComputedStyle(inner as HTMLButtonElement).borderTopColor).not.toBe('');
+    expect(getComputedStyle(inner as HTMLButtonElement).color).not.toBe('');
+  });
+
   it('ships a computed blue Shoelace brand instead of the old orange default', () => {
     addTestStyles(tokensStyles, buttonStyles);
     embla.register(EmblaButton);

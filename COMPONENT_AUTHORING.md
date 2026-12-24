@@ -231,6 +231,40 @@ components or the component alias for one component, not copy package CSS.
 Custom properties cascade normally through document, subtree, element, and
 Shadow DOM boundaries.
 
+## Semantic color contexts
+
+The optional `tokens.css` foundation provides independent semantic variants:
+`embla-neutral`, `embla-brand`, `embla-success`, `embla-warning`, and
+`embla-danger`. Use these utility classes to establish a context on a native
+element or shadow host. They do not directly paint arbitrary HTML.
+
+Each context exposes quiet, normal, and loud paired fill/border/on tokens:
+
+```css
+--embla-color-fill-quiet
+--embla-color-border-quiet
+--embla-color-on-quiet
+--embla-color-fill-normal
+--embla-color-border-normal
+--embla-color-on-normal
+--embla-color-fill-loud
+--embla-color-border-loud
+--embla-color-on-loud
+```
+
+It also exposes generic `--embla-color-fill`, `--embla-color-border`,
+`--embla-color-on`, and paired hover/active aliases. A nested utility class
+overrides an inherited context, and explicit element or component custom
+properties remain the highest consumer-owned hooks. Shadow controls receive
+context variables normally; their public component hooks remain authoritative.
+
+The existing `--embla-color-action-primary-*`,
+`--embla-color-action-secondary-*`, and
+`--embla-color-action-tertiary-*` names are temporary compatibility aliases
+for native and shadow button migration. New general components should consume
+the semantic context and feedback/disabled/loading roles instead of these
+obsolete primary/secondary/tertiary action names.
+
 ## CSS schemes and themes
 
 Embla separates scheme selection from consumer visual identity:
