@@ -1,6 +1,11 @@
 import { EmblaComponent } from '../../component';
 import { getIcon, hasIcon } from '../../icons';
 import { componentSheet } from '../../styles/component';
+import {
+  normalizeButtonAppearance,
+  normalizeButtonSize,
+  normalizeButtonVariant,
+} from '../button/button-api';
 import buttonStyles from '../button/button.module.css?inline';
 import styles from './icon-button.module.css?inline';
 
@@ -41,12 +46,9 @@ export class EmblaIconButton extends EmblaComponent {
     const disabled = this.hasAttribute('disabled') || this.hasAttribute('loading');
     const loading = this.hasAttribute('loading');
     const inactive = disabled;
-    const variant = this.normalizeVariant(this.getAttribute('variant'));
-    const appearance = this.normalizeAppearance(
-      this.getAttribute('appearance'),
-      this.getAttribute('variant')
-    );
-    const buttonSize = this.normalizeSize(this.getAttribute('button-size'));
+    const variant = normalizeButtonVariant(this.getAttribute('variant'));
+    const appearance = normalizeButtonAppearance(this.getAttribute('appearance'));
+    const buttonSize = normalizeButtonSize(this.getAttribute('button-size'));
     const name = this.getAttribute('name') ?? this.getAttribute('icon');
     const size = this.getAttribute('size') ?? '18';
     const href = this.getAttribute('href');
@@ -129,47 +131,6 @@ export class EmblaIconButton extends EmblaComponent {
   ): void {
     if (value === null) element.removeAttribute(name);
     else element.setAttribute(name, value);
-  }
-
-  private normalizeVariant(value: string | null):
-    'neutral' | 'brand' | 'success' | 'warning' | 'danger' {
-    return value === 'brand' ||
-      value === 'primary' ||
-      value === 'secondary' ||
-      value === 'tertiary'
-      ? 'brand'
-      : value === 'success' ||
-      value === 'warning' ||
-      value === 'danger'
-      ? value
-      : 'neutral';
-  }
-
-  private normalizeAppearance(
-    value: string | null,
-    legacyVariant: string | null
-  ):
-    'accent' | 'filled' | 'filled-outlined' | 'outlined' | 'plain' {
-    return value === 'filled' ||
-      value === 'filled-outlined' ||
-      value === 'outlined' ||
-      value === 'plain'
-      ? value
-      : legacyVariant === 'secondary'
-        ? 'outlined'
-        : legacyVariant === 'tertiary'
-          ? 'plain'
-          : 'accent';
-  }
-
-  private normalizeSize(value: string | null):
-    'xs' | 's' | 'm' | 'l' | 'xl' {
-    return value === 'xs' ||
-      value === 's' ||
-      value === 'l' ||
-      value === 'xl'
-      ? value
-      : 'm';
   }
 
   private createIcon(

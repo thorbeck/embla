@@ -258,12 +258,10 @@ overrides an inherited context, and explicit element or component custom
 properties remain the highest consumer-owned hooks. Shadow controls receive
 context variables normally; their public component hooks remain authoritative.
 
-The existing `--embla-color-action-primary-*`,
-`--embla-color-action-secondary-*`, and
-`--embla-color-action-tertiary-*` names are temporary compatibility aliases
-for native and shadow button migration. New general components should consume
-the semantic context and feedback/disabled/loading roles instead of these
-obsolete primary/secondary/tertiary action names.
+Button styling consumes the paired semantic variant tokens rather than
+primary/secondary/tertiary action tokens. Those obsolete action-token names
+have been removed. Keep the independent danger, feedback, disabled, and
+loading roles for their respective purposes.
 
 ## CSS schemes and themes
 
@@ -288,9 +286,12 @@ specificity applies, without requiring Embla cascade layers.
 
 `reset.css`, `tokens.css`, `button.css`, and component stylesheets are optional
 and independently usable. In particular, reset import order must not defeat an
-explicit scheme. For native controls, import `button.css` and use its
-`embla-button` class. For package components, the component stylesheet supplies
-usable fallbacks and public `--embla-*` hooks.
+explicit scheme. For native controls, import `button.css` and compose a
+semantic variant, appearance, and optional size/pill class, for example
+`<button class="embla-brand embla-outlined embla-size-l">`. The `embla-button`
+class remains an optional base style for a default button; links are styled
+only when explicitly given `a.embla-button`. For package components, the
+component stylesheet supplies usable fallbacks and public `--embla-*` hooks.
 
 Preference persistence, initial selection before first paint, switch controls,
 and application-wide styling belong to the consumer. Do not require a theme

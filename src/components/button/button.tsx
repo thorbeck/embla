@@ -1,23 +1,23 @@
 import { EmblaComponent } from '../../component';
 import { componentSheet } from '../../styles/component';
+import {
+  normalizeButtonAppearance,
+  normalizeButtonSize,
+  normalizeButtonVariant,
+  type EmblaButtonAppearance,
+  type EmblaButtonSize,
+  type EmblaButtonVariant,
+} from './button-api';
 import styles from './button.module.css?inline';
 
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
 
-export type EmblaButtonAppearance =
-  | 'accent'
-  | 'filled'
-  | 'filled-outlined'
-  | 'outlined'
-  | 'plain';
-export type EmblaButtonVariant =
-  | 'neutral'
-  | 'brand'
-  | 'success'
-  | 'warning'
-  | 'danger';
-export type EmblaButtonSize = 'xs' | 's' | 'm' | 'l' | 'xl';
+export type {
+  EmblaButtonAppearance,
+  EmblaButtonSize,
+  EmblaButtonVariant,
+} from './button-api';
 
 export class EmblaButton extends EmblaComponent {
   constructor() {
@@ -41,10 +41,7 @@ export class EmblaButton extends EmblaComponent {
   }
 
   get appearance(): EmblaButtonAppearance {
-    return this.normalizeAppearance(
-      this.getAttribute('appearance'),
-      this.getAttribute('variant')
-    );
+    return normalizeButtonAppearance(this.getAttribute('appearance'));
   }
 
   set appearance(value: EmblaButtonAppearance) {
@@ -52,7 +49,7 @@ export class EmblaButton extends EmblaComponent {
   }
 
   get variant(): EmblaButtonVariant {
-    return this.normalizeVariant(this.getAttribute('variant'));
+    return normalizeButtonVariant(this.getAttribute('variant'));
   }
 
   set variant(value: EmblaButtonVariant) {
@@ -60,7 +57,7 @@ export class EmblaButton extends EmblaComponent {
   }
 
   get size(): EmblaButtonSize {
-    return this.normalizeSize(this.getAttribute('size'));
+    return normalizeButtonSize(this.getAttribute('size'));
   }
 
   set size(value: EmblaButtonSize) {
@@ -169,10 +166,9 @@ export class EmblaButton extends EmblaComponent {
 
     control.setAttribute('part', 'button');
     const rawVariant = this.getAttribute('variant');
-    control.dataset.variant = this.normalizeVariant(rawVariant);
-    control.dataset.appearance = this.normalizeAppearance(
-      this.getAttribute('appearance'),
-      rawVariant
+    control.dataset.variant = normalizeButtonVariant(rawVariant);
+    control.dataset.appearance = normalizeButtonAppearance(
+      this.getAttribute('appearance')
     );
     control.dataset.size = this.size;
     control.setAttribute('aria-busy', loading ? 'true' : 'false');
@@ -272,41 +268,4 @@ export class EmblaButton extends EmblaComponent {
     this.toggleAttribute('icon-only', iconOnly);
   }
 
-  private normalizeAppearance(
-    value: string | null,
-    legacyVariant: string | null = null
-  ): EmblaButtonAppearance {
-    return value === 'filled' ||
-      value === 'filled-outlined' ||
-      value === 'outlined' ||
-      value === 'plain'
-      ? value
-      : legacyVariant === 'secondary'
-        ? 'outlined'
-        : legacyVariant === 'tertiary'
-          ? 'plain'
-          : 'accent';
-  }
-
-  private normalizeVariant(value: string | null): EmblaButtonVariant {
-    return value === 'brand' ||
-      value === 'primary' ||
-      value === 'secondary' ||
-      value === 'tertiary'
-      ? 'brand'
-      : value === 'success' ||
-      value === 'warning' ||
-      value === 'danger'
-      ? value
-      : 'neutral';
-  }
-
-  private normalizeSize(value: string | null): EmblaButtonSize {
-    return value === 'xs' ||
-      value === 's' ||
-      value === 'l' ||
-      value === 'xl'
-      ? value
-      : 'm';
-  }
 }

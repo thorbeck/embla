@@ -366,8 +366,8 @@ a palette or semantic hue. The optional
 `@thorbeck/embla/shoelace.css` export exposes the pinned palette asset directly.
 
 Existing orange primitive names remain available as documented compatibility
-aliases, but default brand, links, focus, selection, and primary actions no
-longer use orange. Embla does not import Web Awesome themes, components,
+aliases, but default brand, links, focus, and selection no longer use orange.
+Embla does not import Web Awesome themes, components,
 resets, or JavaScript.
 
 Semantic utility classes establish context rather than painting arbitrary
@@ -531,9 +531,9 @@ or `danger`), `appearance` (`accent`, `filled`, `filled-outlined`, `outlined`,
 or `plain`), `size` (`xs`, `s`, `m`, `l`, or `xl`), `pill`, `disabled`,
 `loading`, `href`, `target`, `rel`, `download`, and `with-caret`. Use the default
 slot for the label, `start` and `end` for decorations, and `part="button"`,
-`label`, `start`, `end`, `caret`, and `spinner` for styling. The `primary`,
-`secondary`, and `tertiary` variant names remain compatibility aliases for
-`brand` plus `accent`, `outlined`, or `plain`.
+`label`, `start`, `end`, `caret`, and `spinner` for styling. Variant and
+appearance are independent; invalid or missing values default to neutral,
+accent, and medium size.
 
 ```html
 <embla-button variant="brand" appearance="accent">Save</embla-button>
@@ -553,7 +553,7 @@ embla.register(EmblaIconButton);
 ```
 
 ```html
-<embla-icon-button name="save" variant="primary">Save</embla-icon-button>
+<embla-icon-button name="save" variant="brand" appearance="accent">Save</embla-icon-button>
 ```
 
 `EmblaIconButton` renders the icon before an optional text label and exposes
@@ -563,15 +563,22 @@ embla.register(EmblaIconButton);
 icon-only usage. It keeps the same native non-submitting button behavior as
 `EmblaButton`; use native controls for form submission.
 
-Prefer native HTML for form controls. Import Embla's optional button stylesheet
-and use the `embla-button` class for submit/reset behavior:
+Prefer native HTML for form controls. Import Embla's optional button stylesheet.
+Native buttons compose the same semantic variant, appearance, size, and pill
+classes without requiring a base class; anchors remain opt-in with
+`a.embla-button`:
 
 ```html
 <form>
   <input name="name" required>
-  <button class="embla-button" type="submit">Save</button>
-  <button class="embla-button embla-button--secondary" type="reset">Reset</button>
+  <button class="embla-brand embla-accent embla-size-l" type="submit">Save</button>
+  <button class="embla-brand embla-outlined embla-size-l" type="reset">Reset</button>
 </form>
+
+<button class="embla-brand embla-filled-outlined embla-size-l embla-pill">
+  Action
+</button>
+<a class="embla-button embla-brand embla-outlined" href="/settings">Settings</a>
 ```
 
 ```ts
@@ -581,9 +588,21 @@ import '@thorbeck/embla/button.css';
 
 Native `<button>` elements provide form association, validation, reset,
 keyboard activation, disabled state, and accessible names directly. The
-`<embla-button>` wrapper is a visual compatibility component and does not
-claim submit/reset form association. Migrate form actions to native buttons
-instead of setting `type="submit"` or `type="reset"` on the wrapper.
+`<embla-button>` wrapper does not claim submit/reset form association; use native
+buttons for those actions.
+
+Legacy `primary`/`secondary`/`tertiary` variants and the old
+`embla-button--*` modifier family are removed. Migrate `primary` to
+`variant="brand" appearance="accent"`, `secondary` to
+`variant="brand" appearance="outlined"`, and `tertiary` to
+`variant="brand" appearance="plain"`. Native buttons use `embla-brand` plus
+`embla-accent`, `embla-outlined`, or `embla-plain`; change size modifiers such
+as `embla-button--l` to `embla-size-l`, and `embla-button--pill` to
+`embla-pill`. A plain `embla-button--brand` maps to `embla-brand` with the
+desired appearance class.
+The obsolete `--embla-color-action-primary-*`,
+`--embla-color-action-secondary-*`, and `--embla-color-action-tertiary-*` tokens
+are removed; danger, feedback, disabled, and loading roles remain.
 
 Embla also exports `EmblaIcon`, registered as `<embla-icon>`. It does not ship a
 fixed icon catalog. A Vite application can build a lean outline-icon registry

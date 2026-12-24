@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { EmblaComponent } from '../src/component';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button';
+import { EmblaIconButton } from '../src/components/icon-button';
 import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
 import buttonStyles from '../src/styles/button.css?inline';
@@ -19,23 +20,43 @@ function addTestStyles(...styles: readonly string[]): void {
   }
 }
 
-function contrastRatio(first: string, second: string): number {
-  const parse = (value: string): number[] => {
-    const match = value.match(/[\d.]+/g);
-    if (!match || match.length < 3) return [0, 0, 0];
-    return match.slice(0, 3).map(Number);
-  };
-  const luminance = (value: string): number => {
-    const channels = parse(value).map((channel) => {
+function compositeColor(value: string, background: string): readonly number[] {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext('2d');
+  if (!context) throw new Error('Canvas 2D context is unavailable');
+
+  context.fillStyle = background;
+  context.fillRect(0, 0, 1, 1);
+  context.fillStyle = value;
+  context.fillRect(0, 0, 1, 1);
+  return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+}
+
+function contrastRatio(
+  foreground: string,
+  background: string,
+  surface = 'rgb(255 255 255)'
+): number {
+  const backgroundRgb = compositeColor(background, surface);
+  const foregroundRgb = compositeColor(
+    foreground,
+    `rgb(${backgroundRgb.join(' ')})`
+  );
+  const luminance = (channels: readonly number[]): number => {
+    const linear = channels.map((channel) => {
       const srgb = channel / 255;
-      return srgb <= 0.03928
+      return srgb <= 0.04045
         ? srgb / 12.92
         : ((srgb + 0.055) / 1.055) ** 2.4;
     });
-    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
   };
-  const lighter = Math.max(luminance(first), luminance(second));
-  const darker = Math.min(luminance(first), luminance(second));
+  const firstLuminance = luminance(foregroundRgb);
+  const secondLuminance = luminance(backgroundRgb);
+  const lighter = Math.max(firstLuminance, secondLuminance);
+  const darker = Math.min(firstLuminance, secondLuminance);
   return (lighter + 0.05) / (darker + 0.05);
 }
 
@@ -60,6 +81,35 @@ afterEach(() => {
 });
 
 describe('native browser component behavior', () => {
+  it('normalizes button variant and appearance independently', () => {
+    embla.register(EmblaButton);
+    embla.register(EmblaIconButton);
+
+    const button = document.createElement('embla-button');
+    button.setAttribute('variant', 'secondary');
+    button.setAttribute('appearance', 'accent');
+    button.setAttribute('size', 'invalid');
+    const iconButton = document.createElement('embla-icon-button');
+    iconButton.setAttribute('variant', 'tertiary');
+    iconButton.setAttribute('appearance', 'plain');
+    iconButton.setAttribute('button-size', 'invalid');
+    document.body.append(button, iconButton);
+
+    const buttonControl = button.shadowRoot?.querySelector('button');
+    const iconControl = iconButton.shadowRoot?.querySelector('button');
+    expect(buttonControl?.dataset.variant).toBe('neutral');
+    expect(buttonControl?.dataset.appearance).toBe('accent');
+    expect(buttonControl?.dataset.size).toBe('m');
+    expect(iconControl?.dataset.variant).toBe('neutral');
+    expect(iconControl?.dataset.appearance).toBe('plain');
+    expect(iconControl?.dataset.size).toBe('m');
+
+    button.setAttribute('variant', 'brand');
+    button.setAttribute('appearance', 'invalid');
+    expect(buttonControl?.dataset.variant).toBe('brand');
+    expect(buttonControl?.dataset.appearance).toBe('accent');
+  });
+
   it('uses system typography and supports document and subtree overrides', () => {
     addTestStyles(resetStyles, tokensStyles, formStyles, buttonStyles);
     embla.register(EmblaButton);
@@ -363,7 +413,7 @@ describe('native browser component behavior', () => {
     nested.style.setProperty('--embla-color-blue-500', 'rgb(20, 120, 180)');
     nested.style.setProperty('--embla-color-brand', 'rgb(40, 90, 140)');
     nested.style.setProperty(
-      '--embla-color-action-primary-bg-default',
+      '--embla-color-brand-loud-fill',
       'rgb(30, 60, 90)'
     );
     document.body.append(nested);
@@ -470,25 +520,25 @@ describe('native browser component behavior', () => {
 
     document.documentElement.setAttribute('data-theme', 'light');
     const native = document.createElement('button');
-    native.className = 'embla-button embla-button--brand';
+    native.className = 'embla-brand embla-accent';
     native.textContent = 'Save';
     document.body.append(native);
 
-    expect(getComputedStyle(native).backgroundColor).toBe('rgb(31, 157, 226)');
+    expect(getComputedStyle(native).backgroundColor).toBe('rgb(0, 93, 147)');
     expect(getComputedStyle(native).backgroundColor).not.toBe('rgb(201, 78, 0)');
   });
 
-  it('uses the same semantic action colors for native and shadow buttons', () => {
+  it('uses the same semantic variant colors for native and shadow buttons', () => {
     addTestStyles(tokensStyles, buttonStyles);
     embla.register(EmblaButton);
 
     document.documentElement.setAttribute('data-theme', 'light');
     document.documentElement.style.setProperty(
-      '--embla-color-action-primary-bg-default',
+      '--embla-color-brand-loud-fill',
       'rgb(12, 34, 56)'
     );
     const native = document.createElement('button');
-    native.className = 'embla-button embla-button--brand';
+    native.className = 'embla-brand embla-accent';
     const shadow = document.createElement('embla-button');
     shadow.setAttribute('variant', 'brand');
     document.body.append(native, shadow);
@@ -505,7 +555,7 @@ describe('native browser component behavior', () => {
     embla.register(EmblaButton);
 
     const native = document.createElement('button');
-    native.className = 'embla-button embla-button--brand';
+    native.className = 'embla-brand embla-accent';
     const shadow = document.createElement('embla-button');
     shadow.setAttribute('variant', 'brand');
     document.body.append(native, shadow);
@@ -525,6 +575,207 @@ describe('native browser component behavior', () => {
 
     expect(lightNative).toBe(lightShadow);
     expect(darkNative).toBe(darkShadow);
+  });
+
+  it('propagates scoped palette brand overrides to native and shadow buttons', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    const scope = document.createElement('section');
+    scope.className = 'wa-brand-purple';
+    scope.style.background = 'var(--embla-color-background)';
+    scope.style.setProperty('--embla-button-transition', 'none');
+    const native = document.createElement('button');
+    native.className = 'embla-brand embla-accent';
+    const shadow = document.createElement('embla-button');
+    shadow.setAttribute('variant', 'brand');
+    scope.append(native, shadow);
+    document.body.append(scope);
+    const shadowControl = shadow.shadowRoot?.querySelector('button');
+    expect(shadowControl).not.toBeNull();
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const paletteProbe = document.createElement('div');
+      paletteProbe.style.background =
+        theme === 'light' ? 'var(--wa-color-brand-40)' : 'var(--wa-color-brand-70)';
+      scope.append(paletteProbe);
+
+      const expectedFill = getComputedStyle(paletteProbe).backgroundColor;
+      const nativeStyle = getComputedStyle(native);
+      const shadowStyle = getComputedStyle(shadowControl as HTMLButtonElement);
+      const surface = getComputedStyle(scope).backgroundColor;
+      expect(nativeStyle.backgroundColor).toBe(expectedFill);
+      expect(shadowStyle.backgroundColor).toBe(expectedFill);
+      expect(nativeStyle.color).toBe(shadowStyle.color);
+      expect(
+        contrastRatio(nativeStyle.color, nativeStyle.backgroundColor, surface)
+      ).toBeGreaterThanOrEqual(4.5);
+      paletteProbe.remove();
+    }
+  });
+
+  it('keeps every native and shadow variant/appearance pair readable across states', async () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    const variants = ['neutral', 'brand', 'success', 'warning', 'danger'] as const;
+    const appearances =
+      ['accent', 'filled', 'filled-outlined', 'outlined', 'plain'] as const;
+    const nextFrame = () =>
+      new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+    const readColors = (control: HTMLElement) => {
+      const style = getComputedStyle(control);
+      return {
+        background: style.backgroundColor,
+        border: style.borderTopColor,
+        color: style.color,
+        outlineColor: style.outlineColor,
+        outlineStyle: style.outlineStyle,
+      };
+    };
+    const checkTextContrast = (
+      colors: ReturnType<typeof readColors>,
+      surface: string,
+      label: string
+    ) => {
+      expect(
+        contrastRatio(colors.color, colors.background, surface),
+        `${label} text contrast (${colors.color} on ${colors.background})`
+      ).toBeGreaterThanOrEqual(4.5);
+    };
+    const hover = async (control: HTMLElement) => {
+      const rect = control.getBoundingClientRect();
+      await cdp().send('Input.dispatchMouseEvent', {
+        type: 'mouseMoved',
+        x: rect.x + rect.width / 2,
+        y: rect.y + rect.height / 2,
+      });
+      await nextFrame();
+      return readColors(control);
+    };
+    const press = async (control: HTMLElement) => {
+      const rect = control.getBoundingClientRect();
+      const coordinates = {
+        x: rect.x + rect.width / 2,
+        y: rect.y + rect.height / 2,
+      };
+      await cdp().send('Input.dispatchMouseEvent', {
+        type: 'mouseMoved',
+        ...coordinates,
+      });
+      await cdp().send('Input.dispatchMouseEvent', {
+        type: 'mousePressed',
+        ...coordinates,
+        button: 'left',
+        clickCount: 1,
+      });
+      await nextFrame();
+      const colors = readColors(control);
+      await cdp().send('Input.dispatchMouseEvent', {
+        type: 'mouseReleased',
+        ...coordinates,
+        button: 'left',
+        clickCount: 1,
+      });
+      return colors;
+    };
+
+    for (const theme of ['light', 'dark'] as const) {
+      document.documentElement.setAttribute('data-theme', theme);
+
+      for (const variant of variants) {
+        for (const appearance of appearances) {
+          const surface = document.createElement('div');
+          surface.style.position = 'fixed';
+          surface.style.inset = '8px auto auto 8px';
+          surface.style.display = 'flex';
+          surface.style.gap = '0.5rem';
+          surface.style.padding = '1rem';
+          surface.style.background = 'var(--embla-color-surface)';
+
+          const native = document.createElement('button');
+          native.className =
+            `embla-${variant} embla-${appearance} embla-size-m`;
+          native.textContent = 'Action';
+
+          const shadow = document.createElement('embla-button');
+          shadow.setAttribute('variant', variant);
+          shadow.setAttribute('appearance', appearance);
+          shadow.textContent = 'Action';
+          surface.append(native, shadow);
+          document.body.append(surface);
+          await nextFrame();
+
+          const shadowControl = shadow.shadowRoot?.querySelector('button');
+          expect(shadowControl).not.toBeNull();
+          const surfaceColor = getComputedStyle(surface).backgroundColor;
+          const label = `${theme} ${variant}/${appearance}`;
+          const nativeRest = readColors(native);
+          const shadowRest = readColors(shadowControl as HTMLButtonElement);
+          expect(nativeRest.background, `${label} rest background`)
+            .toBe(shadowRest.background);
+          expect(nativeRest.border, `${label} rest border`)
+            .toBe(shadowRest.border);
+          expect(nativeRest.color, `${label} rest foreground`)
+            .toBe(shadowRest.color);
+          checkTextContrast(nativeRest, surfaceColor, `${label} native rest`);
+          checkTextContrast(shadowRest, surfaceColor, `${label} shadow rest`);
+          if (
+            appearance === 'accent' ||
+            appearance === 'filled-outlined' ||
+            appearance === 'outlined'
+          ) {
+            expect(nativeRest.border, `${label} visible border`)
+              .not.toBe('rgba(0, 0, 0, 0)');
+            expect(
+              contrastRatio(nativeRest.border, surfaceColor),
+              `${label} border contrast`
+            ).toBeGreaterThanOrEqual(3);
+          }
+
+          const nativeHover = await hover(native);
+          const shadowHover = await hover(shadowControl as HTMLButtonElement);
+          expect(nativeHover.background, `${label} hover background`)
+            .toBe(shadowHover.background);
+          expect(nativeHover.border, `${label} hover border`)
+            .toBe(shadowHover.border);
+          expect(nativeHover.color, `${label} hover foreground`)
+            .toBe(shadowHover.color);
+          checkTextContrast(nativeHover, surfaceColor, `${label} native hover`);
+          checkTextContrast(shadowHover, surfaceColor, `${label} shadow hover`);
+
+          const nativeActive = await press(native);
+          const shadowActive = await press(shadowControl as HTMLButtonElement);
+          expect(nativeActive.background, `${label} active background`)
+            .toBe(shadowActive.background);
+          expect(nativeActive.border, `${label} active border`)
+            .toBe(shadowActive.border);
+          expect(nativeActive.color, `${label} active foreground`)
+            .toBe(shadowActive.color);
+          checkTextContrast(nativeActive, surfaceColor, `${label} native active`);
+          checkTextContrast(shadowActive, surfaceColor, `${label} shadow active`);
+
+          await userEvent.keyboard('{Tab}');
+          native.focus();
+          const nativeFocus = readColors(native);
+          shadowControl?.focus();
+          const shadowFocus = readColors(shadowControl as HTMLButtonElement);
+          expect(nativeFocus.outlineStyle, `${label} native focus`).not.toBe('none');
+          expect(shadowFocus.outlineStyle, `${label} shadow focus`).not.toBe('none');
+          expect(nativeFocus.outlineColor, `${label} focus ring parity`)
+            .toBe(shadowFocus.outlineColor);
+          checkTextContrast(nativeFocus, surfaceColor, `${label} native focus`);
+          checkTextContrast(shadowFocus, surfaceColor, `${label} shadow focus`);
+          expect(
+            contrastRatio(nativeFocus.outlineColor, surfaceColor),
+            `${label} focus ring contrast`
+          ).toBeGreaterThanOrEqual(3);
+
+          surface.remove();
+        }
+      }
+    }
   });
 
   it('keeps usable button fallbacks without optional token CSS', () => {
@@ -569,6 +820,63 @@ describe('native browser component behavior', () => {
     expect(getComputedStyle(native).borderRadius).toBe('12px');
 
     document.documentElement.removeAttribute('style');
+  });
+
+  it('matches native and shadow sizes and pill geometry', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    for (const size of ['xs', 's', 'm', 'l', 'xl'] as const) {
+      const native = document.createElement('button');
+      native.className = `embla-brand embla-accent embla-size-${size}`;
+      native.textContent = 'Action';
+      const shadow = document.createElement('embla-button');
+      shadow.setAttribute('variant', 'brand');
+      shadow.setAttribute('appearance', 'accent');
+      shadow.setAttribute('size', size);
+      shadow.textContent = 'Action';
+      document.body.append(native, shadow);
+
+      const inner = shadow.shadowRoot?.querySelector('button');
+      expect(inner).not.toBeNull();
+      expect(native.getBoundingClientRect().height).toBe(
+        (inner as HTMLButtonElement).getBoundingClientRect().height
+      );
+
+      native.classList.add('embla-pill');
+      shadow.setAttribute('pill', '');
+      expect(getComputedStyle(native).borderRadius).toBe(
+        getComputedStyle(inner as HTMLButtonElement).borderRadius
+      );
+      native.remove();
+      shadow.remove();
+    }
+  });
+
+  it('preserves inherited public button hooks for native and shadow controls', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    const scope = document.createElement('section');
+    scope.style.setProperty('--embla-button-background', 'rgb(12, 34, 56)');
+    scope.style.setProperty('--embla-button-border-color', 'rgb(23, 45, 67)');
+    scope.style.setProperty('--embla-button-color', 'rgb(255, 255, 255)');
+
+    const native = document.createElement('button');
+    native.className = 'embla-brand embla-accent';
+    const shadow = document.createElement('embla-button');
+    shadow.setAttribute('variant', 'brand');
+    scope.append(native, shadow);
+    document.body.append(scope);
+
+    const inner = shadow.shadowRoot?.querySelector('button');
+    expect(inner).not.toBeNull();
+    for (const control of [native, inner as HTMLButtonElement]) {
+      const style = getComputedStyle(control);
+      expect(style.backgroundColor).toBe('rgb(12, 34, 56)');
+      expect(style.borderTopColor).toBe('rgb(23, 45, 67)');
+      expect(style.color).toBe('rgb(255, 255, 255)');
+    }
   });
 
   it('keeps native and shadow button geometry stable across pointer states', async () => {
@@ -636,7 +944,6 @@ describe('native browser component behavior', () => {
       ['--embla-color-feedback-error-fg', '--embla-color-feedback-error-bg'],
       ['--embla-color-feedback-warning-fg', '--embla-color-feedback-warning-bg'],
       ['--embla-color-feedback-info-fg', '--embla-color-feedback-info-bg'],
-      ['--embla-color-action-primary-fg-default', '--embla-color-action-primary-bg-default'],
     ];
 
     for (const theme of ['light', 'dark'] as const) {

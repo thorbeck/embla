@@ -109,8 +109,8 @@ export const ValidationAndReset: Story = {
         <p id="email-error" class="embla-error" role="alert">Enter a valid email address.</p>
       </div>
       <div style="display:flex; gap:0.5rem">
-        <button class="embla-button" type="submit">Save</button>
-        <button class="embla-button embla-button--secondary" type="reset">Reset</button>
+        <button class="embla-brand embla-accent embla-size-m" type="submit">Save</button>
+        <button class="embla-brand embla-outlined embla-size-m" type="reset">Reset</button>
       </div>
     `;
     return form;

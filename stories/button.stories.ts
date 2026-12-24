@@ -74,11 +74,12 @@ export default meta;
 
 type Story = StoryObj<ButtonArgs>;
 
-export const Primary: Story = {};
+export const Accent: Story = {};
 
-export const Secondary: Story = {
+export const Outlined: Story = {
   args: {
-    variant: 'secondary',
+    variant: 'brand',
+    appearance: 'outlined',
   },
 };
 
@@ -88,9 +89,10 @@ export const Danger: Story = {
   },
 };
 
-export const Tertiary: Story = {
+export const Plain: Story = {
   args: {
-    variant: 'tertiary',
+    variant: 'brand',
+    appearance: 'plain',
   },
 };
 
@@ -121,11 +123,22 @@ export const VariantAppearanceMatrix: Story = {
       row.style.gap = '0.5rem';
 
       for (const appearance of appearances) {
+        const cell = document.createElement('div');
+        cell.style.display = 'flex';
+        cell.style.flexWrap = 'wrap';
+        cell.style.gap = '0.5rem';
+
+        const native = document.createElement('button');
+        native.className =
+          `embla-${variant} embla-${appearance} embla-size-m`;
+        native.textContent = `${appearance} native`;
+
         const button = document.createElement('embla-button');
         button.setAttribute('variant', variant);
         button.setAttribute('appearance', appearance);
-        button.textContent = `${variant} ${appearance}`;
-        row.append(button);
+        button.textContent = `${appearance} shadow`;
+        cell.append(native, button);
+        row.append(cell);
       }
       section.append(row);
     }
@@ -224,8 +237,8 @@ export const NativeForm: Story = {
     const form = document.createElement('form');
     form.innerHTML = `
       <input name="name" required aria-label="Name">
-      <button class="embla-button" type="submit">Save</button>
-      <button class="embla-button embla-button--secondary" type="reset">Reset</button>
+      <button class="embla-brand embla-accent embla-size-m" type="submit">Save</button>
+      <button class="embla-brand embla-outlined embla-size-m" type="reset">Reset</button>
     `;
     return form;
   },
@@ -238,12 +251,13 @@ export const NativeAndShadow: Story = {
     section.style.gap = '1rem';
 
     const native = document.createElement('button');
-    native.className = 'embla-button embla-button--secondary';
+    native.className = 'embla-brand embla-outlined embla-size-m';
     native.type = 'button';
     native.textContent = 'Native button';
 
     const shadow = document.createElement('embla-button');
-    shadow.setAttribute('variant', 'secondary');
+    shadow.setAttribute('variant', 'brand');
+    shadow.setAttribute('appearance', 'outlined');
     shadow.textContent = 'Shadow button';
 
     section.append(native, shadow);
@@ -266,12 +280,28 @@ export const ScopedTheme: Story = {
     lightScope.style.background = 'var(--embla-color-surface)';
     lightScope.style.color = 'var(--embla-color-text-primary)';
 
-    const shadow = document.createElement('embla-button');
-    shadow.setAttribute('variant', 'secondary');
-    shadow.textContent = 'Scoped shadow button';
-    lightScope.append(shadow);
+    const darkNative = document.createElement('button');
+    darkNative.className = 'embla-brand embla-accent';
+    darkNative.textContent = 'Dark native button';
+    const darkShadow = document.createElement('embla-button');
+    darkShadow.setAttribute('variant', 'brand');
+    darkShadow.textContent = 'Dark shadow button';
 
-    darkPage.append(document.createTextNode('Dark page'), lightScope);
+    const native = document.createElement('button');
+    native.className = 'embla-brand embla-outlined';
+    native.textContent = 'Scoped native button';
+    const shadow = document.createElement('embla-button');
+    shadow.setAttribute('variant', 'brand');
+    shadow.setAttribute('appearance', 'outlined');
+    shadow.textContent = 'Scoped shadow button';
+    lightScope.append(native, shadow);
+
+    darkPage.append(
+      document.createTextNode('Dark page'),
+      darkNative,
+      darkShadow,
+      lightScope
+    );
     return darkPage;
   },
 };

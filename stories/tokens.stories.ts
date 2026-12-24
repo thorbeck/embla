@@ -97,35 +97,8 @@ const TOKEN_GROUPS: readonly TokenGroup[] = [
     ],
   },
   {
-    title: 'Semantic action',
+    title: 'Interaction roles',
     tokens: [
-      '--embla-color-action-primary-bg-default',
-      '--embla-color-action-primary-bg-hover',
-      '--embla-color-action-primary-bg-active',
-      '--embla-color-action-primary-fg-default',
-      '--embla-color-action-primary-fg-hover',
-      '--embla-color-action-primary-fg-active',
-      '--embla-color-action-primary-border-default',
-      '--embla-color-action-primary-border-hover',
-      '--embla-color-action-primary-border-active',
-      '--embla-color-action-secondary-bg-default',
-      '--embla-color-action-secondary-bg-hover',
-      '--embla-color-action-secondary-bg-active',
-      '--embla-color-action-secondary-fg-default',
-      '--embla-color-action-secondary-fg-hover',
-      '--embla-color-action-secondary-fg-active',
-      '--embla-color-action-secondary-border-default',
-      '--embla-color-action-secondary-border-hover',
-      '--embla-color-action-secondary-border-active',
-      '--embla-color-action-tertiary-bg-default',
-      '--embla-color-action-tertiary-bg-hover',
-      '--embla-color-action-tertiary-bg-active',
-      '--embla-color-action-tertiary-fg-default',
-      '--embla-color-action-tertiary-fg-hover',
-      '--embla-color-action-tertiary-fg-active',
-      '--embla-color-action-tertiary-border-default',
-      '--embla-color-action-tertiary-border-hover',
-      '--embla-color-action-tertiary-border-active',
       '--embla-color-action-danger-bg-default',
       '--embla-color-action-danger-bg-hover',
       '--embla-color-action-danger-bg-active',
@@ -322,19 +295,20 @@ export const ConsumerBrandOverride: Story = {
     container.appendChild(heading);
 
     const native = document.createElement('button');
-    native.className = 'embla-button embla-button--brand';
+    native.className = 'embla-brand embla-accent embla-size-m';
     native.textContent = 'Purple brand';
     container.appendChild(native);
 
     const scoped = document.createElement('div');
-    scoped.style.setProperty('--embla-color-action-primary-bg-default', 'rgb(120, 42, 194)');
-    scoped.style.setProperty('--embla-color-action-primary-fg-default', '#ffffff');
+    scoped.style.setProperty('--embla-color-brand-loud-fill', 'rgb(120, 42, 194)');
+    scoped.style.setProperty('--embla-color-brand-loud-border', 'rgb(120, 42, 194)');
+    scoped.style.setProperty('--embla-color-brand-loud-on', '#ffffff');
     scoped.style.padding = 'var(--embla-space-3, 0.75rem)';
     scoped.style.border = '1px solid var(--embla-color-border-decorative)';
     scoped.style.borderRadius = 'var(--embla-radius-md, 6px)';
 
     const label = document.createElement('code');
-    label.textContent = '--embla-color-action-primary-bg-default: rgb(120, 42, 194)';
+    label.textContent = 'Scoped brand loud pair: rgb(120, 42, 194) / #ffffff';
     scoped.appendChild(label);
     container.appendChild(scoped);
 

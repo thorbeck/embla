@@ -2,6 +2,12 @@
  * TypeScript JSX type definitions for custom JSX factory
  */
 
+import type {
+  EmblaButtonAppearance,
+  EmblaButtonSize,
+  EmblaButtonVariant,
+} from './index';
+
 type PackagedJSXChild = Node | string | number | boolean | null | undefined;
 type PackagedJSXChildren = PackagedJSXChild | PackagedJSXChildren[];
 
@@ -186,9 +192,9 @@ declare global {
     }
 
     interface ButtonComponentHTMLAttributes extends HTMLAttributes {
-      appearance?: 'accent' | 'filled' | 'filled-outlined' | 'outlined' | 'plain';
-      variant?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
-      size?: 'xs' | 's' | 'm' | 'l' | 'xl';
+      appearance?: EmblaButtonAppearance;
+      variant?: EmblaButtonVariant;
+      size?: EmblaButtonSize;
       pill?: boolean;
       disabled?: boolean;
       loading?: boolean;
@@ -208,8 +214,8 @@ declare global {
     }
 
     interface IconButtonHTMLAttributes extends HTMLAttributes {
-      appearance?: 'accent' | 'filled' | 'filled-outlined' | 'outlined' | 'plain';
-      variant?: 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
+      appearance?: EmblaButtonAppearance;
+      variant?: EmblaButtonVariant;
       pill?: boolean;
       disabled?: boolean;
       loading?: boolean;
@@ -221,7 +227,7 @@ declare global {
       name?: string;
       icon?: string;
       size?: string | number;
-      'button-size'?: 'xs' | 's' | 'm' | 'l' | 'xl';
+      'button-size'?: EmblaButtonSize;
       label?: string;
     }
 
