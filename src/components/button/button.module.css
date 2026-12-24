@@ -1,5 +1,6 @@
 :host {
   display: inline-block;
+  inline-size: var(--embla-button-width, auto);
 }
 
 :host([icon-only]) {
@@ -45,7 +46,7 @@ a {
   min-inline-size: 0;
   min-block-size: var(--embla-button-height,
     var(--_embla-button-height, var(--embla-size-control-md, 2.5rem)));
-  inline-size: var(--embla-button-width, auto);
+  inline-size: var(--embla-button-width, 100%);
   gap: var(--embla-button-gap, var(--embla-space-2, 0.5rem));
   padding: var(--embla-button-padding,
     var(--_embla-button-padding,
@@ -289,6 +290,11 @@ a[data-size='xl'] {
   flex: none;
   align-items: center;
   justify-content: center;
+}
+
+[part='start'][hidden],
+[part='end'][hidden] {
+  display: none;
 }
 
 [part='label'] {

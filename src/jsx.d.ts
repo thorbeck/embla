@@ -204,6 +204,10 @@ declare global {
       rel?: string;
       download?: string;
       'with-caret'?: boolean;
+      label?: string;
+      'aria-label'?: string;
+      'aria-labelledby'?: string;
+      'aria-describedby'?: string;
     }
 
     interface IconHTMLAttributes extends HTMLAttributes {
@@ -211,6 +215,8 @@ declare global {
       size?: string | number;
       'stroke-width'?: string | number;
       color?: string;
+      label?: string;
+      decorative?: boolean;
     }
 
     interface IconButtonHTMLAttributes extends HTMLAttributes {

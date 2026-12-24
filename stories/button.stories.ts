@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button/button';
+import { EmblaIcon } from '../src/components/icon/icon';
 import { EmblaIconButton } from '../src/components/icon-button/icon-button';
 import { setIconRegistry } from '../src/icons';
 import { iconRegistry } from 'virtual:embla-icons';
@@ -9,6 +10,7 @@ import '../src/styles/button.css';
 import buttonProofSource from '../proofs/Proofs/Button.lean?raw';
 
 embla.register(EmblaButton);
+embla.register(EmblaIcon);
 embla.register(EmblaIconButton);
 setIconRegistry(iconRegistry);
 
@@ -103,6 +105,48 @@ export const IconButton: Story = {
     element.setAttribute('variant', 'brand');
     element.setAttribute('label', 'Go home');
     return element;
+  },
+};
+
+export const IconAndDecorationComposition: Story = {
+  render: () => {
+    const section = document.createElement('div');
+    section.style.display = 'flex';
+    section.style.flexWrap = 'wrap';
+    section.style.alignItems = 'center';
+    section.style.gap = '0.75rem';
+
+    const iconOnly = document.createElement('embla-button');
+    iconOnly.setAttribute('label', 'Search');
+    iconOnly.setAttribute('variant', 'brand');
+    const icon = document.createElement('embla-icon');
+    icon.setAttribute('name', 'search');
+    icon.setAttribute('size', '20');
+    icon.setAttribute('decorative', '');
+    iconOnly.append(icon);
+
+    const bothSides = document.createElement('embla-button');
+    bothSides.setAttribute('variant', 'brand');
+    bothSides.setAttribute('appearance', 'outlined');
+    const start = document.createElement('embla-icon');
+    start.setAttribute('slot', 'start');
+    start.setAttribute('name', 'home');
+    start.setAttribute('size', '18');
+    start.setAttribute('decorative', '');
+    const end = document.createElement('embla-icon');
+    end.setAttribute('slot', 'end');
+    end.setAttribute('name', 'settings');
+    end.setAttribute('size', '18');
+    end.setAttribute('decorative', '');
+    bothSides.append(start, document.createTextNode('Dashboard'), end);
+
+    const fullWidth = document.createElement('embla-button');
+    fullWidth.style.width = '100%';
+    fullWidth.textContent = 'Full width';
+
+    section.append(iconOnly, bothSides);
+    section.append(fullWidth);
+    return section;
   },
 };
 

@@ -32,12 +32,26 @@ export class EmblaButton extends EmblaComponent {
       'pill',
       'disabled',
       'loading',
+      'label',
       'href',
       'target',
       'rel',
       'download',
       'with-caret',
+      'aria-label',
+      'aria-labelledby',
+      'aria-describedby',
+      'title',
     ];
+  }
+
+  get label(): string | null {
+    return this.getAttribute('label');
+  }
+
+  set label(value: string | null) {
+    if (value === null) this.removeAttribute('label');
+    else this.setAttribute('label', value);
   }
 
   get appearance(): EmblaButtonAppearance {
@@ -171,7 +185,6 @@ export class EmblaButton extends EmblaComponent {
       this.getAttribute('appearance')
     );
     control.dataset.size = this.size;
-    control.setAttribute('aria-busy', loading ? 'true' : 'false');
 
     if (tagName === 'button') {
       const button = control as HTMLButtonElement;
@@ -185,20 +198,41 @@ export class EmblaButton extends EmblaComponent {
       button.removeAttribute('tabindex');
     } else {
       const anchor = control as HTMLAnchorElement;
-      anchor.href = href ?? '';
+      if (inactive) anchor.removeAttribute('href');
+      else anchor.href = href ?? '';
       this.copyAttribute(anchor, 'target', this.target);
       this.copyAttribute(anchor, 'rel', this.rel);
       this.copyAttribute(anchor, 'download', this.download);
-      anchor.setAttribute('aria-disabled', inactive ? 'true' : 'false');
+      if (inactive) anchor.setAttribute('aria-disabled', 'true');
+      else anchor.removeAttribute('aria-disabled');
       anchor.tabIndex = inactive ? -1 : 0;
     }
 
-    this.setAttribute('aria-busy', loading ? 'true' : 'false');
-    this.toggleAttribute('aria-disabled', inactive);
+    if (loading) {
+      control.setAttribute('aria-busy', 'true');
+      this.setAttribute('aria-busy', 'true');
+    } else {
+      control.removeAttribute('aria-busy');
+      this.removeAttribute('aria-busy');
+    }
+    if (inactive) this.setAttribute('aria-disabled', 'true');
+    else this.removeAttribute('aria-disabled');
 
-    control.onclick = () => {
-      if (inactive) return false;
+    this.copyAccessibleAttributes(control);
+
+    control.onclick = (event) => {
+      if (inactive) {
+        event.preventDefault();
+        event.stopPropagation();
+        return false;
+      }
       return true;
+    };
+    control.onkeydown = (event) => {
+      if (inactive && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
     };
 
     const start = document.createElement('span');
@@ -206,6 +240,9 @@ export class EmblaButton extends EmblaComponent {
     start.className = 'start';
     const startSlot = document.createElement('slot');
     startSlot.name = 'start';
+    startSlot.addEventListener('slotchange', () => {
+      start.hidden = startSlot.assignedNodes({ flatten: true }).length === 0;
+    });
     start.append(startSlot);
 
     const label = document.createElement('span');
@@ -222,6 +259,9 @@ export class EmblaButton extends EmblaComponent {
     end.className = 'end';
     const endSlot = document.createElement('slot');
     endSlot.name = 'end';
+    endSlot.addEventListener('slotchange', () => {
+      end.hidden = endSlot.assignedNodes({ flatten: true }).length === 0;
+    });
     end.append(endSlot);
 
     const caret = document.createElement('span');
@@ -239,6 +279,8 @@ export class EmblaButton extends EmblaComponent {
     if (loading) control.append(spinner);
 
     this.updateIconOnlyState(defaultSlot);
+    start.hidden = startSlot.assignedNodes({ flatten: true }).length === 0;
+    end.hidden = endSlot.assignedNodes({ flatten: true }).length === 0;
   }
 
   private getControl(): HTMLElement | null {
@@ -254,18 +296,53 @@ export class EmblaButton extends EmblaComponent {
     else element.setAttribute(name, value);
   }
 
+  private copyAccessibleAttributes(control: HTMLElement): void {
+    for (const name of [
+      'aria-label',
+      'aria-labelledby',
+      'aria-describedby',
+      'title',
+    ] as const) {
+      const value = this.getAttribute(name);
+      if (value === null) control.removeAttribute(name);
+      else control.setAttribute(name, value);
+    }
+
+    if (this.label && !this.hasAttribute('aria-label')) {
+      control.setAttribute('aria-label', this.label);
+    }
+  }
+
   private updateIconOnlyState(slot: HTMLSlotElement): void {
     const nodes = slot.assignedNodes({ flatten: true });
-    const visibleNodes = nodes.filter((node) =>
-      node.nodeType === Node.ELEMENT_NODE ||
-      (node.nodeType === Node.TEXT_NODE && node.textContent?.trim())
-    );
+    const visibleNodes = nodes.filter((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        return Boolean(node.textContent?.trim());
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return false;
+      return this.isIconNode(node as Element) ||
+        (node.textContent?.trim().length ?? 0) === 0;
+    });
     const onlyNode = visibleNodes[0];
     const iconOnly =
       visibleNodes.length === 1 &&
       onlyNode?.nodeType === Node.ELEMENT_NODE &&
+      this.isIconNode(onlyNode as Element) &&
       !this.hasAttribute('with-caret');
     this.toggleAttribute('icon-only', iconOnly);
+  }
+
+  private isIconNode(element: Element): boolean {
+    if (element.matches('embla-icon, svg, img')) return true;
+    if (element.matches('[role="img"], [aria-label], [data-icon], .icon')) {
+      return true;
+    }
+    return (
+      (element.textContent?.trim().length ?? 0) === 0 &&
+      element.querySelector(
+        'embla-icon, svg, img, [role="img"], [data-icon], .icon'
+      ) !== null
+    );
   }
 
 }

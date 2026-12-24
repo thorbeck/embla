@@ -3,7 +3,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { EmblaComponent } from '../src/component';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button';
+import { EmblaIcon } from '../src/components/icon';
 import { EmblaIconButton } from '../src/components/icon-button';
+import { clearIconRegistry, setIconRegistry } from '../src/icons';
 import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
 import buttonStyles from '../src/styles/button.css?inline';
@@ -62,6 +64,7 @@ function contrastRatio(
 
 afterEach(() => {
   document.body.replaceChildren();
+  clearIconRegistry();
   document.querySelectorAll('[data-embla-test-style]').forEach((style) => style.remove());
   document.documentElement.removeAttribute('data-theme');
   document.documentElement.classList.remove(
@@ -96,7 +99,8 @@ describe('native browser component behavior', () => {
     document.body.append(button, iconButton);
 
     const buttonControl = button.shadowRoot?.querySelector('button');
-    const iconControl = iconButton.shadowRoot?.querySelector('button');
+    const iconAdapter = iconButton.shadowRoot?.querySelector('embla-button');
+    const iconControl = iconAdapter?.shadowRoot?.querySelector('button');
     expect(buttonControl?.dataset.variant).toBe('neutral');
     expect(buttonControl?.dataset.appearance).toBe('accent');
     expect(buttonControl?.dataset.size).toBe('m');
@@ -1348,6 +1352,73 @@ describe('native browser component behavior', () => {
     expect(disabledClick.defaultPrevented).toBe(
       true
     );
+  });
+
+  it('detects genuine icon-only content and forwards live accessible names', async () => {
+    embla.register(EmblaButton);
+    embla.register(EmblaIcon);
+
+    setIconRegistry({
+      search: {
+        viewBox: '0 0 24 24',
+        nodes: [{ tag: 'path', attributes: { d: 'M5 12h14' } }],
+      },
+    });
+
+    const iconOnly = document.createElement('embla-button');
+    iconOnly.setAttribute('label', 'Search');
+    const icon = document.createElement('embla-icon');
+    icon.setAttribute('name', 'search');
+    icon.setAttribute('decorative', '');
+    iconOnly.append(icon);
+
+    const wrappedText = document.createElement('embla-button');
+    const span = document.createElement('span');
+    span.textContent = 'Save';
+    wrappedText.append(span);
+
+    document.body.append(iconOnly, wrappedText);
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    const iconControl = iconOnly.shadowRoot?.querySelector('button');
+    const wrappedControl = wrappedText.shadowRoot?.querySelector('button');
+    expect(iconOnly.hasAttribute('icon-only')).toBe(true);
+    expect(iconControl?.getAttribute('aria-label')).toBe('Search');
+    expect(wrappedText.hasAttribute('icon-only')).toBe(false);
+    expect(wrappedControl?.getAttribute('aria-label')).toBeNull();
+
+    iconOnly.setAttribute('aria-label', 'Find records');
+    iconOnly.removeAttribute('label');
+    expect(iconControl?.getAttribute('aria-label')).toBe('Find records');
+
+    iconOnly.append(document.createTextNode('with text'));
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(iconOnly.hasAttribute('icon-only')).toBe(false);
+  });
+
+  it('supports labeled and decorative icons without registry-key names', () => {
+    embla.register(EmblaIcon);
+    setIconRegistry({
+      settings: {
+        viewBox: '0 0 24 24',
+        nodes: [{ tag: 'path', attributes: { d: 'M4 4h16' } }],
+      },
+    });
+
+    const labeled = document.createElement('embla-icon');
+    labeled.setAttribute('name', 'settings');
+    labeled.setAttribute('label', 'Settings');
+    const decorative = document.createElement('embla-icon');
+    decorative.setAttribute('name', 'settings');
+    decorative.setAttribute('decorative', '');
+    document.body.append(labeled, decorative);
+
+    const labeledSvg = labeled.shadowRoot?.querySelector('svg');
+    const decorativeSvg = decorative.shadowRoot?.querySelector('svg');
+    expect(labeledSvg?.getAttribute('aria-label')).toBe('Settings');
+    expect(labeledSvg?.getAttribute('role')).toBe('img');
+    expect(decorativeSvg?.getAttribute('aria-hidden')).toBe('true');
+    expect(decorativeSvg?.hasAttribute('aria-label')).toBe(false);
   });
 
   it('treats false-valued button attributes as present and tracks transitions', () => {

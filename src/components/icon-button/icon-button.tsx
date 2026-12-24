@@ -1,23 +1,21 @@
+import { embla } from '../../embla';
 import { EmblaComponent } from '../../component';
-import { getIcon, hasIcon } from '../../icons';
-import { componentSheet } from '../../styles/component';
+import { EmblaButton } from '../button/button';
 import {
   normalizeButtonAppearance,
   normalizeButtonSize,
   normalizeButtonVariant,
 } from '../button/button-api';
-import buttonStyles from '../button/button.module.css?inline';
-import styles from './icon-button.module.css?inline';
-
-const buttonSheet = new CSSStyleSheet();
-buttonSheet.replaceSync(buttonStyles);
-
-const sheet = new CSSStyleSheet();
-sheet.replaceSync(styles);
 
 export class EmblaIconButton extends EmblaComponent {
   constructor() {
-    super([componentSheet, buttonSheet, sheet]);
+    super([]);
+    embla.register(EmblaButton);
+
+    const observer = new MutationObserver(() => {
+      if (this.isConnected) this.render();
+    });
+    observer.observe(this, { childList: true, characterData: true, subtree: true });
   }
 
   static get observedAttributes(): readonly string[] {
@@ -37,151 +35,74 @@ export class EmblaIconButton extends EmblaComponent {
       'download',
       'with-caret',
       'label',
+      'aria-label',
     ];
   }
 
   protected render(): void {
     if (!this.shadowRoot) return;
 
-    const disabled = this.hasAttribute('disabled') || this.hasAttribute('loading');
-    const loading = this.hasAttribute('loading');
-    const inactive = disabled;
-    const variant = normalizeButtonVariant(this.getAttribute('variant'));
-    const appearance = normalizeButtonAppearance(this.getAttribute('appearance'));
-    const buttonSize = normalizeButtonSize(this.getAttribute('button-size'));
-    const name = this.getAttribute('name') ?? this.getAttribute('icon');
-    const size = this.getAttribute('size') ?? '18';
-    const href = this.getAttribute('href');
-
-    let control = this.shadowRoot.querySelector<HTMLElement>('button, a.control');
-    const tagName = href !== null ? 'a' : 'button';
-    if (!control || control.tagName.toLowerCase() !== tagName) {
-      control = document.createElement(tagName);
-      control.className = 'control';
-      const oldControl = this.shadowRoot.querySelector('button, a.control');
-      oldControl?.replaceWith(control);
-      if (!oldControl) this.shadowRoot.prepend(control);
+    let button = this.shadowRoot.querySelector<HTMLElement>('embla-button');
+    if (!button) {
+      button = document.createElement('embla-button');
+      this.shadowRoot.replaceChildren(button);
     }
 
-    control.setAttribute('part', 'button');
-    control.dataset.variant = variant;
-    control.dataset.appearance = appearance;
-    control.dataset.size = buttonSize;
-    control.setAttribute('aria-busy', loading ? 'true' : 'false');
-
-    if (tagName === 'button') {
-      const button = control as HTMLButtonElement;
-      button.type = 'button';
-      button.disabled = inactive;
-      button.removeAttribute('href');
-      button.removeAttribute('target');
-      button.removeAttribute('rel');
-      button.removeAttribute('download');
-      button.removeAttribute('aria-disabled');
-      button.removeAttribute('tabindex');
-    } else {
-      const anchor = control as HTMLAnchorElement;
-      anchor.href = href ?? '';
-      this.copyAttribute(anchor, 'target', this.getAttribute('target'));
-      this.copyAttribute(anchor, 'rel', this.getAttribute('rel'));
-      this.copyAttribute(anchor, 'download', this.getAttribute('download'));
-      anchor.setAttribute('aria-disabled', inactive ? 'true' : 'false');
-      anchor.tabIndex = inactive ? -1 : 0;
-    }
-
-    const accessibleLabel = this.getAttribute('label') ?? this.getAttribute('aria-label');
-    if (accessibleLabel) control.setAttribute('aria-label', accessibleLabel);
-    else control.removeAttribute('aria-label');
-
-    control.onclick = () => inactive ? false : true;
-
-    const icon = document.createElement('span');
-    icon.setAttribute('part', 'icon');
-    icon.setAttribute('aria-hidden', 'true');
-    icon.append(this.createIcon(name, size));
-
-    const label = document.createElement('span');
-    label.setAttribute('part', 'label');
-    const slot = document.createElement('slot');
-    label.append(slot);
-
-    control.replaceChildren(icon, label);
-
-    if (this.hasAttribute('with-caret')) {
-      const caret = document.createElement('span');
-      caret.setAttribute('part', 'caret');
-      caret.className = 'caret';
-      caret.setAttribute('aria-hidden', 'true');
-      control.append(caret);
-    }
-
-    if (loading) {
-      const spinner = document.createElement('span');
-      spinner.setAttribute('part', 'spinner');
-      spinner.className = 'spinner';
-      spinner.setAttribute('aria-hidden', 'true');
-      control.append(spinner);
-    }
-  }
-
-  private copyAttribute(
-    element: HTMLAnchorElement,
-    name: string,
-    value: string | null
-  ): void {
-    if (value === null) element.removeAttribute(name);
-    else element.setAttribute(name, value);
-  }
-
-  private createIcon(
-    name: string | null,
-    size: string
-  ): SVGSVGElement {
-    const svg = document.createElementNS(
-      'http://www.w3.org/2000/svg',
-      'svg'
+    button.setAttribute(
+      'variant',
+      normalizeButtonVariant(this.getAttribute('variant'))
     );
-    svg.setAttribute('width', size);
-    svg.setAttribute('height', size);
-    svg.setAttribute('viewBox', '0 0 24 24');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    svg.setAttribute('part', 'svg');
+    button.setAttribute(
+      'appearance',
+      normalizeButtonAppearance(this.getAttribute('appearance'))
+    );
+    button.setAttribute(
+      'size',
+      normalizeButtonSize(this.getAttribute('button-size'))
+    );
+    this.copyBoolean(button, 'pill');
+    this.copyBoolean(button, 'disabled');
+    this.copyBoolean(button, 'loading');
+    this.copyBoolean(button, 'with-caret');
+    this.copyAttribute(button, 'href');
+    this.copyAttribute(button, 'target');
+    this.copyAttribute(button, 'rel');
+    this.copyAttribute(button, 'download');
 
-    if (!name || !hasIcon(name)) {
-      svg.classList.add('icon-missing');
-      return svg;
+    const name = this.getAttribute('name') ?? this.getAttribute('icon');
+    const iconSize = this.getAttribute('size') ?? '18';
+    const text = this.textContent?.trim() ?? '';
+    const accessibleLabel =
+      this.getAttribute('label') ?? this.getAttribute('aria-label');
+
+    if (accessibleLabel) button.setAttribute('label', accessibleLabel);
+    else button.removeAttribute('label');
+    if (this.hasAttribute('aria-label')) {
+      button.setAttribute('aria-label', this.getAttribute('aria-label') ?? '');
+    } else {
+      button.removeAttribute('aria-label');
     }
 
-    const iconData = getIcon(name);
-    if (!iconData) {
-      svg.classList.add('icon-missing');
-      return svg;
+    button.replaceChildren();
+    if (name) {
+      const icon = document.createElement('embla-icon');
+      icon.setAttribute('name', name);
+      icon.setAttribute('size', iconSize);
+      icon.setAttribute('decorative', '');
+      if (text) icon.setAttribute('slot', 'start');
+      button.append(icon);
     }
+    if (text) button.append(document.createTextNode(text));
+  }
 
-    svg.setAttribute('viewBox', iconData.viewBox);
-    const nodes = iconData.nodes ?? (iconData.paths ?? []).map((d) => ({
-      tag: 'path',
-      attributes: { d },
-    }));
+  private copyAttribute(target: HTMLElement, name: string): void {
+    const value = this.getAttribute(name);
+    if (value === null) target.removeAttribute(name);
+    else target.setAttribute(name, value);
+  }
 
-    for (const node of nodes) {
-      const element = document.createElementNS(
-        'http://www.w3.org/2000/svg',
-        node.tag
-      );
-      for (const [attribute, value] of Object.entries(node.attributes)) {
-        element.setAttribute(attribute, value);
-      }
-      element.setAttribute('fill', 'none');
-      element.setAttribute('stroke', 'currentColor');
-      element.setAttribute('stroke-width', '1.5');
-      element.setAttribute('stroke-linecap', 'round');
-      element.setAttribute('stroke-linejoin', 'round');
-      element.setAttribute('part', 'path');
-      svg.appendChild(element);
-    }
-
-    return svg;
+  private copyBoolean(target: HTMLElement, name: string): void {
+    if (this.hasAttribute(name)) target.setAttribute(name, '');
+    else target.removeAttribute(name);
   }
 }

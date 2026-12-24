@@ -12,7 +12,24 @@ export class EmblaIcon extends EmblaComponent {
   }
 
   static get observedAttributes(): readonly string[] {
-    return ['name', 'size', 'stroke-width', 'color'];
+    return ['name', 'size', 'stroke-width', 'color', 'label', 'decorative'];
+  }
+
+  get label(): string | null {
+    return this.getAttribute('label');
+  }
+
+  set label(value: string | null) {
+    if (value === null) this.removeAttribute('label');
+    else this.setAttribute('label', value);
+  }
+
+  get decorative(): boolean {
+    return this.hasAttribute('decorative');
+  }
+
+  set decorative(value: boolean) {
+    this.toggleAttribute('decorative', value);
   }
 
   protected render(): void {
@@ -22,6 +39,9 @@ export class EmblaIcon extends EmblaComponent {
     const size = this.getAttribute('size') ?? '24';
     const strokeWidth = this.getAttribute('stroke-width') ?? '1.5';
     const color = this.getAttribute('color');
+    const label = this.label;
+    const accessibleLabel = label ?? undefined;
+    const decorative = this.decorative;
 
     if (!name || !hasIcon(name)) {
       this.shadowRoot.replaceChildren(
@@ -30,8 +50,9 @@ export class EmblaIcon extends EmblaComponent {
           viewBox="0 0 24 24"
           width={size}
           height={size}
-          aria-label={`Icon not found: ${name || 'unknown'}`}
-          role="img"
+          aria-label={decorative ? undefined : accessibleLabel}
+          aria-hidden={decorative || !label ? 'true' : undefined}
+          role={decorative || !label ? undefined : 'img'}
         />
       );
       return;
@@ -45,8 +66,9 @@ export class EmblaIcon extends EmblaComponent {
           viewBox="0 0 24 24"
           width={size}
           height={size}
-          aria-label={`Icon not found: ${name}`}
-          role="img"
+          aria-label={decorative ? undefined : accessibleLabel}
+          aria-hidden={decorative || !label ? 'true' : undefined}
+          role={decorative || !label ? undefined : 'img'}
         />
       );
       return;
@@ -57,8 +79,15 @@ export class EmblaIcon extends EmblaComponent {
     svg.setAttribute('viewBox', iconData.viewBox);
     svg.setAttribute('width', size);
     svg.setAttribute('height', size);
-    svg.setAttribute('aria-label', name);
-    svg.setAttribute('role', 'img');
+    if (!decorative && label) {
+      svg.setAttribute('aria-label', label);
+      svg.setAttribute('role', 'img');
+      svg.removeAttribute('aria-hidden');
+    } else {
+      svg.setAttribute('aria-hidden', 'true');
+      svg.removeAttribute('aria-label');
+      svg.removeAttribute('role');
+    }
     svg.setAttribute('part', 'svg');
     if (color) svg.style.color = color;
 

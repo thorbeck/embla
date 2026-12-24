@@ -529,11 +529,11 @@ embla.register(EmblaButton);
 Its public attributes are `variant` (`neutral`, `brand`, `success`, `warning`,
 or `danger`), `appearance` (`accent`, `filled`, `filled-outlined`, `outlined`,
 or `plain`), `size` (`xs`, `s`, `m`, `l`, or `xl`), `pill`, `disabled`,
-`loading`, `href`, `target`, `rel`, `download`, and `with-caret`. Use the default
-slot for the label, `start` and `end` for decorations, and `part="button"`,
-`label`, `start`, `end`, `caret`, and `spinner` for styling. Variant and
-appearance are independent; invalid or missing values default to neutral,
-accent, and medium size.
+`loading`, `href`, `target`, `rel`, `download`, `with-caret`, `label`, and
+ARIA labeling attributes. Use the default slot for the label, `start` and `end`
+for decorations, and `part="button"`, `label`, `start`, `end`, `caret`, and
+`spinner` for styling. Variant and appearance are independent; invalid or
+missing values default to neutral, accent, and medium size.
 
 ```html
 <embla-button variant="brand" appearance="accent">Save</embla-button>
@@ -544,7 +544,26 @@ accent, and medium size.
 </embla-button>
 ```
 
-For an icon plus a text label, use `EmblaIconButton`:
+For icon-only content, provide an explicit accessible name. A lone
+`embla-icon`, SVG or image is detected as icon-only; arbitrary wrapped text
+is retained as labeled content. Decorative icons use `decorative` and do not
+pollute the accessible name:
+
+```html
+<embla-button label="Search" appearance="outlined">
+  <embla-icon slot="start" name="search" decorative></embla-icon>
+</embla-button>
+
+<embla-icon name="settings" label="Settings"></embla-icon>
+<embla-icon name="check" decorative></embla-icon>
+```
+
+Dynamic slotted text and label attributes update the native control's accessible
+name. `aria-label`, `aria-labelledby`, and `aria-describedby` can also be used
+on `embla-button`; loading preserves the label and visual dimensions.
+
+`EmblaIconButton` remains as a compatibility adapter for existing applications,
+but composition through `EmblaButton` and `EmblaIcon` is the primary API:
 
 ```ts
 import { EmblaIconButton, embla } from '@thorbeck/embla';
@@ -556,7 +575,7 @@ embla.register(EmblaIconButton);
 <embla-icon-button name="save" variant="brand" appearance="accent">Save</embla-icon-button>
 ```
 
-`EmblaIconButton` renders the icon before an optional text label and exposes
+`EmblaIconButton` delegates to the primary button implementation and exposes
 `name` (or `icon`) for the registry name, `size` for icon pixels, `button-size`,
 `appearance`, `variant`, `pill`, `disabled`, `loading`, link attributes,
 `with-caret`, and `label`. Supply `label` or an icon/slot accessible name for
@@ -635,6 +654,11 @@ embla.register(EmblaIcon);
 
 Only outline icons are generated. Unknown names render the existing missing-icon
 state. Dynamic names should be added through the plugin's `icons` option.
+
+Use `label="Description"` when an icon communicates meaningful standalone
+content. Use `decorative` when adjacent text or an `embla-button` accessible
+name already communicates the same meaning. The registry key is not an
+accessible label.
 
 ### Embla in AI instructions
 
