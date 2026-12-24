@@ -624,8 +624,8 @@ The obsolete `--embla-color-action-primary-*`,
 are removed; danger, feedback, disabled, and loading roles remain.
 
 Embla also exports `EmblaIcon`, registered as `<embla-icon>`. It does not ship a
-fixed icon catalog. A Vite application can build a lean outline-icon registry
-from Tabler icons:
+fixed icon catalog. A Vite application can build a lean registry of outline and
+filled Tabler icons:
 
 ```ts
 // vite.config.ts
@@ -635,7 +635,7 @@ import { emblaIconPlugin } from '@thorbeck/embla/vite';
 export default defineConfig({
   plugins: [
     emblaIconPlugin({
-      icons: ['home', 'search', 'settings'],
+      icons: ['home', 'heart', 'heart-filled', 'search', 'settings'],
     }),
   ],
 });
@@ -652,8 +652,14 @@ setIconRegistry(iconRegistry);
 embla.register(EmblaIcon);
 ```
 
-Only outline icons are generated. Unknown names render the existing missing-icon
-state. Dynamic names should be added through the plugin's `icons` option.
+Use the base name for an outline icon and append `-filled` for a filled variant,
+such as `<embla-icon name="heart-filled" label="Favorite"></embla-icon>`.
+Not every Tabler icon has a filled variant. Only discovered or explicitly listed
+icons are included; dynamic names should be added through the plugin's `icons`
+option. Unknown names render the existing missing-icon state. Filled icons use
+the current color and do not use `stroke-width`. Custom registries can mark an
+icon as filled with `style: 'filled'` on its `IconData`; entries without a style
+retain outline rendering.
 
 Use `label="Description"` when an icon communicates meaningful standalone
 content. Use `decorative` when adjacent text or an `embla-button` accessible

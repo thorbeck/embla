@@ -17,9 +17,10 @@ interface IconNode {
 interface IconData {
   viewBox: string;
   nodes: IconNode[];
+  style?: 'filled';
 }
 
-interface TablerOutlineNodes {
+interface TablerNodes {
   [name: string]: Array<[string, Record<string, string | number>]>;
 }
 
@@ -65,21 +66,28 @@ function discoverIconNames(
   return names;
 }
 
-function loadOutlineNodes(): TablerOutlineNodes {
+function loadNodes(style: 'outline' | 'filled'): TablerNodes {
   const require = createRequire(import.meta.url);
-  const nodePath = require.resolve('@tabler/icons/tabler-nodes-outline.json');
-  return JSON.parse(readFileSync(nodePath, 'utf8')) as TablerOutlineNodes;
+  const nodePath = require.resolve(`@tabler/icons/tabler-nodes-${style}.json`);
+  return JSON.parse(readFileSync(nodePath, 'utf8')) as TablerNodes;
 }
 
 function serializeRegistry(names: Iterable<string>): Record<string, IconData> {
-  const outlineNodes = loadOutlineNodes();
+  const outlineNodes = loadNodes('outline');
+  const filledNodes = loadNodes('filled');
   const registry: Record<string, IconData> = {};
 
   for (const name of names) {
-    const nodes = outlineNodes[name];
+    let nodes = outlineNodes[name];
+    let style: 'filled' | undefined;
+    if (!nodes && name.endsWith('-filled')) {
+      nodes = filledNodes[name.slice(0, -'-filled'.length)];
+      if (nodes) style = 'filled';
+    }
     if (!Array.isArray(nodes)) continue;
     registry[name] = {
       viewBox: '0 0 24 24',
+      ...(style && { style }),
       nodes: nodes.map(([tag, attributes]) => ({
         tag,
         attributes: Object.fromEntries(

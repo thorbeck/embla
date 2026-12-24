@@ -16,6 +16,7 @@ const expectedFiles = [
   'dist/vite.js',
   'dist/index.d.ts',
   'dist/vite.d.ts',
+  'dist/embla-icons.d.ts',
   'dist/jsx.d.ts',
   'dist/reset.css',
   'dist/styles/fonts.css',

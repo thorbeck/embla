@@ -3,11 +3,21 @@ import {
   embla,
   Fragment,
   h,
+  setIconRegistry,
   type JSXChildren,
 } from '@thorbeck/embla';
 import '@thorbeck/embla/layout.css';
 import '@thorbeck/embla/surface.css';
 import '@thorbeck/embla/form.css';
+import '@thorbeck/embla/vite';
+import { iconRegistry, type TablerIconName } from 'virtual:embla-icons';
+
+const outlineIcon: TablerIconName = 'heart';
+const filledIcon: TablerIconName = 'heart-filled';
+// @ts-expect-error This name is not a Tabler filled icon.
+const missingFilledIcon: TablerIconName = 'a-b-filled';
+void [outlineIcon, filledIcon, missingFilledIcon];
+setIconRegistry(iconRegistry);
 
 declare global {
   namespace JSX {

@@ -53,6 +53,17 @@ export const Heart: Story = {
   },
 };
 
+export const FilledHeart: Story = {
+  render: () => {
+    const icon = document.createElement('embla-icon');
+    icon.setAttribute('name', 'heart-filled');
+    icon.setAttribute('size', '32');
+    icon.setAttribute('color', 'red');
+    icon.setAttribute('label', 'Favorite');
+    return icon;
+  },
+};
+
 export const Star: Story = {
   render: () => {
     const icon = document.createElement('embla-icon');

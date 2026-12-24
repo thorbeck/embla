@@ -1421,6 +1421,40 @@ describe('native browser component behavior', () => {
     expect(decorativeSvg?.hasAttribute('aria-label')).toBe(false);
   });
 
+  it('renders filled icons with their color and node-specific attributes', () => {
+    embla.register(EmblaIcon);
+    setIconRegistry({
+      'square-filled': {
+        viewBox: '0 0 24 24',
+        style: 'filled',
+        nodes: [
+          { tag: 'path', attributes: { d: 'M2 2h20v20H2z' } },
+          { tag: 'path', attributes: { d: 'M5 5h14v14H5z', fill: 'none', 'fill-rule': 'evenodd' } },
+        ],
+      },
+    });
+
+    const icon = document.createElement('embla-icon');
+    icon.setAttribute('name', 'square-filled');
+    icon.setAttribute('color', 'rgb(255, 0, 0)');
+    icon.setAttribute('stroke-width', '4');
+    icon.setAttribute('label', 'Square');
+    document.body.append(icon);
+
+    const svg = icon.shadowRoot?.querySelector('svg');
+    const paths = svg?.querySelectorAll('path');
+    const filledPath = paths?.[0];
+    const customPath = paths?.[1];
+    expect(svg?.getAttribute('aria-label')).toBe('Square');
+    expect(filledPath?.getAttribute('fill')).toBe('currentColor');
+    expect(filledPath?.getAttribute('stroke')).toBe('none');
+    expect(filledPath?.hasAttribute('stroke-width')).toBe(false);
+    expect(filledPath && getComputedStyle(filledPath).fill).toBe('rgb(255, 0, 0)');
+    expect(filledPath?.isPointInFill(new DOMPoint(12, 12))).toBe(true);
+    expect(customPath?.getAttribute('fill')).toBe('none');
+    expect(customPath?.getAttribute('fill-rule')).toBe('evenodd');
+  });
+
   it('treats false-valued button attributes as present and tracks transitions', () => {
     embla.register(EmblaButton);
     const element = document.createElement('embla-button');

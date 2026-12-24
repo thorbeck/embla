@@ -27,7 +27,7 @@ export default defineConfig({
   },
   plugins: [
     emblaIconPlugin({
-      icons: ['home', 'heart', 'star', 'search', 'menu', 'settings'],
+      icons: ['home', 'heart', 'heart-filled', 'star', 'search', 'menu', 'settings'],
     }),
     dts({
       include: ['src/**/*.ts', 'src/**/*.tsx', 'src/**/*.d.ts'],

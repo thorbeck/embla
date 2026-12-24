@@ -6,6 +6,7 @@ export interface IconNode {
 export interface IconData {
   viewBox: string;
   nodes: IconNode[];
+  style?: 'filled';
   /** @deprecated Use nodes. */
   paths?: string[];
 }

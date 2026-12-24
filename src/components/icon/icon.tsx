@@ -101,14 +101,20 @@ export class EmblaIcon extends EmblaComponent {
         'http://www.w3.org/2000/svg',
         node.tag
       );
+      if (iconData.style === 'filled') {
+        element.setAttribute('fill', 'currentColor');
+        element.setAttribute('stroke', 'none');
+      }
       for (const [attribute, value] of Object.entries(node.attributes)) {
         element.setAttribute(attribute, value);
       }
-      element.setAttribute('fill', 'none');
-      element.setAttribute('stroke', 'currentColor');
-      element.setAttribute('stroke-width', strokeWidth);
-      element.setAttribute('stroke-linecap', 'round');
-      element.setAttribute('stroke-linejoin', 'round');
+      if (iconData.style !== 'filled') {
+        element.setAttribute('fill', 'none');
+        element.setAttribute('stroke', 'currentColor');
+        element.setAttribute('stroke-width', strokeWidth);
+        element.setAttribute('stroke-linecap', 'round');
+        element.setAttribute('stroke-linejoin', 'round');
+      }
       element.setAttribute('part', 'path');
       svg.appendChild(element);
     }
