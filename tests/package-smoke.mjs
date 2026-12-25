@@ -58,6 +58,23 @@ assert.equal(
   'Compatibility fonts.css must not declare or reference package fonts'
 );
 
+const shoelaceNotice = readFileSync(
+  resolve(root, 'dist/color/LICENSE-SHOELACE.md'),
+  'utf8'
+);
+assert.match(
+  shoelaceNotice,
+  /Web Awesome 3\.16\.0/
+);
+assert.match(
+  shoelaceNotice,
+  /Copyright \(c\) 2025 Fonticons, Inc\./
+);
+assert.match(
+  shoelaceNotice,
+  /Copyright \(c\) 2020 A Beautiful Site, LLC/
+);
+
 for (const [subpath, entry] of Object.entries(packageJson.exports)) {
   const targets =
     typeof entry === 'string' ? [entry] : Object.values(entry);

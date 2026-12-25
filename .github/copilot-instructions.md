@@ -18,8 +18,11 @@ is the single source of truth for component structure and public APIs.
 - Expose visual defaults with documented `--embla-*` custom properties and
   `part` attributes where practical.
 - Use the pinned locally packaged Shoelace palette and Embla semantic color
-  aliases as the default color foundation; do not add Web Awesome components,
-  themes, JavaScript, or CDN-only behavior.
+  aliases as the default color foundation. Web Awesome Core may be used only
+  as a permitted, licensed reference or adapted source; do not add Web Awesome,
+  Lit, themes, JavaScript, runtime dependencies, or CDN-only behavior.
+- Preserve Embla-owned naming and APIs, native HTML first, explicit
+  registration, and major-release boundaries for breaking token or layout work.
 - Keep project themes and component-specific presentation in consuming
   repositories.
 - Do not introduce framework dependencies, CSS preprocessors, or runtime

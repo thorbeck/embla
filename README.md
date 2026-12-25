@@ -28,6 +28,18 @@ structural, and default component rules so shipped components work predictably.
 Visual defaults are exposed through CSS custom properties and component parts so
 consuming projects can replace or theme them without changing Embla behavior.
 
+Web Awesome is used only as a reference and permitted source for appropriately
+licensed Core material. Embla keeps independent implementations, the
+`@thorbeck/embla` namespace, native HTML-first APIs, TypeScript/JSX, explicit
+registration, and zero runtime dependencies. It does not add Web Awesome,
+Lit, or other upstream runtime packages and does not promise upstream feature
+or API parity.
+
+The Web Awesome alignment contract is coordinated around a major release.
+Breaking token or layout changes must not be published as routine patch
+releases. Implementation issues should merge into a maintainer-approved
+integration target and converge on the final release gate.
+
 ## Design-system vocabulary
 
 Embla groups capabilities at three levels:
@@ -367,8 +379,8 @@ a palette or semantic hue. The optional
 
 Existing orange primitive names remain available as documented compatibility
 aliases, but default brand, links, focus, and selection no longer use orange.
-Embla does not import Web Awesome themes, components,
-resets, or JavaScript.
+Embla's namespace and public API remain Embla-owned. It does not import Web
+Awesome themes, components, resets, JavaScript, or Lit.
 
 Semantic utility classes establish context rather than painting arbitrary
 elements. They expose quiet, normal, and loud fill/border/on pairs for their
@@ -936,18 +948,19 @@ Run the fast simulated-DOM suite with Happy DOM:
 npm run test
 ```
 
-Run focused native-browser component tests in Chromium:
+Run focused native-browser component tests in Chromium, Firefox, and WebKit:
 
 ```bash
-npx playwright install --with-deps chromium
+npx playwright install --with-deps chromium firefox webkit
 npm run test:browser
 ```
 
 Use Happy DOM for fast state and component rendering tests that do not require
 native browser APIs. Use Vitest Browser Mode for real Shadow DOM, adopted
 stylesheets, slotted content, keyboard focus, custom-element lifecycle, and
-interaction behavior. The browser suite intentionally targets Chromium only;
-additional engines require a separate, justified browser scope.
+interaction behavior. The browser suite targets the latest stable Chromium,
+Firefox, and Safari-family WebKit engines. It does not promise support for
+older browsers or add legacy polyfills.
 
 Run the standalone Lean 4 button proof project:
 
@@ -969,7 +982,8 @@ Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.g
 
 ## Architecture
 
-- **Target:** ES2020, modern browsers only (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
+- **Compilation target:** ES2020
+- **Deployment baseline:** latest stable Chromium, Firefox, and Safari
 - **Module Format:** ESM only
 - **Build Tool:** Vite 7.x
 - **TypeScript:** 5.9+ with strict mode
@@ -977,12 +991,14 @@ Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.g
 
 ## Browser Support
 
-Modern browsers only - uses native Web Components APIs without fallbacks:
-- Custom Elements v1
-- Shadow DOM v1
-- Constructable Stylesheets
-- ES2020+ features
-- Older browsers are intentionally out of scope.
+Embla targets latest stable Chromium, Firefox, and Safari. The ES2020 build
+target does not itself establish browser support. Embla relies on native
+platform features including Custom Elements v1, Shadow DOM v1, constructable
+stylesheets, `light-dark()`, `color-mix()`, `:has()`, and CSS cascade layers.
+These features are intentionally used without unsupported-browser fallbacks;
+actual browser support is established by the browser test suite and its pinned
+Playwright engines. Embedded WebViews and older browser releases are outside
+the support baseline unless a consumer explicitly validates and owns overrides.
 
 ## Releasing
 

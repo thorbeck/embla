@@ -194,6 +194,42 @@ coherent: one component class, one `render()` path, native DOM nodes, and
 targeted updates. Do not add diffing, a virtual DOM, or a separate reactive
 rendering framework.
 
+## Web Awesome alignment and adaptation
+
+Web Awesome may be used as a reference and permitted source of appropriately
+licensed Core material. It is not a runtime dependency, implementation base,
+theme provider, or promise of feature parity. Embla implementations remain
+independent and preserve package-root exports, native HTML first, TypeScript/
+TSX, standards-based CSS and DOM behavior, explicit registration, and
+project-owned themes.
+
+Adaptation decisions use this vocabulary and criteria:
+
+- The public Embla namespace uses `--embla-*` custom properties and kebab-case
+  HTML, JSX, attributes, slots, and events. Permanent duplicate upstream names
+  are not a component API; compatibility aliases are documented and temporary.
+- `tokens.css` is required for Embla-styled components. Reset and other CSS
+  entrypoints remain optional. Package component CSS must not require duplicated
+  visual fallbacks.
+- A missing variant inherits the nearest semantic variant context. An explicit
+  variant overrides inheritance. Neutral is the root/default variant.
+- Prefer native HTML and CSS for reusable capabilities. Add a custom element
+  only for meaningful encapsulation or behavior that native HTML does not
+  provide.
+- Adapt Core source only when the license and provenance are preserved, the
+  feature fits the native-first contract, and downstream scope is clear.
+  Exclude upstream Pro assets, Lit/Web Awesome runtime adoption, and broad
+  recreation of upstream component or API surface.
+- Coordinate breaking vocabulary, token, or layout changes through a major
+  release. Do not publish partial breaking migrations as routine patches.
+  Implementation issues should reference this contract and merge into the
+  maintainer-approved integration target.
+
+Intentional deviations from upstream design or implementation details must be
+documented in this guide or in the relevant public package documentation.
+Materially unresolved architecture, scope, or behavior decisions require
+maintainer approval before implementation.
+
 ## Shared foundations and overrides
 
 Package foundations are exposed as `--embla-*` CSS custom properties in
