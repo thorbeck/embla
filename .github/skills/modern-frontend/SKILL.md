@@ -46,7 +46,7 @@ Do not activate the upstream MWG skill or copy guide text into AI Core instructi
 - Require index `2026_12_03-43a3eefc`.
 - Require Node.js 22 or later.
 - Resolve `node_modules/.bin/modern-web-guidance`; do not use a global executable.
-- Verify the package and index with `npx ai-core-mwg`.
+- Verify the package and index with `npx dev-core-mwg`.
 - Verify the executable version directly:
 
   ```sh

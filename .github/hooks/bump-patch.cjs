@@ -1,0 +1,55 @@
+#!/usr/bin/env node
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const packageRoot = process.argv[2]
+  ? path.resolve(process.argv[2])
+  : path.resolve(__dirname, "..");
+const lockPath = path.join(packageRoot, "package-lock.json");
+
+function run(command, args, options = {}) {
+  const result = spawnSync(command, args, {
+    cwd: packageRoot,
+    encoding: "utf8",
+    ...options,
+  });
+
+  if (result.error) {
+    throw result.error;
+  }
+
+  if (result.status !== 0) {
+    const output = [result.stdout, result.stderr].filter(Boolean).join("\n");
+    throw new Error(
+      `Command failed: ${command} ${args.join(" ")}${output ? `\n${output}` : ""}`,
+    );
+  }
+
+  return result.stdout;
+}
+
+const npmArguments = [
+  "version",
+  "patch",
+  "--no-git-tag-version",
+  "--ignore-scripts",
+];
+
+if (process.platform === "win32") {
+  run(
+    process.env.ComSpec || "cmd.exe",
+    ["/d", "/s", "/c", `npm.cmd ${npmArguments.join(" ")}`],
+    { stdio: "inherit" },
+  );
+} else {
+  run("npm", npmArguments, { stdio: "inherit" });
+}
+
+const filesToStage = ["package.json"];
+if (fs.existsSync(lockPath)) {
+  filesToStage.push("package-lock.json");
+}
+
+run("git", ["add", "--", ...filesToStage], { stdio: "inherit" });

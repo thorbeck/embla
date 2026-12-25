@@ -6,7 +6,8 @@
     "instructions/typescript.instructions.md": "e260182ba88af3483eabb7ed074a20cbd1cf8b1cecfd481a3b4287c7b21cc30e",
     "instructions/vitest.instructions.md": "5ad9fa83824cdf86577f94c10d819b42937369f11f27dd4662cd8f84cef42db8",
     "instructions/web-standards.instructions.md": "153e8da9431bda72e451a887a4193f03f3433b30c5e3224fc2c73527f5962e74",
-    "skills/issue/SKILL.md": "b927bb302f6853c982b46f3a1b9bc92dea0a5c770f7d4a09471d9d563b7a2b78",
-    "skills/modern-frontend/SKILL.md": "6dd59789b9060a2aa5ec89ee871fc4db5ceba6712b5f0be6270caf6a7b1c73cf"
+    "skills/issue/SKILL.md": "44ae2813093df1d6115ee44a80eb14f8097cbdb2a64c67688825547969cc8ed3",
+    "skills/modern-frontend/SKILL.md": "405df06b1119107842c9f02d784d03799f5f04159137b3898d85debf1283d602",
+    "hooks/bump-patch.cjs": "8bf66a19a5829c1cdb29565b29e5124afd7317b7e7c324c46836066167a3b119"
   }
 }
