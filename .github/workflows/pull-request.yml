@@ -43,8 +43,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Install Chromium for browser tests
-        run: npx playwright install --with-deps chromium
+      - name: Install Chromium, Firefox, and WebKit for browser tests
+        run: npx playwright install --with-deps chromium firefox webkit
 
       - name: Run repository checks
         run: npm run check

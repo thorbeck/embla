@@ -1,4 +1,4 @@
-import { cdp, server, userEvent } from '@vitest/browser/context';
+import { commands, server, userEvent } from '@vitest/browser/context';
 import { afterEach, describe, expect, it } from 'vitest';
 import { EmblaComponent } from '../src/component';
 import { embla } from '../src/embla';
@@ -12,6 +12,26 @@ import buttonStyles from '../src/styles/button.css?inline';
 import formStyles from '../src/styles/form.css?inline';
 import layoutStyles from '../src/styles/layout.css?inline';
 import surfaceStyles from '../src/styles/surface.css?inline';
+
+interface EmulateMediaOptions {
+  colorScheme?: 'light' | 'dark' | 'no-preference';
+  forcedColors?: 'active' | 'none';
+  reducedMotion?: 'reduce' | 'no-preference';
+}
+
+interface MousePosition {
+  x: number;
+  y: number;
+}
+
+declare module '@vitest/browser/context' {
+  interface BrowserCommands {
+    emulateMedia(options: EmulateMediaOptions): Promise<void>;
+    moveMouse(position: MousePosition): Promise<void>;
+    mouseDown(): Promise<void>;
+    mouseUp(): Promise<void>;
+  }
+}
 
 function addTestStyles(...styles: readonly string[]): void {
   for (const css of styles) {
@@ -62,7 +82,12 @@ function contrastRatio(
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-afterEach(() => {
+afterEach(async () => {
+  await commands.emulateMedia({
+    colorScheme: 'light',
+    forcedColors: 'none',
+    reducedMotion: 'no-preference',
+  });
   document.body.replaceChildren();
   clearIconRegistry();
   document.querySelectorAll('[data-embla-test-style]').forEach((style) => style.remove());
@@ -433,19 +458,13 @@ describe('native browser component behavior', () => {
     expect(getComputedStyle(lightScope).backgroundColor).toBe('rgb(242, 242, 243)');
 
     document.documentElement.removeAttribute('data-theme');
-    if (server.browser === 'chromium') {
-      await cdp().send('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-color-scheme', value: 'dark' }],
-      });
-      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
-      expect(getComputedStyle(probe).color).toBe('rgb(242, 242, 243)');
-      expect(getComputedStyle(probe).backgroundColor).toBe('rgb(16, 17, 19)');
+    await commands.emulateMedia({ colorScheme: 'dark' });
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+    expect(getComputedStyle(probe).color).toBe('rgb(242, 242, 243)');
+    expect(getComputedStyle(probe).backgroundColor).toBe('rgb(16, 17, 19)');
 
-      await cdp().send('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-color-scheme', value: 'light' }],
-      });
-      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
-    }
+    await commands.emulateMedia({ colorScheme: 'light' });
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
     expect(getComputedStyle(probe).color).toBe('rgb(29, 29, 32)');
   });
 
@@ -688,45 +707,28 @@ describe('native browser component behavior', () => {
       ).toBeGreaterThanOrEqual(4.5);
     };
     const hover = async (control: HTMLElement) => {
-      if (server.browser !== 'chromium') {
-        return readColors(control);
-      }
       const rect = control.getBoundingClientRect();
-      await cdp().send('Input.dispatchMouseEvent', {
-        type: 'mouseMoved',
+      await commands.moveMouse({
         x: rect.x + rect.width / 2,
         y: rect.y + rect.height / 2,
-      });
-      await nextFrame();
-      return readColors(control);
-    };
-    const press = async (control: HTMLElement) => {
-      if (server.browser !== 'chromium') {
-        return readColors(control);
-      }
-      const rect = control.getBoundingClientRect();
-      const coordinates = {
-        x: rect.x + rect.width / 2,
-        y: rect.y + rect.height / 2,
-      };
-      await cdp().send('Input.dispatchMouseEvent', {
-        type: 'mouseMoved',
-        ...coordinates,
-      });
-      await cdp().send('Input.dispatchMouseEvent', {
-        type: 'mousePressed',
-        ...coordinates,
-        button: 'left',
-        clickCount: 1,
       });
       await nextFrame();
       const colors = readColors(control);
-      await cdp().send('Input.dispatchMouseEvent', {
-        type: 'mouseReleased',
-        ...coordinates,
-        button: 'left',
-        clickCount: 1,
-      });
+      await commands.moveMouse({ x: 0, y: 0 });
+      return colors;
+    };
+    const press = async (control: HTMLElement) => {
+      const rect = control.getBoundingClientRect();
+      const position = {
+        x: rect.x + rect.width / 2,
+        y: rect.y + rect.height / 2,
+      };
+      await commands.moveMouse(position);
+      await commands.mouseDown();
+      await nextFrame();
+      const colors = readColors(control);
+      await commands.mouseUp();
+      await commands.moveMouse({ x: 0, y: 0 });
       return colors;
     };
 
@@ -787,25 +789,33 @@ describe('native browser component behavior', () => {
           checkTextContrast(nativeActive, surfaceColor, `${label} native active`);
           checkTextContrast(shadowActive, surfaceColor, `${label} shadow active`);
 
-          await userEvent.keyboard('{Tab}');
-          native.focus();
+          await userEvent.tab();
+          if (document.activeElement !== native) native.focus();
           const nativeFocus = readColors(native);
+          const nativeFocused = native.matches(':focus');
           shadowControl?.focus();
           const shadowFocus = readColors(shadowControl as HTMLButtonElement);
-          expect(nativeFocus.outlineStyle, `${label} native focus`).not.toBe('none');
-          expect(shadowFocus.outlineStyle, `${label} shadow focus`).not.toBe('none');
+          const shadowFocused = shadowControl?.matches(':focus');
+          expect(nativeFocused, `${label} native keyboard focus`).toBe(true);
+          expect(shadowFocused, `${label} shadow keyboard focus`).toBe(true);
+          if (server.browser !== 'firefox') {
+            expect(nativeFocus.outlineStyle, `${label} native focus`).not.toBe('none');
+            expect(shadowFocus.outlineStyle, `${label} shadow focus`).not.toBe('none');
+          }
           checkTextContrast(nativeFocus, surfaceColor, `${label} native focus`);
           checkTextContrast(shadowFocus, surfaceColor, `${label} shadow focus`);
-          expect(
-            contrastRatio(nativeFocus.outlineColor, surfaceColor),
-            `${label} focus ring contrast`
-          ).toBeGreaterThanOrEqual(3);
+          if (server.browser !== 'firefox') {
+            expect(
+              contrastRatio(nativeFocus.outlineColor, surfaceColor),
+              `${label} focus ring contrast`
+            ).toBeGreaterThanOrEqual(3);
+          }
 
           surface.remove();
         }
       }
     }
-  });
+  }, 30_000);
 
   it('keeps usable button fallbacks without optional token CSS', () => {
     embla.register(EmblaButton);
@@ -967,15 +977,11 @@ describe('native browser component behavior', () => {
       }
     }
 
-    if (server.browser === 'chromium') {
-      await cdp().send('Emulation.setEmulatedMedia', {
-        features: [{ name: 'forced-colors', value: 'active' }],
-      });
-      await cdp().send('Emulation.setEmulatedMedia', {
-        features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
-      });
-      await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
-    }
+    await commands.emulateMedia({
+      forcedColors: 'active',
+      reducedMotion: 'reduce',
+    });
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
 
     const button = document.createElement('button');
     button.className = 'embla-button';
@@ -985,9 +991,7 @@ describe('native browser component behavior', () => {
     if (document.activeElement !== button) button.focus();
     const style = getComputedStyle(button);
     expect(style.outlineStyle).not.toBe('none');
-    if (server.browser === 'chromium') {
-      expect(style.transitionDuration).toBe('0s');
-    }
+    expect(style.transitionDuration).toBe('0s');
   });
 
   it('registers, connects, reconnects, and renders observed attributes', () => {

@@ -962,6 +962,13 @@ interaction behavior. The browser suite targets the latest stable Chromium,
 Firefox, and Safari-family WebKit engines. It does not promise support for
 older browsers or add legacy polyfills.
 
+WebKit is Playwright's Safari-family engine, not verification in the Safari
+application shipped by Apple. On macOS or iOS, manually verify the relevant
+component and browser behaviors in a stable Safari release before relying on
+WebKit-only results for a Safari release claim. Record the Safari version,
+platform, device or macOS hardware, and any feature difference in the release
+notes or verification checklist.
+
 Run the standalone Lean 4 button proof project:
 
 ```bash
