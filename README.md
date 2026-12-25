@@ -534,6 +534,8 @@ ARIA labeling attributes. Use the default slot for the label, `start` and `end`
 for decorations, and `part="button"`, `label`, `start`, `end`, `caret`, and
 `spinner` for styling. Variant and appearance are independent; invalid or
 missing values default to neutral, accent, and medium size.
+Buttons size to their content by default. Set `width: 100%` on the host for
+a full-width button, or use `--embla-button-width` for a specific width.
 
 ```html
 <embla-button variant="brand" appearance="accent">Save</embla-button>

@@ -84,6 +84,43 @@ afterEach(() => {
 });
 
 describe('native browser component behavior', () => {
+  it.each([false, true])(
+    'sizes button and link hosts to their content with reset enabled: %s',
+    (withReset) => {
+      if (withReset) addTestStyles(resetStyles);
+      embla.register(EmblaButton);
+
+      const container = document.createElement('div');
+      container.style.width = '500px';
+      const button = document.createElement('embla-button');
+      button.textContent = 'Save';
+      const link = document.createElement('embla-button');
+      link.setAttribute('href', '#settings');
+      link.textContent = 'Settings';
+      container.append(button, link);
+      document.body.append(container);
+
+      for (const host of [button, link]) {
+        const control = host.shadowRoot?.querySelector('button, a');
+        expect(control).not.toBeNull();
+        const hostWidth = host.getBoundingClientRect().width;
+        expect(hostWidth).toBeGreaterThan(0);
+        expect(hostWidth).toBeLessThan(250);
+        expect(control?.getBoundingClientRect().width).toBeCloseTo(hostWidth, 1);
+      }
+
+      button.style.width = '100%';
+      expect(button.getBoundingClientRect().width).toBeCloseTo(500, 1);
+      expect(button.shadowRoot?.querySelector('button')?.getBoundingClientRect().width)
+        .toBeCloseTo(500, 1);
+
+      link.style.setProperty('--embla-button-width', '160px');
+      expect(link.getBoundingClientRect().width).toBeCloseTo(160, 1);
+      expect(link.shadowRoot?.querySelector('a')?.getBoundingClientRect().width)
+        .toBeCloseTo(160, 1);
+    }
+  );
+
   it('normalizes button variant and appearance independently', () => {
     embla.register(EmblaButton);
     embla.register(EmblaIconButton);
