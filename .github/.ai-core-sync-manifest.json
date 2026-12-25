@@ -1,13 +1,13 @@
 {
   "files": {
     "instructions/css.instructions.md": "ba1ce4dc71427091cfa2ad481b044f1dcddb572a1007231d4a4c87767383bba4",
-    "instructions/modern-web-guidance.instructions.md": "cc13ed19419bb3ad6d6d644c783b34a4a5e06bc1ed9e2cbe85e6f2cb8157213d",
+    "instructions/modern-web-guidance.instructions.md": "26987c56519fcbf48561a54647a60711b9afe0550b27c94c6d4e658939dcda29",
     "instructions/playwright.instructions.md": "17145c7d2014939945472cf0f7f7693e2a275f75a4c90f18b6b0ff2770208b05",
     "instructions/typescript.instructions.md": "e260182ba88af3483eabb7ed074a20cbd1cf8b1cecfd481a3b4287c7b21cc30e",
     "instructions/vitest.instructions.md": "5ad9fa83824cdf86577f94c10d819b42937369f11f27dd4662cd8f84cef42db8",
     "instructions/web-standards.instructions.md": "153e8da9431bda72e451a887a4193f03f3433b30c5e3224fc2c73527f5962e74",
     "skills/issue/SKILL.md": "44ae2813093df1d6115ee44a80eb14f8097cbdb2a64c67688825547969cc8ed3",
     "skills/modern-frontend/SKILL.md": "405df06b1119107842c9f02d784d03799f5f04159137b3898d85debf1283d602",
-    "hooks/bump-patch.cjs": "8bf66a19a5829c1cdb29565b29e5124afd7317b7e7c324c46836066167a3b119"
+    "hooks/bump-patch.mjs": "8e4a4cde1123404535b95d1fbed693679335b7e1925124983be863ffe90489f6"
   }
 }

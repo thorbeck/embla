@@ -39,5 +39,5 @@ For Embla source development, use the repository-local
 
 MWG `1.0.5` and index `2026_12_03-43a3eefc` inform implementation only.
 Use focused searches. Retrieve no guide corpus. MWG requires Node.js 22;
-AI Core remains compatible with Node.js 18. Missing or incompatible tooling
-is non-blocking.
+Dev Core requires Node.js 26.13.1 or later. Missing or incompatible tooling is
+non-blocking.
