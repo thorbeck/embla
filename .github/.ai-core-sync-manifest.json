@@ -8,6 +8,6 @@
     "instructions/web-standards.instructions.md": "153e8da9431bda72e451a887a4193f03f3433b30c5e3224fc2c73527f5962e74",
     "skills/issue/SKILL.md": "44ae2813093df1d6115ee44a80eb14f8097cbdb2a64c67688825547969cc8ed3",
     "skills/modern-frontend/SKILL.md": "405df06b1119107842c9f02d784d03799f5f04159137b3898d85debf1283d602",
-    "hooks/bump-patch.mjs": "8e4a4cde1123404535b95d1fbed693679335b7e1925124983be863ffe90489f6"
+    "hooks/bump-patch.mjs": "fff84418681c0953811ca6edd1ad70d9f34e7ad45e82d060875758f45d8cbcd6"
   }
 }
