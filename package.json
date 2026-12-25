@@ -1,6 +1,6 @@
 {
   "name": "@thorbeck/embla",
-  "version": "2.2.15",
+  "version": "2.2.16",
   "description": "Functional web component toolkit with JSX, utilities, and replaceable defaults for native web components",
   "keywords": [
     "web-components",
@@ -61,13 +61,14 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "verify:proofs": "node scripts/verify-proofs.mjs",
-    "test": "vitest run --project unit",
+    "test": "vitest run --project unit && node --test tests/release-hook.test.mjs",
     "test:browser": "vitest run --project browser",
     "test:consumer": "npm run build && tsc -p tests/consumer/tsconfig.json",
     "test:package": "npm run build && node tests/package-smoke.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "check": "npm run lint && npm run test && npm run test:browser && npm run test:consumer && npm run test:package && npm run build-storybook",
+    "prepare": "node scripts/install-git-hook.mjs",
     "prepublishOnly": "npm run build",
     "release:patch": "npm version patch --no-git-tag-version",
     "release:minor": "npm version minor --no-git-tag-version",

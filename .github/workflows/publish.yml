@@ -16,8 +16,6 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
 
       - uses: actions/setup-node@v7
         with:
@@ -39,75 +37,13 @@ jobs:
             }
           ' "$NPM_VERSION"
 
-      - name: Detect version bump
-        id: version_check
-        run: |
-          BEFORE_SHA="${{ github.event.before }}"
-
-          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
-            echo "version_changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          PREV_VERSION=$(git show "$BEFORE_SHA:package.json" | node -e "let data='';process.stdin.on('data',chunk=>data+=chunk);process.stdin.on('end',()=>console.log(JSON.parse(data).version));")
-          CUR_VERSION=$(node -p "require('./package.json').version")
-
-          if [ "$PREV_VERSION" = "$CUR_VERSION" ]; then
-            echo "version_changed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "version_changed=true" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Bump patch version on main
-        if: steps.version_check.outputs.version_changed == 'false' && github.actor != 'github-actions[bot]'
-        run: |
-          git fetch origin main
-          git switch -C main origin/main
-          CURRENT=$(node -p "require('./package.json').version")
-
-          node - "$CURRENT" <<'NODE'
-          const fs = require('fs')
-          const cp = require('child_process')
-
-          const current = process.argv[2]
-          const parts = current.split('.').map(Number)
-          let target = current
-
-          while (true) {
-            parts[2]++
-            target = parts.join('.')
-            const published = cp.spawnSync(
-              'npm',
-              ['view', `@thorbeck/embla@${target}`, 'version'],
-              { encoding: 'utf8' }
-            )
-            if (published.status !== 0) break
-          }
-
-          cp.execFileSync('npm', ['version', target, '--no-git-tag-version'], { stdio: 'inherit' })
-          fs.writeFileSync(process.env.GITHUB_OUTPUT, `new_version=${target}\n`, { flag: 'a' })
-          NODE
-
-          NEW_VERSION=$(node -p "require('./package.json').version")
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json
-          if [ -f package-lock.json ]; then
-            git add package-lock.json
-          fi
-          git commit -m "chore: bump patch version to v${NEW_VERSION}"
-          git push origin HEAD:main
-
       - name: Install dependencies
-        if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: npm ci
 
       - name: Install Chromium for browser tests
-        if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Verify package
-        if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: |
           npm run lint
           npm run test
@@ -116,7 +52,6 @@ jobs:
           npm run test:package
 
       - name: Publish
-        if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: |
           PACKAGE_NAME=$(node -p "require('./package.json').name")
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
@@ -127,7 +62,6 @@ jobs:
           fi
 
       - name: Create release tag
-        if: github.actor != 'github-actions[bot]' || steps.version_check.outputs.version_changed == 'true'
         run: |
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
           TAG="v${PACKAGE_VERSION}"

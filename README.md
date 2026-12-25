@@ -986,23 +986,21 @@ Modern browsers only - uses native Web Components APIs without fallbacks:
 
 ## Releasing
 
-Patch releases are automated on merge to `main`.
+Run `npm install` after cloning to install the pre-commit hook. It increments the
+patch version and stages both package files on each local commit. Stage or
+discard all changes to those files before committing, so the hook cannot include
+unstaged changes. For a minor or major release, run `npm run release:minor` or
+`npm run release:major` and stage both package files; the hook preserves the
+explicit version.
 
-1. For normal patch releases, just merge your PR to `main`.
+Installation does not overwrite an existing pre-commit hook. If you already
+have one, add `node scripts/bump-version.mjs` to it instead.
 
-   The publish workflow bumps to the next unpublished patch version, commits that bump directly to `main`, publishes to npm, and pushes a matching `vX.Y.Z` tag.
-
-2. For minor/major releases, bump explicitly on your feature branch:
-
-   ```bash
-   npm run release:minor   # or: release:major
-   ```
-
-3. Commit the version change and open a PR as normal:
-
-   ```bash
-   git commit -am "chore: bump version to vX.Y.Z"
-   ```
+The hook is local and can be bypassed, and GitHub-created commits do not run it.
+Ensure the version in the commit merged to `main` is newer than the published
+version. Concurrent branches can choose the same version; resolve package file
+conflicts and bump again as needed. The workflow does not select an unpublished
+version automatically.
 
 Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) through GitHub Actions OIDC, so no long-lived npm token is required. A package administrator must configure `@thorbeck/embla` in npm package settings with:
 
@@ -1012,16 +1010,14 @@ Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishe
 - Environment name: leave unset
 - Allowed action: direct `npm publish`
 
-The workflow accepts a version bump commit and publishes it. For an unchanged
-package version on a normal push, it selects the next unpublished patch version,
-commits that bump to `main`, builds, publishes, and creates `vX.Y.Z`.
+The workflow verifies and publishes the committed version on pushes to `main`,
+then creates `vX.Y.Z`. It skips publishing if that version is already on npm.
 
-If publishing fails after the version-bump commit:
+If publishing fails:
 
 1. Fix the workflow or package problem on a branch and open a PR as usual.
-2. If the target version was not published, rerun the workflow for the existing
-   version-bump commit or merge the fix; the workflow skips versions already on
-   npm.
+2. If the target version was not published, rerun the workflow for that commit
+   or merge the fix with a new version.
 3. Confirm that the successful run created the matching Git tag.
 
 Trusted publishing requires npm 11.5.1 or newer and npm's trusted publisher
