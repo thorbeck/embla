@@ -14,22 +14,22 @@
 
 button,
 a {
-  --_embla-button-quiet-fill: var(--embla-color-neutral-quiet-fill, transparent);
-  --_embla-button-quiet-border: var(--embla-color-neutral-quiet-border, transparent);
-  --_embla-button-quiet-on: var(--embla-color-neutral-quiet-on,
-    light-dark(#404040, #d4d4d4));
-  --_embla-button-normal-fill: var(--embla-color-neutral-normal-fill,
-    light-dark(#f5f5f5, #303030));
-  --_embla-button-normal-border: var(--embla-color-neutral-normal-border,
-    #737373);
-  --_embla-button-normal-on: var(--embla-color-neutral-normal-on,
-    light-dark(#404040, #f5f5f5));
-  --_embla-button-loud-fill: var(--embla-color-neutral-loud-fill,
-    light-dark(#525252, #737373));
-  --_embla-button-loud-border: var(--embla-color-neutral-loud-border,
-    light-dark(#525252, #737373));
-  --_embla-button-loud-on: var(--embla-color-neutral-loud-on,
-    light-dark(#ffffff, #171717));
+  --_embla-button-quiet-fill: var(--embla-color-neutral-fill-quiet, transparent);
+  --_embla-button-quiet-border: var(--embla-color-neutral-border-quiet, transparent);
+  --_embla-button-quiet-on: var(--embla-color-neutral-on-quiet,
+    light-dark(var(--embla-color-neutral-40), var(--embla-color-neutral-80)));
+  --_embla-button-normal-fill: var(--embla-color-neutral-fill-normal,
+    light-dark(var(--embla-color-neutral-90), var(--embla-color-neutral-20)));
+  --_embla-button-normal-border: var(--embla-color-neutral-border-normal,
+    light-dark(var(--embla-color-neutral-40), var(--embla-color-neutral-60)));
+  --_embla-button-normal-on: var(--embla-color-neutral-on-normal,
+    light-dark(var(--embla-color-neutral-10), var(--embla-color-neutral-95)));
+  --_embla-button-loud-fill: var(--embla-color-neutral-fill-loud,
+    light-dark(var(--embla-color-neutral-40), var(--embla-color-neutral-70)));
+  --_embla-button-loud-border: var(--embla-color-neutral-border-loud,
+    light-dark(var(--embla-color-neutral-40), var(--embla-color-neutral-70)));
+  --_embla-button-loud-on: var(--embla-color-neutral-on-loud,
+    light-dark(var(--embla-color-neutral-95), var(--embla-color-neutral-05)));
   --_embla-button-rest-background: var(--_embla-button-loud-fill);
   --_embla-button-rest-border: var(--_embla-button-loud-border);
   --_embla-button-rest-on: var(--_embla-button-loud-on);
@@ -87,81 +87,81 @@ a {
 
 button[data-variant='brand'],
 a[data-variant='brand'] {
-  --_embla-button-quiet-fill: var(--embla-color-brand-quiet-fill, transparent);
-  --_embla-button-quiet-border: var(--embla-color-brand-quiet-border, transparent);
-  --_embla-button-quiet-on: var(--embla-color-brand-quiet-on,
-    light-dark(#005d93, #7fd4fc));
-  --_embla-button-normal-fill: var(--embla-color-brand-normal-fill,
-    light-dark(#e2f6ff, #001f36));
-  --_embla-button-normal-border: var(--embla-color-brand-normal-border,
-    light-dark(#005d93, #48b9f4));
-  --_embla-button-normal-on: var(--embla-color-brand-normal-on,
-    light-dark(#005d93, #7fd4fc));
-  --_embla-button-loud-fill: var(--embla-color-brand-loud-fill,
-    light-dark(#005d93, #48b9f4));
-  --_embla-button-loud-border: var(--embla-color-brand-loud-border,
-    light-dark(#005d93, #48b9f4));
-  --_embla-button-loud-on: var(--embla-color-brand-loud-on,
+  --_embla-button-quiet-fill: var(--embla-color-brand-fill-quiet, transparent);
+  --_embla-button-quiet-border: var(--embla-color-brand-border-quiet, transparent);
+  --_embla-button-quiet-on: var(--embla-color-brand-on-quiet,
+    light-dark(var(--embla-color-blue-40), var(--embla-color-blue-80)));
+  --_embla-button-normal-fill: var(--embla-color-brand-fill-normal,
+    light-dark(var(--embla-color-blue-95), var(--embla-color-blue-10)));
+  --_embla-button-normal-border: var(--embla-color-brand-border-normal,
+    light-dark(var(--embla-color-blue-40), var(--embla-color-blue-70)));
+  --_embla-button-normal-on: var(--embla-color-brand-on-normal,
+    light-dark(var(--embla-color-blue-40), var(--embla-color-blue-80)));
+  --_embla-button-loud-fill: var(--embla-color-brand-fill-loud,
+    light-dark(var(--embla-color-blue-40), var(--embla-color-blue-70)));
+  --_embla-button-loud-border: var(--embla-color-brand-border-loud,
+    light-dark(var(--embla-color-blue-40), var(--embla-color-blue-70)));
+  --_embla-button-loud-on: var(--embla-color-brand-on-loud,
     light-dark(#ffffff, #001325));
 }
 
 button[data-variant='success'],
 a[data-variant='success'] {
-  --_embla-button-quiet-fill: var(--embla-color-success-quiet-fill, transparent);
-  --_embla-button-quiet-border: var(--embla-color-success-quiet-border, transparent);
-  --_embla-button-quiet-on: var(--embla-color-success-quiet-on,
-    light-dark(#166534, #6ae095));
-  --_embla-button-normal-fill: var(--embla-color-success-normal-fill,
-    light-dark(#d4fce1, #04230f));
-  --_embla-button-normal-border: var(--embla-color-success-normal-border,
-    light-dark(#166534, #44c670));
-  --_embla-button-normal-on: var(--embla-color-success-normal-on,
-    light-dark(#166534, #6ae095));
-  --_embla-button-loud-fill: var(--embla-color-success-loud-fill,
-    light-dark(#166534, #44c670));
-  --_embla-button-loud-border: var(--embla-color-success-loud-border,
-    light-dark(#166534, #44c670));
-  --_embla-button-loud-on: var(--embla-color-success-loud-on,
+  --_embla-button-quiet-fill: var(--embla-color-success-fill-quiet, transparent);
+  --_embla-button-quiet-border: var(--embla-color-success-border-quiet, transparent);
+  --_embla-button-quiet-on: var(--embla-color-success-on-quiet,
+    light-dark(var(--embla-color-green-40), var(--embla-color-green-80)));
+  --_embla-button-normal-fill: var(--embla-color-success-fill-normal,
+    light-dark(var(--embla-color-green-95), var(--embla-color-green-10)));
+  --_embla-button-normal-border: var(--embla-color-success-border-normal,
+    light-dark(var(--embla-color-green-40), var(--embla-color-green-70)));
+  --_embla-button-normal-on: var(--embla-color-success-on-normal,
+    light-dark(var(--embla-color-green-40), var(--embla-color-green-80)));
+  --_embla-button-loud-fill: var(--embla-color-success-fill-loud,
+    light-dark(var(--embla-color-green-40), var(--embla-color-green-70)));
+  --_embla-button-loud-border: var(--embla-color-success-border-loud,
+    light-dark(var(--embla-color-green-40), var(--embla-color-green-70)));
+  --_embla-button-loud-on: var(--embla-color-success-on-loud,
     light-dark(#ffffff, #001325));
 }
 
 button[data-variant='warning'],
 a[data-variant='warning'] {
-  --_embla-button-quiet-fill: var(--embla-color-warning-quiet-fill, transparent);
-  --_embla-button-quiet-border: var(--embla-color-warning-quiet-border, transparent);
-  --_embla-button-quiet-on: var(--embla-color-warning-quiet-on,
-    light-dark(#6e3700, #f5c24b));
-  --_embla-button-normal-fill: var(--embla-color-warning-normal-fill,
-    light-dark(#fef2bf, #331600));
-  --_embla-button-normal-border: var(--embla-color-warning-normal-border,
+  --_embla-button-quiet-fill: var(--embla-color-warning-fill-quiet, transparent);
+  --_embla-button-quiet-border: var(--embla-color-warning-border-quiet, transparent);
+  --_embla-button-quiet-on: var(--embla-color-warning-on-quiet,
+    light-dark(var(--embla-color-yellow-30), var(--embla-color-yellow-80)));
+  --_embla-button-normal-fill: var(--embla-color-warning-fill-normal,
+    light-dark(var(--embla-color-yellow-95), var(--embla-color-yellow-10)));
+  --_embla-button-normal-border: var(--embla-color-warning-border-normal,
     light-dark(#6e3700, #e9a010));
-  --_embla-button-normal-on: var(--embla-color-warning-normal-on,
-    light-dark(#6e3700, #f5c24b));
-  --_embla-button-loud-fill: var(--embla-color-warning-loud-fill,
-    light-dark(#8a4700, #e9a010));
-  --_embla-button-loud-border: var(--embla-color-warning-loud-border,
-    light-dark(#8a4700, #e9a010));
-  --_embla-button-loud-on: var(--embla-color-warning-loud-on,
+  --_embla-button-normal-on: var(--embla-color-warning-on-normal,
+    light-dark(var(--embla-color-yellow-30), var(--embla-color-yellow-80)));
+  --_embla-button-loud-fill: var(--embla-color-warning-fill-loud,
+    light-dark(var(--embla-color-yellow-40), var(--embla-color-yellow-70)));
+  --_embla-button-loud-border: var(--embla-color-warning-border-loud,
+    light-dark(var(--embla-color-yellow-40), var(--embla-color-yellow-70)));
+  --_embla-button-loud-on: var(--embla-color-warning-on-loud,
     light-dark(#ffffff, #210d00));
 }
 
 button[data-variant='danger'],
 a[data-variant='danger'] {
-  --_embla-button-quiet-fill: var(--embla-color-danger-quiet-fill, transparent);
-  --_embla-button-quiet-border: var(--embla-color-danger-quiet-border, transparent);
-  --_embla-button-quiet-on: var(--embla-color-danger-quiet-on,
-    light-dark(#b5051a, #ffb8b5));
-  --_embla-button-normal-fill: var(--embla-color-danger-normal-fill,
-    light-dark(#fff0ef, #2f0002));
-  --_embla-button-normal-border: var(--embla-color-danger-normal-border,
-    light-dark(#b5051a, #fe8f8d));
-  --_embla-button-normal-on: var(--embla-color-danger-normal-on,
-    light-dark(#b5051a, #ffb8b5));
-  --_embla-button-loud-fill: var(--embla-color-danger-loud-fill,
-    light-dark(#b5051a, #fe8f8d));
-  --_embla-button-loud-border: var(--embla-color-danger-loud-border,
-    light-dark(#b5051a, #fe8f8d));
-  --_embla-button-loud-on: var(--embla-color-danger-loud-on,
+  --_embla-button-quiet-fill: var(--embla-color-danger-fill-quiet, transparent);
+  --_embla-button-quiet-border: var(--embla-color-danger-border-quiet, transparent);
+  --_embla-button-quiet-on: var(--embla-color-danger-on-quiet,
+    light-dark(var(--embla-color-red-40), var(--embla-color-red-80)));
+  --_embla-button-normal-fill: var(--embla-color-danger-fill-normal,
+    light-dark(var(--embla-color-red-95), var(--embla-color-red-10)));
+  --_embla-button-normal-border: var(--embla-color-danger-border-normal,
+    light-dark(var(--embla-color-red-40), var(--embla-color-red-70)));
+  --_embla-button-normal-on: var(--embla-color-danger-on-normal,
+    light-dark(var(--embla-color-red-40), var(--embla-color-red-80)));
+  --_embla-button-loud-fill: var(--embla-color-danger-fill-loud,
+    light-dark(var(--embla-color-red-40), var(--embla-color-red-70)));
+  --_embla-button-loud-border: var(--embla-color-danger-border-loud,
+    light-dark(var(--embla-color-red-40), var(--embla-color-red-70)));
+  --_embla-button-loud-on: var(--embla-color-danger-on-loud,
     light-dark(#ffffff, #2f0002));
 }
 
@@ -365,13 +365,13 @@ button:disabled,
 button[aria-disabled='true'],
 a[aria-disabled='true'] {
   background: var(--embla-button-disabled-background,
-    var(--embla-color-action-disabled-bg,
+    var(--embla-color-disabled-bg,
       var(--embla-color-disabled-bg, #e5e5e5)));
   border-color: var(--embla-button-disabled-border-color,
-    var(--embla-color-action-disabled-border,
+    var(--embla-color-disabled-bg,
       var(--embla-color-disabled-bg, #e5e5e5)));
   color: var(--embla-button-disabled-color,
-    var(--embla-color-action-disabled-fg,
+    var(--embla-color-disabled-fg,
       var(--embla-color-disabled-fg, #525252)));
   opacity: var(--embla-button-disabled-opacity, 1);
   box-shadow: var(--embla-button-disabled-shadow, none);
@@ -382,13 +382,13 @@ a[aria-disabled='true'] {
 :host([loading]) button,
 :host([loading]) a {
   background: var(--embla-button-loading-background,
-    var(--embla-color-action-loading-bg,
+    var(--embla-color-loading-bg,
       var(--embla-color-surface-subtle, #f5f5f5)));
   border-color: var(--embla-button-loading-border-color,
-    var(--embla-color-action-loading-border,
+    var(--embla-color-loading-border,
       var(--embla-color-border-interactive, #737373)));
   color: var(--embla-button-loading-color,
-    var(--embla-color-action-loading-fg,
+    var(--embla-color-loading-fg,
       var(--embla-color-text-secondary, #525252)));
   box-shadow: var(--embla-button-loading-shadow, none);
   transform: var(--embla-button-loading-transform, none);

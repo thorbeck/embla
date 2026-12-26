@@ -93,16 +93,16 @@ afterEach(async () => {
   document.querySelectorAll('[data-embla-test-style]').forEach((style) => style.remove());
   document.documentElement.removeAttribute('data-theme');
   document.documentElement.classList.remove(
-    'wa-brand-red',
-    'wa-brand-orange',
-    'wa-brand-yellow',
-    'wa-brand-green',
-    'wa-brand-cyan',
-    'wa-brand-blue',
-    'wa-brand-indigo',
-    'wa-brand-purple',
-    'wa-brand-pink',
-    'wa-brand-gray'
+    'embla-brand-red',
+    'embla-brand-orange',
+    'embla-brand-yellow',
+    'embla-brand-green',
+    'embla-brand-cyan',
+    'embla-brand-blue',
+    'embla-brand-indigo',
+    'embla-brand-purple',
+    'embla-brand-pink',
+    'embla-brand-gray'
   );
   document.documentElement.removeAttribute('style');
   window.history.replaceState({}, '', '/');
@@ -472,12 +472,9 @@ describe('native browser component behavior', () => {
     addTestStyles(tokensStyles);
     const nested = document.createElement('div');
     nested.setAttribute('data-theme', 'dark');
-    nested.style.setProperty('--embla-color-blue-500', 'rgb(20, 120, 180)');
+    nested.style.setProperty('--embla-color-blue-40', 'rgb(20, 120, 180)');
+    nested.style.setProperty('--embla-color-blue-70', 'rgb(20, 120, 180)');
     nested.style.setProperty('--embla-color-brand', 'rgb(40, 90, 140)');
-    nested.style.setProperty(
-      '--embla-color-brand-loud-fill',
-      'rgb(30, 60, 90)'
-    );
     document.body.append(nested);
 
     embla.register(EmblaButton);
@@ -488,7 +485,7 @@ describe('native browser component behavior', () => {
     const semanticInner = semanticButton.shadowRoot?.querySelector('button');
     expect(semanticInner).not.toBeNull();
     expect(getComputedStyle(semanticInner as HTMLButtonElement).backgroundColor).toBe(
-      'rgb(30, 60, 90)'
+      'rgb(20, 120, 180)'
     );
 
     const publicButton = document.createElement('embla-button');
@@ -502,7 +499,7 @@ describe('native browser component behavior', () => {
     );
 
     const primitiveProbe = document.createElement('div');
-    primitiveProbe.style.background = 'var(--embla-color-blue-500)';
+    primitiveProbe.style.background = 'var(--embla-color-blue-40)';
     nested.append(primitiveProbe);
     expect(getComputedStyle(primitiveProbe).backgroundColor).toBe(
       'rgb(20, 120, 180)'
@@ -555,9 +552,9 @@ describe('native browser component behavior', () => {
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
     expect(getComputedStyle(danger).backgroundColor).not.toBe('');
 
-    brand.style.setProperty('--embla-color-brand-normal-fill', 'rgb(12, 34, 56)');
-    brand.style.setProperty('--embla-color-brand-normal-border', 'rgb(12, 34, 56)');
-    brand.style.setProperty('--embla-color-brand-normal-on', 'rgb(255, 255, 255)');
+    brand.style.setProperty('--embla-color-brand-fill-normal', 'rgb(12, 34, 56)');
+    brand.style.setProperty('--embla-color-brand-border-normal', 'rgb(12, 34, 56)');
+    brand.style.setProperty('--embla-color-brand-on-normal', 'rgb(255, 255, 255)');
     brand.className = 'embla-brand';
     expect(getComputedStyle(brand).backgroundColor).toBe('rgb(12, 34, 56)');
     expect(getComputedStyle(brand).borderTopColor).toBe('rgb(12, 34, 56)');
@@ -596,7 +593,7 @@ describe('native browser component behavior', () => {
 
     document.documentElement.setAttribute('data-theme', 'light');
     document.documentElement.style.setProperty(
-      '--embla-color-brand-loud-fill',
+      '--embla-color-brand-fill-loud',
       'rgb(12, 34, 56)'
     );
     const native = document.createElement('button');
@@ -639,12 +636,46 @@ describe('native browser component behavior', () => {
     expect(darkNative).toBe(darkShadow);
   });
 
+  it('supports every canonical brand hue scope', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+    document.documentElement.setAttribute('data-theme', 'light');
+
+    const hues = [
+      ['red', '40'],
+      ['orange', '40'],
+      ['yellow', '40'],
+      ['green', '40'],
+      ['cyan', '40'],
+      ['blue', '40'],
+      ['indigo', '40'],
+      ['purple', '40'],
+      ['pink', '40'],
+      ['gray', '40'],
+    ] as const;
+
+    for (const [hue, step] of hues) {
+      const scope = document.createElement('section');
+      scope.className = `embla-brand embla-brand-${hue}`;
+      const native = document.createElement('button');
+      native.className = 'embla-brand embla-accent';
+      const probe = document.createElement('div');
+      probe.style.background = `var(--embla-color-${hue}-${step})`;
+      scope.append(native, probe);
+      document.body.append(scope);
+
+      expect(getComputedStyle(native).backgroundColor).toBe(
+        getComputedStyle(probe).backgroundColor
+      );
+    }
+  });
+
   it('propagates scoped palette brand overrides to native and shadow buttons', () => {
     addTestStyles(tokensStyles, buttonStyles);
     embla.register(EmblaButton);
 
     const scope = document.createElement('section');
-    scope.className = 'wa-brand-purple';
+    scope.className = 'embla-brand embla-brand-purple';
     scope.style.background = 'var(--embla-color-background)';
     scope.style.setProperty('--embla-button-transition', 'none');
     const native = document.createElement('button');
@@ -660,7 +691,7 @@ describe('native browser component behavior', () => {
       document.documentElement.setAttribute('data-theme', theme);
       const paletteProbe = document.createElement('div');
       paletteProbe.style.background =
-        theme === 'light' ? 'var(--wa-color-brand-40)' : 'var(--wa-color-brand-70)';
+        theme === 'light' ? 'var(--embla-color-purple-40)' : 'var(--embla-color-purple-70)'
       scope.append(paletteProbe);
 
       const expectedFill = getComputedStyle(paletteProbe).backgroundColor;

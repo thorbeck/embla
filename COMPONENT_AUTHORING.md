@@ -270,9 +270,10 @@ Shadow DOM boundaries.
 ## Semantic color contexts
 
 The optional `tokens.css` foundation provides independent semantic variants:
-`embla-neutral`, `embla-brand`, `embla-success`, `embla-warning`, and
-`embla-danger`. Use these utility classes to establish a context on a native
-element or shadow host. They do not directly paint arbitrary HTML.
+`embla-neutral`, `embla-brand`, `embla-success`, `embla-warning`,
+`embla-danger`, and `embla-info`. Use these utility classes to establish a
+context on a native element or shadow host. They do not directly paint
+arbitrary HTML.
 
 Each context exposes quiet, normal, and loud paired fill/border/on tokens:
 
@@ -287,6 +288,10 @@ Each context exposes quiet, normal, and loud paired fill/border/on tokens:
 --embla-color-border-loud
 --embla-color-on-loud
 ```
+
+Role-specific pairs use role, property, emphasis order, for example:
+`--embla-color-brand-fill-loud`, `--embla-color-brand-border-normal`, and
+`--embla-color-danger-on-quiet`.
 
 It also exposes generic `--embla-color-fill`, `--embla-color-border`,
 `--embla-color-on`, and paired hover/active aliases. A nested utility class

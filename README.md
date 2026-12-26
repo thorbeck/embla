@@ -357,8 +357,8 @@ componentSheet.replaceSync(componentStyles);
 
 Embla tokens are organized as:
 
-- Primitive palette compatibility tokens (`--embla-color-neutral-*`,
-  `--embla-color-blue-*`, and legacy `--embla-color-orange-*`)
+- Canonical primitive palette tokens (`--embla-color-neutral-*`
+  and the 95-to-05 hue scales)
 - Semantic variant contexts (`embla-neutral`, `embla-brand`, `embla-success`,
   `embla-warning`, and `embla-danger`) and paired fill/border/on aliases
 - Semantic role tokens (`--embla-color-background`, `--embla-color-text-primary`,
@@ -370,15 +370,14 @@ Embla tokens are organized as:
 
 Embla's default color foundation uses the pinned Web Awesome 3.16.0 Shoelace
 palette, distributed locally in the package. Brand is blue, neutral is gray,
-success is green, warning is yellow, danger is red, and info is cyan. The
-upstream palette is activated at root scope and also supports
-`wa-palette-shoelace`, `wa-brand-*`, `wa-neutral-*`, `wa-success-*`,
-`wa-warning-*`, and `wa-danger-*` variants for consumers that want to change
-a palette or semantic hue. The optional
-`@thorbeck/embla/shoelace.css` export exposes the pinned palette asset directly.
+success is green, warning is yellow, danger is red, and info is cyan. Public
+palette and semantic tokens use the `--embla-*` namespace. Canonical semantic
+hue scopes are `embla-brand-*`, `embla-neutral-*`, `embla-success-*`,
+`embla-warning-*`, `embla-danger-*`, and `embla-info-*`, followed by one of
+red, orange, yellow, green, cyan, blue, indigo, purple, pink, or gray.
+The optional `@thorbeck/embla/shoelace.css` export is a low-level provenance
+asset, not the canonical Embla API.
 
-Existing orange primitive names remain available as documented compatibility
-aliases, but default brand, links, focus, and selection no longer use orange.
 Embla's namespace and public API remain Embla-owned. It does not import Web
 Awesome themes, components, resets, JavaScript, or Lit.
 
@@ -458,7 +457,7 @@ A consumer can change the upstream brand hue or override the Embla semantic
 role directly:
 
 ```html
-<html class="wa-brand-purple">
+<html class="embla-brand embla-brand-purple">
   <body style="--embla-color-link: rgb(126, 42, 194)">
 ```
 
@@ -633,9 +632,19 @@ Legacy `primary`/`secondary`/`tertiary` variants and the old
 as `embla-button--l` to `embla-size-l`, and `embla-button--pill` to
 `embla-pill`. A plain `embla-button--brand` maps to `embla-brand` with the
 desired appearance class.
-The obsolete `--embla-color-action-primary-*`,
-`--embla-color-action-secondary-*`, and `--embla-color-action-tertiary-*` tokens
-are removed; danger, feedback, disabled, and loading roles remain.
+The obsolete primary, secondary, tertiary action tokens and their compatibility
+roles are removed. Semantic variants use fill/border/on pairs, while danger,
+feedback, disabled, and loading remain independent shared roles.
+
+The major-release token migration follows the role-before-property grammar:
+
+- `--embla-color-brand-loud-fill` becomes `--embla-color-brand-fill-loud`
+- `--embla-color-brand-normal-border` becomes `--embla-color-brand-border-normal`
+- `--embla-color-brand-quiet-on` becomes `--embla-color-brand-on-quiet`
+- Legacy primitive scale names `--embla-color-blue-50/100/200/300/400/500/600/700/800/900/950`
+  become `--embla-color-blue-95/90/80/70/60/50/40/30/20/10/05`
+- `wa-brand-*` and `wa-{neutral,success,warning,danger}-*` scope classes move
+  to Embla-owned `embla-{role}-*` classes
 
 Embla also exports `EmblaIcon`, registered as `<embla-icon>`. It does not ship a
 fixed icon catalog. A Vite application can build a lean registry of outline and

@@ -10,33 +10,33 @@ const TOKEN_GROUPS: readonly TokenGroup[] = [
     title: 'Primitive neutral',
     tokens: [
       '--embla-color-neutral-0',
+      '--embla-color-neutral-95',
+      '--embla-color-neutral-90',
+      '--embla-color-neutral-80',
+      '--embla-color-neutral-70',
+      '--embla-color-neutral-60',
       '--embla-color-neutral-50',
-      '--embla-color-neutral-100',
-      '--embla-color-neutral-200',
-      '--embla-color-neutral-300',
-      '--embla-color-neutral-400',
-      '--embla-color-neutral-500',
-      '--embla-color-neutral-600',
-      '--embla-color-neutral-700',
-      '--embla-color-neutral-800',
-      '--embla-color-neutral-900',
-      '--embla-color-neutral-950',
+      '--embla-color-neutral-40',
+      '--embla-color-neutral-30',
+      '--embla-color-neutral-20',
+      '--embla-color-neutral-10',
+      '--embla-color-neutral-05',
     ],
   },
   {
     title: 'Primitive blue',
     tokens: [
+      '--embla-color-blue-95',
+      '--embla-color-blue-90',
+      '--embla-color-blue-80',
+      '--embla-color-blue-70',
+      '--embla-color-blue-60',
       '--embla-color-blue-50',
-      '--embla-color-blue-100',
-      '--embla-color-blue-200',
-      '--embla-color-blue-300',
-      '--embla-color-blue-400',
-      '--embla-color-blue-500',
-      '--embla-color-blue-600',
-      '--embla-color-blue-700',
-      '--embla-color-blue-800',
-      '--embla-color-blue-900',
-      '--embla-color-blue-950',
+      '--embla-color-blue-40',
+      '--embla-color-blue-30',
+      '--embla-color-blue-20',
+      '--embla-color-blue-10',
+      '--embla-color-blue-05',
     ],
   },
   {
@@ -45,9 +45,12 @@ const TOKEN_GROUPS: readonly TokenGroup[] = [
       '--embla-color-brand',
       '--embla-color-background',
       '--embla-color-surface',
+      '--embla-color-surface-raised',
       '--embla-color-surface-subtle',
+      '--embla-color-overlay',
       '--embla-color-text-primary',
       '--embla-color-text-secondary',
+      '--embla-color-text-inverse',
       '--embla-color-text-accent',
       '--embla-color-link',
       '--embla-color-border-interactive',
@@ -70,21 +73,21 @@ const TOKEN_GROUPS: readonly TokenGroup[] = [
   {
     title: 'Semantic variant contexts',
     tokens: [
-      '--embla-color-neutral-normal-fill',
-      '--embla-color-neutral-normal-border',
-      '--embla-color-neutral-normal-on',
-      '--embla-color-brand-normal-fill',
-      '--embla-color-brand-normal-border',
-      '--embla-color-brand-normal-on',
-      '--embla-color-success-loud-fill',
-      '--embla-color-success-loud-border',
-      '--embla-color-success-loud-on',
-      '--embla-color-warning-loud-fill',
-      '--embla-color-warning-loud-border',
-      '--embla-color-warning-loud-on',
-      '--embla-color-danger-loud-fill',
-      '--embla-color-danger-loud-border',
-      '--embla-color-danger-loud-on',
+      '--embla-color-neutral-fill-normal',
+      '--embla-color-neutral-border-normal',
+      '--embla-color-neutral-on-normal',
+      '--embla-color-brand-fill-normal',
+      '--embla-color-brand-border-normal',
+      '--embla-color-brand-on-normal',
+      '--embla-color-success-fill-loud',
+      '--embla-color-success-border-loud',
+      '--embla-color-success-on-loud',
+      '--embla-color-warning-fill-loud',
+      '--embla-color-warning-border-loud',
+      '--embla-color-warning-on-loud',
+      '--embla-color-danger-fill-loud',
+      '--embla-color-danger-border-loud',
+      '--embla-color-danger-on-loud',
       '--embla-color-fill',
       '--embla-color-border',
       '--embla-color-on',
@@ -99,21 +102,11 @@ const TOKEN_GROUPS: readonly TokenGroup[] = [
   {
     title: 'Interaction roles',
     tokens: [
-      '--embla-color-action-danger-bg-default',
-      '--embla-color-action-danger-bg-hover',
-      '--embla-color-action-danger-bg-active',
-      '--embla-color-action-danger-fg-default',
-      '--embla-color-action-danger-fg-hover',
-      '--embla-color-action-danger-fg-active',
-      '--embla-color-action-danger-border-default',
-      '--embla-color-action-danger-border-hover',
-      '--embla-color-action-danger-border-active',
-      '--embla-color-action-disabled-bg',
-      '--embla-color-action-disabled-fg',
-      '--embla-color-action-disabled-border',
-      '--embla-color-action-loading-bg',
-      '--embla-color-action-loading-fg',
-      '--embla-color-action-loading-border',
+      '--embla-color-disabled-bg',
+      '--embla-color-disabled-fg',
+      '--embla-color-loading-bg',
+      '--embla-color-loading-fg',
+      '--embla-color-loading-border',
     ],
   },
 ];
@@ -282,7 +275,7 @@ export const ConsumerBrandOverride: Story = {
   },
   render: () => {
     const container = document.createElement('section');
-    container.className = 'wa-brand-purple';
+    container.className = 'embla-brand embla-brand-purple';
     container.style.display = 'grid';
     container.style.gap = 'var(--embla-space-3, 0.75rem)';
     container.style.padding = 'var(--embla-space-4, 1rem)';
@@ -300,9 +293,9 @@ export const ConsumerBrandOverride: Story = {
     container.appendChild(native);
 
     const scoped = document.createElement('div');
-    scoped.style.setProperty('--embla-color-brand-loud-fill', 'rgb(120, 42, 194)');
-    scoped.style.setProperty('--embla-color-brand-loud-border', 'rgb(120, 42, 194)');
-    scoped.style.setProperty('--embla-color-brand-loud-on', '#ffffff');
+    scoped.style.setProperty('--embla-color-brand-fill-loud', 'rgb(120, 42, 194)');
+    scoped.style.setProperty('--embla-color-brand-border-loud', 'rgb(120, 42, 194)');
+    scoped.style.setProperty('--embla-color-brand-on-loud', '#ffffff');
     scoped.style.padding = 'var(--embla-space-3, 0.75rem)';
     scoped.style.border = '1px solid var(--embla-color-border-decorative)';
     scoped.style.borderRadius = 'var(--embla-radius-md, 6px)';

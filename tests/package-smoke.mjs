@@ -75,6 +75,11 @@ assert.match(
   /Copyright \(c\) 2020 A Beautiful Site, LLC/
 );
 
+const tokensCss = readFileSync(resolve(root, 'dist/tokens.css'), 'utf8');
+assert.match(tokensCss, /--embla-color-brand-fill-loud/);
+assert.doesNotMatch(tokensCss, /--embla-color-(?:brand|neutral|success|warning|danger|info)-(?:quiet|normal|loud)-(?:fill|border|on)/);
+assert.doesNotMatch(tokensCss, /--embla-color-action-(?:primary|secondary|tertiary|danger|disabled|loading)/);
+
 for (const [subpath, entry] of Object.entries(packageJson.exports)) {
   const targets =
     typeof entry === 'string' ? [entry] : Object.values(entry);
