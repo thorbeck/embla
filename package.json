@@ -1,6 +1,6 @@
 {
   "name": "@thorbeck/embla",
-  "version": "2.2.22",
+  "version": "2.2.23",
   "description": "Functional web component toolkit with JSX, utilities, and replaceable defaults for native web components",
   "keywords": [
     "web-components",
@@ -88,7 +88,7 @@
     "@storybook/addon-essentials": "^8.6.14",
     "@storybook/web-components-vite": "^8.6.19",
     "@tabler/icons": "^3.55.0",
-    "@thorbeck/dev-core": "^4.2.3",
+    "@thorbeck/dev-core": "^4.2.10",
     "@types/node": "^25.1.0",
     "@vitest/browser": "^3.2.7",
     "eslint": "^10.17.0",
