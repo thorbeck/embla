@@ -515,6 +515,31 @@ decorations, and loading layout also use the shared
 `--embla-text-*`, `--embla-border-*`, `--embla-shadow-*`, and
 `--embla-motion-*` foundations.
 
+#### Comparing foundation overrides before a major upgrade
+
+Compare overrides against the
+[Web Awesome 3.16.0 default theme](https://github.com/shoelace-style/webawesome/blob/v3.16.0/packages/webawesome/src/styles/themes/default.css)
+before mapping by suffix. Use `--embla-*` names for overrides. Slashes below
+separate alternative suffixes. Pixel equivalents assume a 16px root and a
+16px control font.
+
+| Embla foundation | Web Awesome reference and migration considerations |
+| --- | --- |
+| `--embla-space-1` through `-6` (4, 8, 12, 16, 20, 24px) | `--wa-space-2xs`, `-xs`, `-s`, `-m` and `-l` cover all except 20px. Preserve the 1.25rem inline padding used by medium and large buttons when mapping `--embla-space-5`. |
+| `--embla-size-control-sm/md/lg` (32, 40, 48px) | `--wa-form-control-height` derives from block padding and value line height (43px here). Check native and shadow controls together when sharing height, border, radius and focus defaults. Keep label, value and hint typography independently adjustable. |
+| `--embla-text-size-xs/sm/md` (12, 14, 16px), `--embla-text-line-height-tight/normal` (1.25, 1.5) | The corresponding font sizes are `--wa-font-size-xs/s/m`. Condensed and normal line heights are 1.2 and 1.6. Check wrapping with the system font at each density. |
+| `--embla-border-width` (1px), `--embla-radius-sm/md/lg` (4, 6, 8px) | The small border width is 1px and the three radii are 3, 6 and 12px. The reference uses rem, so recheck at larger root sizes. |
+| `--embla-shadow-sm/md` | Embla supplies two complete shadows. The reference composes three sizes from separate offset, blur and spread scales. Compare the rendered elevation before mapping by size. |
+| `--embla-focus-ring-width/offset` (2px each) | The reference uses a 3px ring and 1px offset. Preserve visible focus when adjusting control density. |
+| `--embla-motion-duration-fast/base` (150, 200ms) | The reference uses 75, 150 and 300ms for fast, normal and slow, with `ease` timing. Map by duration and retain the reduced-motion rules. |
+
+For nested density scopes, define derived lengths where the multiplier
+changes. For example, a gap defined as `calc(1rem * var(--density))` on
+the root at density 1 still resolves to 16px in a child that sets only
+`--density: 0.75`. Repeating the gap declaration on that child gives 12px.
+Keep explicit component overrides such as `--embla-button-gap` ahead of
+group and foundation defaults.
+
 ### Built-in Components
 
 Embla exports `EmblaButton`, registered as `<embla-button>`.
