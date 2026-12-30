@@ -58,6 +58,26 @@ assert.equal(
   'Removed EmblaIconButton compatibility API must not remain in package declarations'
 );
 
+const packageJsxDeclarations = readFileSync(
+  resolve(root, 'dist/jsx.d.ts'),
+  'utf8'
+);
+assert.equal(
+  /embla-grid|embla-stack/.test(packageJsxDeclarations),
+  false,
+  'CSS-only layout tags must not remain in package JSX declarations'
+);
+
+const layoutStyles = readFileSync(
+  resolve(root, 'dist/layout.css'),
+  'utf8'
+);
+assert.equal(
+  /^embla-(?:grid|stack)\b/m.test(layoutStyles),
+  false,
+  'Layout CSS must use scoped classes instead of custom layout tags'
+);
+
 const compatibilityFonts = readFileSync(
   resolve(root, 'dist/styles/fonts.css'),
   'utf8'

@@ -64,9 +64,6 @@ declare global {
       // Icon component
       'embla-icon': IconHTMLAttributes;
       
-      // CSS-only layout primitives
-      'embla-grid': GridHTMLAttributes;
-      'embla-stack': StackHTMLAttributes;
     }
 
     interface ElementChildrenAttribute {
@@ -218,13 +215,6 @@ declare global {
       decorative?: boolean;
     }
 
-    interface GridHTMLAttributes extends HTMLAttributes {
-      responsive?: boolean;
-    }
-
-    interface StackHTMLAttributes extends HTMLAttributes {
-      equal?: boolean;
-    }
   }
 }
 

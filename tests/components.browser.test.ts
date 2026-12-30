@@ -290,11 +290,12 @@ describe('native browser component behavior', () => {
   it('renders fixed and intrinsically responsive Grid layouts', () => {
     addTestStyles(tokensStyles, layoutStyles);
 
-    const fixed = document.createElement('embla-grid');
+    const fixed = document.createElement('section');
+    fixed.className = 'embla-grid';
     fixed.style.width = '600px';
     fixed.style.setProperty('--embla-grid-columns', '3');
     fixed.style.setProperty('--embla-grid-gap', '1rem');
-    for (const tagName of ['div', 'article', 'section']) {
+    for (const tagName of ['div', 'article', 'main']) {
       fixed.append(document.createElement(tagName));
     }
     document.body.append(fixed);
@@ -307,8 +308,8 @@ describe('native browser component behavior', () => {
     expect(Math.max(...fixedColumns) - Math.min(...fixedColumns)).toBeLessThan(1);
     expect(fixedStyle.gap).toBe('16px');
 
-    const responsive = document.createElement('embla-grid');
-    responsive.setAttribute('responsive', '');
+    const responsive = document.createElement('div');
+    responsive.className = 'embla-grid embla-grid-responsive';
     responsive.style.width = '500px';
     responsive.style.setProperty('--embla-grid-min', '120px');
     responsive.style.setProperty('--embla-grid-gap', '16px');
@@ -334,12 +335,14 @@ describe('native browser component behavior', () => {
     addTestStyles(tokensStyles, layoutStyles);
     document.documentElement.style.setProperty('--embla-space-4', '0.625rem');
 
-    const grid = document.createElement('embla-grid');
+    const grid = document.createElement('section');
+    grid.className = 'embla-grid';
     grid.style.width = '400px';
     grid.style.setProperty('--embla-grid-columns', '2');
     const native = document.createElement('article');
     const custom = document.createElement('custom-layout-child');
-    const nested = document.createElement('embla-stack');
+    const nested = document.createElement('div');
+    nested.className = 'embla-stack';
     nested.append(document.createElement('span'), document.createElement('strong'));
     custom.append(nested);
     grid.append(native, custom);
@@ -361,7 +364,8 @@ describe('native browser component behavior', () => {
   it('keeps Stack natural by default and equal rows as an explicit opt-in', () => {
     addTestStyles(layoutStyles);
 
-    const stack = document.createElement('embla-stack');
+    const stack = document.createElement('main');
+    stack.className = 'embla-stack';
     stack.style.width = '320px';
     const short = document.createElement('p');
     short.textContent = 'Short';
@@ -376,7 +380,7 @@ describe('native browser component behavior', () => {
     expect(natural.gap).toBe('16px');
     expect(natural.gridAutoRows).toBe('auto');
 
-    stack.setAttribute('equal', '');
+    stack.className = 'embla-stack embla-stack-equal';
     const equal = getComputedStyle(stack);
     expect(equal.gridAutoRows).toBe('1fr');
   });

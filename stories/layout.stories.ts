@@ -6,7 +6,7 @@ const meta: Meta = {
     docs: {
       description: {
         component:
-          'CSS-only Grid and Stack primitives. These elements do not register custom-element behavior or create ARIA roles.',
+          'CSS-only Grid and Stack primitives on native elements. These classes do not register custom-element behavior or create ARIA roles.',
       },
     },
   },
@@ -31,7 +31,8 @@ function layoutItem(label: string, tall = false): HTMLElement {
 
 export const Grid: Story = {
   render: () => {
-    const grid = document.createElement('embla-grid');
+    const grid = document.createElement('div');
+    grid.className = 'embla-grid';
     grid.style.setProperty('--embla-grid-columns', '3');
     grid.append(
       layoutItem('One'),
@@ -48,8 +49,8 @@ export const Grid: Story = {
 
 export const ResponsiveGrid: Story = {
   render: () => {
-    const grid = document.createElement('embla-grid');
-    grid.setAttribute('responsive', '');
+    const grid = document.createElement('section');
+    grid.className = 'embla-grid embla-grid-responsive';
     grid.style.setProperty('--embla-grid-min', '12rem');
     grid.style.setProperty('--embla-grid-gap', 'var(--embla-space-2, 0.5rem)');
     for (let index = 1; index <= 6; index += 1) {
@@ -61,7 +62,8 @@ export const ResponsiveGrid: Story = {
 
 export const Stack: Story = {
   render: () => {
-    const stack = document.createElement('embla-stack');
+    const stack = document.createElement('main');
+    stack.className = 'embla-stack';
     stack.append(
       layoutItem('Short'),
       layoutItem('Taller item', true),
@@ -73,8 +75,8 @@ export const Stack: Story = {
 
 export const EqualStack: Story = {
   render: () => {
-    const stack = document.createElement('embla-stack');
-    stack.setAttribute('equal', '');
+    const stack = document.createElement('article');
+    stack.className = 'embla-stack embla-stack-equal';
     stack.style.height = '18rem';
     stack.append(
       layoutItem('Equal row'),

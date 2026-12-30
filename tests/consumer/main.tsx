@@ -53,12 +53,12 @@ const content = (
     <embla-button type="button" variant="brand">
       {label}
     </embla-button>
-    <embla-grid responsive>
+    <div className="embla-grid embla-grid-responsive">
       <article>Grid item</article>
-    </embla-grid>
-    <embla-stack equal>
+    </div>
+    <section className="embla-stack embla-stack-equal">
       <p>Stack item</p>
-    </embla-stack>
+    </section>
     <article className="embla-surface">Surface card</article>
     <div className="embla-field">
       <label className="embla-label" htmlFor="consumer-name">Name</label>

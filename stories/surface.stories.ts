@@ -18,7 +18,8 @@ type Story = StoryObj;
 
 export const CardAndPanel: Story = {
   render: () => {
-    const content = document.createElement('embla-stack');
+    const content = document.createElement('div');
+    content.className = 'embla-stack';
     content.style.setProperty('--embla-stack-gap', 'var(--embla-space-4, 1rem)');
 
     const card = document.createElement('article');

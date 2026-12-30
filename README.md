@@ -45,7 +45,7 @@ not a commitment to ship or a claim that the item already exists.
 
 | Group | Current Embla capabilities | Examples and candidates |
 | --- | --- | --- |
-| **Layout** | Optional CSS ships CSS-only `embla-grid` and `embla-stack` layout primitives. | Unequal or asymmetric layouts remain consumer-owned CSS. |
+| **Layout** | Optional CSS ships class-based `.embla-grid` and `.embla-stack` layout primitives for native elements. | Unequal or asymmetric layouts remain consumer-owned CSS. |
 | **Actions** | `EmblaButton`, `EmblaIcon`, and the native `<button>` plus `embla-button` stylesheet. | Button group, toggle button, and menu. |
 | **Forms and input** | Optional CSS supports native input, textarea, select, checkbox/radio choices, and CSS-only Field composition. | Switch, slider, and more specialized form primitives. |
 | **Overlays** | No overlay component is currently shipped. | Dialog, popover, tooltip, and drawer. |
@@ -73,32 +73,39 @@ import '@thorbeck/embla/layout.css';
 Use semantic elements or ordinary custom elements directly as Grid children:
 
 ```html
-<embla-grid style="--embla-grid-columns: 3;">
+<section class="embla-grid" style="--embla-grid-columns: 3;">
   <article>One</article>
   <div>Two</div>
   <section>Three</section>
-</embla-grid>
+</section>
 
-<embla-grid responsive style="--embla-grid-min: 12rem;">
+<div class="embla-grid embla-grid-responsive" style="--embla-grid-min: 12rem;">
   <article>Reflows by available width</article>
   <div>Another item</div>
-</embla-grid>
+</div>
 
-<embla-stack>
+<main class="embla-stack">
   <h2>Natural height</h2>
   <p>Variable-height content remains natural.</p>
-</embla-stack>
+</main>
 ```
 
 Grid defaults to one equal column. Set `--embla-grid-columns` for a fixed
-equal-column count, or add `responsive` for intrinsic reflow. Set
+equal-column count, or add `.embla-grid-responsive` for intrinsic reflow. Set
 `--embla-grid-min` to control the minimum responsive item size. Stack uses
-natural row sizing by default; add `equal` to opt into equal implicit rows.
+natural row sizing by default; add `.embla-stack-equal` to opt into equal
+implicit rows.
 
 Spacing uses `--embla-grid-gap` or `--embla-stack-gap`. Both fall back to
 `--embla-space-4` and retain a literal `1rem` fallback when `tokens.css` is
 not imported. Layout elements do not create accessibility roles or runtime
 behavior.
+
+The major-release migration removes the `embla-grid` and `embla-stack` tags:
+apply the `embla-*` classes to semantic native elements or ordinary custom
+elements instead. Replace `responsive` with
+`class="embla-grid embla-grid-responsive"` and `equal` with
+`class="embla-stack embla-stack-equal"`.
 
 ### Surface primitive
 
