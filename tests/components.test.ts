@@ -7,7 +7,6 @@ import { EmblaLink } from '../src/router/link';
 import { EmblaRoute } from '../src/router/route';
 import { EmblaRouter } from '../src/router/router';
 import { EmblaIcon } from '../src/components/icon/icon';
-import { EmblaIconButton } from '../src/components/icon-button';
 import { clearIconRegistry, setIconRegistry } from '../src/icons';
 
 afterEach(() => {
@@ -255,43 +254,6 @@ describe('shipped components', () => {
     expect(decorativeSvg?.hasAttribute('role')).toBe(false);
   });
 
-  it('renders an icon before the slotted text in EmblaIconButton', () => {
-    setIconRegistry({
-      plus: {
-        viewBox: '0 0 24 24',
-        nodes: [{ tag: 'path', attributes: { d: 'M12 5v14M5 12h14' } }],
-      },
-    });
-    embla.register(EmblaIconButton);
-    const element = document.createElement('embla-icon-button');
-    element.setAttribute('name', 'plus');
-    element.setAttribute('size', '20');
-    element.textContent = 'Add';
-    document.body.append(element);
-
-    const adapterButton = element.shadowRoot?.querySelector('embla-button');
-    const button = adapterButton?.shadowRoot?.querySelector('button');
-    const start = button?.querySelector('[part="start"]');
-    const label = button?.querySelector('[part="label"]');
-    const svg = adapterButton?.querySelector('embla-icon')?.shadowRoot?.querySelector('svg');
-
-    expect(start).not.toBeNull();
-    expect(label?.querySelector('slot')).not.toBeNull();
-    expect(svg?.getAttribute('width')).toBe('20');
-    expect(svg?.querySelector('path')?.getAttribute('d')).toBe('M12 5v14M5 12h14');
-  });
-
-  it('supports the icon alias and disabled state on EmblaIconButton', () => {
-    embla.register(EmblaIconButton);
-    const element = document.createElement('embla-icon-button');
-    element.setAttribute('icon', 'save');
-    element.setAttribute('disabled', '');
-    element.textContent = 'Save';
-    document.body.append(element);
-
-    const adapterButton = element.shadowRoot?.querySelector('embla-button');
-    expect(adapterButton?.shadowRoot?.querySelector('button')?.disabled).toBe(true);
-  });
 });
 
 describe('embla.register', () => {
@@ -316,6 +278,15 @@ describe('embla.register', () => {
     });
 
     expect(() => embla.register(SecondCollisionWidget)).toThrow(/another custom-element/);
+  });
+
+  it('allows an explicit tag name for stable registration under minification', () => {
+    class MinifiedWidget extends HTMLElement {}
+
+    expect(embla.register(MinifiedWidget, 'embla-minified-widget')).toBe(
+      'embla-minified-widget'
+    );
+    expect(customElements.get('embla-minified-widget')).toBe(MinifiedWidget);
   });
 });
 
@@ -402,5 +373,29 @@ describe('h', () => {
 
     expect(expanded.getAttribute('aria-expanded')).toBe('true');
     expect(collapsed.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('creates SVG nodes and nested SVG descendants in the SVG namespace', () => {
+    const svg = h(
+      'svg',
+      {
+        viewBox: '0 0 24 24',
+        strokeWidth: 2,
+        'aria-label': 'Example',
+      },
+      h('g', { 'data-part': 'icon' }, [
+        h('path', { d: 'M2 12h20', strokeLinecap: 'round' }),
+      ])
+    ) as SVGSVGElement;
+    const group = svg.querySelector('g');
+    const path = svg.querySelector('path');
+
+    expect(svg.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(svg.getAttribute('viewBox')).toBe('0 0 24 24');
+    expect(svg.getAttribute('stroke-width')).toBe('2');
+    expect(svg.getAttribute('aria-label')).toBe('Example');
+    expect(group?.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(path?.namespaceURI).toBe('http://www.w3.org/2000/svg');
+    expect(path?.getAttribute('stroke-linecap')).toBe('round');
   });
 });

@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button/button';
 import { EmblaIcon } from '../src/components/icon/icon';
-import { EmblaIconButton } from '../src/components/icon-button/icon-button';
 import { setIconRegistry } from '../src/icons';
 import { iconRegistry } from 'virtual:embla-icons';
 import '../src/styles/tokens.css';
@@ -11,7 +10,6 @@ import buttonProofSource from '../proofs/Proofs/Button.lean?raw';
 
 embla.register(EmblaButton);
 embla.register(EmblaIcon);
-embla.register(EmblaIconButton);
 setIconRegistry(iconRegistry);
 
 type ButtonArgs = {
@@ -95,16 +93,6 @@ export const Plain: Story = {
   args: {
     variant: 'brand',
     appearance: 'plain',
-  },
-};
-
-export const IconButton: Story = {
-  render: () => {
-    const element = document.createElement('embla-icon-button');
-    element.setAttribute('name', 'home');
-    element.setAttribute('variant', 'brand');
-    element.setAttribute('label', 'Go home');
-    return element;
   },
 };
 

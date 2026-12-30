@@ -11,6 +11,10 @@ export class EmblaIcon extends EmblaComponent {
     super([componentSheet, sheet]);
   }
 
+  static get preUpgradeProperties(): readonly string[] {
+    return ['label', 'decorative'];
+  }
+
   static get observedAttributes(): readonly string[] {
     return ['name', 'size', 'stroke-width', 'color', 'label', 'decorative'];
   }

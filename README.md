@@ -567,25 +567,17 @@ Dynamic slotted text and label attributes update the native control's accessible
 name. `aria-label`, `aria-labelledby`, and `aria-describedby` can also be used
 on `embla-button`; loading preserves the label and visual dimensions.
 
-`EmblaIconButton` remains as a compatibility adapter for existing applications,
-but composition through `EmblaButton` and `EmblaIcon` is the primary API:
-
-```ts
-import { EmblaIconButton, embla } from '@thorbeck/embla';
-
-embla.register(EmblaIconButton);
-```
+Use `EmblaButton` and `EmblaIcon` composition for icon actions. The former
+`EmblaIconButton` compatibility adapter is removed in the major release; replace
+its icon and label attributes with a decorative `EmblaIcon` in the button's
+`start` slot and an explicit button `label` or textual label:
 
 ```html
-<embla-icon-button name="save" variant="brand" appearance="accent">Save</embla-icon-button>
+<embla-button label="Save" variant="brand">
+  <embla-icon slot="start" name="save" decorative></embla-icon>
+  Save
+</embla-button>
 ```
-
-`EmblaIconButton` delegates to the primary button implementation and exposes
-`name` (or `icon`) for the registry name, `size` for icon pixels, `button-size`,
-`appearance`, `variant`, `pill`, `disabled`, `loading`, link attributes,
-`with-caret`, and `label`. Supply `label` or an icon/slot accessible name for
-icon-only usage. It keeps the same native non-submitting button behavior as
-`EmblaButton`; use native controls for form submission.
 
 Prefer native HTML for form controls. Import Embla's optional button stylesheet.
 Native buttons compose the same semantic variant, appearance, size, and pill

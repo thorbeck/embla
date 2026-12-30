@@ -1,10 +1,9 @@
-import { cdp, userEvent } from '@vitest/browser/context';
+import { cdp, page, userEvent } from '@vitest/browser/context';
 import { afterEach, describe, expect, it } from 'vitest';
 import { EmblaComponent } from '../src/component';
 import { embla } from '../src/embla';
 import { EmblaButton } from '../src/components/button';
 import { EmblaIcon } from '../src/components/icon';
-import { EmblaIconButton } from '../src/components/icon-button';
 import { clearIconRegistry, setIconRegistry } from '../src/icons';
 import resetStyles from '../src/styles/reset.css?inline';
 import tokensStyles from '../src/styles/tokens.css?inline';
@@ -123,27 +122,17 @@ describe('native browser component behavior', () => {
 
   it('normalizes button variant and appearance independently', () => {
     embla.register(EmblaButton);
-    embla.register(EmblaIconButton);
 
     const button = document.createElement('embla-button');
     button.setAttribute('variant', 'secondary');
     button.setAttribute('appearance', 'accent');
     button.setAttribute('size', 'invalid');
-    const iconButton = document.createElement('embla-icon-button');
-    iconButton.setAttribute('variant', 'tertiary');
-    iconButton.setAttribute('appearance', 'plain');
-    iconButton.setAttribute('button-size', 'invalid');
-    document.body.append(button, iconButton);
+    document.body.append(button);
 
     const buttonControl = button.shadowRoot?.querySelector('button');
-    const iconAdapter = iconButton.shadowRoot?.querySelector('embla-button');
-    const iconControl = iconAdapter?.shadowRoot?.querySelector('button');
     expect(buttonControl?.dataset.variant).toBe('neutral');
     expect(buttonControl?.dataset.appearance).toBe('accent');
     expect(buttonControl?.dataset.size).toBe('m');
-    expect(iconControl?.dataset.variant).toBe('neutral');
-    expect(iconControl?.dataset.appearance).toBe('plain');
-    expect(iconControl?.dataset.size).toBe('m');
 
     button.setAttribute('variant', 'brand');
     button.setAttribute('appearance', 'invalid');
@@ -1092,6 +1081,30 @@ describe('native browser component behavior', () => {
     expect(element.shadowRoot?.textContent).toBe('Grace');
   });
 
+  it('restores relevant pre-upgrade properties and reconnect behavior', () => {
+    class BrowserPreUpgradeButton extends EmblaButton {}
+
+    const tagName = 'browser-pre-upgrade-button';
+    const element = document.createElement(tagName) as EmblaButton;
+    const preUpgrade = element as unknown as Record<string, unknown>;
+    preUpgrade.label = 'Save';
+    preUpgrade.disabled = true;
+    preUpgrade.variant = 'brand';
+
+    customElements.define(tagName, BrowserPreUpgradeButton);
+    document.body.append(element);
+
+    expect(element.shadowRoot?.querySelector('button')?.getAttribute('aria-label')).toBe(
+      'Save'
+    );
+    expect(element.shadowRoot?.querySelector('button')?.disabled).toBe(true);
+    expect(element.shadowRoot?.querySelector('button')?.dataset.variant).toBe('brand');
+
+    element.remove();
+    document.body.append(element);
+    expect(element.shadowRoot?.querySelector('button')?.dataset.variant).toBe('brand');
+  });
+
   it('adopts shared stylesheets and assigns slotted content', () => {
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(':host { display: block; }');
@@ -1475,6 +1488,37 @@ describe('native browser component behavior', () => {
     iconOnly.append(document.createTextNode('with text'));
     await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
     expect(iconOnly.hasAttribute('icon-only')).toBe(false);
+  });
+
+  it('exposes computed accessible names and descriptions across shadow boundaries', async () => {
+    embla.register(EmblaButton);
+
+    const name = document.createElement('span');
+    name.id = 'button-name';
+    name.textContent = 'Save records';
+    const description = document.createElement('span');
+    description.id = 'button-description';
+    description.textContent = 'Saves all current records';
+    const button = document.createElement('embla-button');
+    button.setAttribute('aria-labelledby', 'button-name');
+    button.setAttribute('aria-describedby', 'button-description');
+
+    document.body.append(name, description, button);
+
+    await expect.element(
+      page.getByRole('button', { name: 'Save records' })
+    ).toBeVisible();
+    await expect.element(
+      page.getByRole('button', { name: 'Save records' })
+    ).toHaveAccessibleDescription('Saves all current records');
+
+    name.textContent = 'Update records';
+    description.textContent = 'Updates all current records';
+    await new Promise((resolve) => requestAnimationFrame(() => resolve(undefined)));
+
+    await expect.element(
+      page.getByRole('button', { name: 'Update records' })
+    ).toHaveAccessibleDescription('Updates all current records');
   });
 
   it('supports labeled and decorative icons without registry-key names', () => {

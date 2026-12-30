@@ -319,9 +319,11 @@ make native browser UI available before application CSS loads.
 - Do not set a property from an attribute callback and then reflect it back
   unless the public contract explicitly requires reflection.
 - Properties set before connection or upgrade are read during the first
-  `connectedCallback()` render. Attribute changes while disconnected do not
+  `connectedCallback()` render for relevant public properties declared by
+  `static preUpgradeProperties`. Attribute changes while disconnected do not
   render until connection; reconnection runs `render()` and reads current
-  attributes and properties.
+  attributes and properties. Embla does not provide a general reactive property
+  framework or automatic upgrade behavior for arbitrary application properties.
 - Prefer public properties with explicit types and stable semantics. For
   example, a property may accept `readonly string[]`, an object, or an enum
   without serializing structured data into an attribute.

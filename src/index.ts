@@ -24,7 +24,6 @@ export {
   type EmblaButtonVariant,
 } from './components/button';
 export { EmblaIcon } from './components/icon';
-export { EmblaIconButton } from './components/icon-button';
 
 // Icon utilities
 export {

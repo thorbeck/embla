@@ -12,6 +12,7 @@ import styles from './button.module.css?inline';
 
 const sheet = new CSSStyleSheet();
 sheet.replaceSync(styles);
+let descriptionId = 0;
 
 export type {
   EmblaButtonAppearance,
@@ -20,8 +21,37 @@ export type {
 } from './button-api';
 
 export class EmblaButton extends EmblaComponent {
+  #accessibleObserver: MutationObserver | null = null;
+
   constructor() {
     super([componentSheet, sheet]);
+  }
+
+  connectedCallback(): void {
+    super.connectedCallback();
+    this.observeAccessibleReferences();
+  }
+
+  disconnectedCallback(): void {
+    this.#accessibleObserver?.disconnect();
+    this.#accessibleObserver = null;
+  }
+
+  static get preUpgradeProperties(): readonly string[] {
+    return [
+      'label',
+      'appearance',
+      'variant',
+      'size',
+      'pill',
+      'disabled',
+      'loading',
+      'href',
+      'target',
+      'rel',
+      'download',
+      'withCaret',
+    ];
   }
 
   static get observedAttributes(): readonly string[] {
@@ -300,20 +330,85 @@ export class EmblaButton extends EmblaComponent {
   }
 
   private copyAccessibleAttributes(control: HTMLElement): void {
-    for (const name of [
-      'aria-label',
-      'aria-labelledby',
-      'aria-describedby',
-      'title',
-    ] as const) {
+    for (const name of ['aria-label', 'title'] as const) {
       const value = this.getAttribute(name);
       if (value === null) control.removeAttribute(name);
       else control.setAttribute(name, value);
     }
 
-    if (this.label && !this.hasAttribute('aria-label')) {
+    const labelledBy = this.getAttribute('aria-labelledby');
+    const resolvedLabel = labelledBy
+      ? this.resolveReferencedText(labelledBy)
+      : null;
+    if (resolvedLabel) {
+      control.setAttribute('aria-label', resolvedLabel);
+    } else if (this.label && !this.hasAttribute('aria-label')) {
       control.setAttribute('aria-label', this.label);
     }
+
+    const describedBy = this.getAttribute('aria-describedby');
+    const resolvedDescription = describedBy
+      ? this.resolveReferencedText(describedBy)
+      : null;
+    if (resolvedDescription) {
+      let description = this.shadowRoot?.querySelector<HTMLElement>(
+        '[data-embla-description]'
+      );
+      if (!description) {
+        description = document.createElement('span');
+        description.dataset.emblaDescription = '';
+        description.className = 'embla-description';
+        description.id = `embla-description-${++descriptionId}`;
+      }
+      description.textContent = resolvedDescription;
+      this.shadowRoot?.append(description);
+      control.setAttribute('aria-describedby', description.id);
+    } else {
+      const description = this.shadowRoot?.querySelector(
+        '[data-embla-description]'
+      );
+      description?.remove();
+      control.removeAttribute('aria-describedby');
+    }
+  }
+
+  private resolveReferencedText(value: string): string | null {
+    const parts = value
+      .split(/\s+/)
+      .map((id) => {
+        const element = document.getElementById(id);
+        if (element) return element.textContent?.trim() ?? '';
+        const root = this.getRootNode();
+        if (root instanceof ShadowRoot) {
+          return root.getElementById(id)?.textContent?.trim() ?? '';
+        }
+        if (root instanceof Document) {
+          return root.getElementById(id)?.textContent?.trim() ?? '';
+        }
+        return '';
+      })
+      .filter(Boolean);
+
+    return parts.length > 0 ? parts.join(' ') : null;
+  }
+
+  private observeAccessibleReferences(): void {
+    this.#accessibleObserver?.disconnect();
+    if (
+      !this.hasAttribute('aria-labelledby') &&
+      !this.hasAttribute('aria-describedby')
+    ) {
+      return;
+    }
+
+    this.#accessibleObserver = new MutationObserver(() => {
+      if (this.isConnected) this.render();
+    });
+    this.#accessibleObserver.observe(document.documentElement, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
   }
 
   private updateIconOnlyState(slot: HTMLSlotElement): void {

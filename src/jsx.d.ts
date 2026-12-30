@@ -60,7 +60,6 @@ declare global {
       'embla-route': RouteHTMLAttributes;
       'embla-link': LinkHTMLAttributes;
       'embla-button': ButtonComponentHTMLAttributes;
-      'embla-icon-button': IconButtonHTMLAttributes;
       
       // Icon component
       'embla-icon': IconHTMLAttributes;
@@ -217,24 +216,6 @@ declare global {
       color?: string;
       label?: string;
       decorative?: boolean;
-    }
-
-    interface IconButtonHTMLAttributes extends HTMLAttributes {
-      appearance?: EmblaButtonAppearance;
-      variant?: EmblaButtonVariant;
-      pill?: boolean;
-      disabled?: boolean;
-      loading?: boolean;
-      href?: string;
-      target?: '_self' | '_blank' | '_parent' | '_top' | string;
-      rel?: string;
-      download?: string;
-      'with-caret'?: boolean;
-      name?: string;
-      icon?: string;
-      size?: string | number;
-      'button-size'?: EmblaButtonSize;
-      label?: string;
     }
 
     interface GridHTMLAttributes extends HTMLAttributes {

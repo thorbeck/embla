@@ -24,8 +24,15 @@ export const embla = {
    * effects. Re-registering the same constructor is safe; a tag-name collision
    * throws instead of leaving the application with a different component.
    */
-  register(ctor: CustomElementConstructor): string {
-    const tagName = toKebabCase(ctor.name);
+  register(ctor: CustomElementConstructor, explicitTagName?: string): string {
+    const tagName = explicitTagName ?? toKebabCase(ctor.name);
+
+    if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)+$/.test(tagName)) {
+      throw new TypeError(
+        `Cannot register custom element with invalid tag name "${tagName}". ` +
+        'Tag names must contain at least two hyphen-separated words.'
+      );
+    }
     const registered = customElements.get(tagName);
 
     if (registered && registered !== ctor) {

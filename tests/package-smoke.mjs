@@ -48,6 +48,16 @@ assert.equal(
   'Default package distribution must not contain a fonts asset directory'
 );
 
+const packageDeclarations = readFileSync(
+  resolve(root, 'dist/index.d.ts'),
+  'utf8'
+);
+assert.equal(
+  /EmblaIconButton|IconButtonHTMLAttributes/.test(packageDeclarations),
+  false,
+  'Removed EmblaIconButton compatibility API must not remain in package declarations'
+);
+
 const compatibilityFonts = readFileSync(
   resolve(root, 'dist/styles/fonts.css'),
   'utf8'

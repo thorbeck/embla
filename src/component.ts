@@ -6,6 +6,7 @@
  */
 export abstract class EmblaComponent extends HTMLElement {
   readonly #stylesheets: readonly CSSStyleSheet[];
+  #preUpgradePropertiesApplied = false;
 
   constructor(stylesheets: readonly CSSStyleSheet[] = []) {
     super();
@@ -14,11 +15,33 @@ export abstract class EmblaComponent extends HTMLElement {
   }
 
   connectedCallback(): void {
+    this.applyPreUpgradeProperties();
+
     if (this.shadowRoot) {
       this.shadowRoot.adoptedStyleSheets = [...this.#stylesheets];
     }
 
     this.render();
+  }
+
+  static get preUpgradeProperties(): readonly string[] {
+    return [];
+  }
+
+  private applyPreUpgradeProperties(): void {
+    if (this.#preUpgradePropertiesApplied) return;
+    this.#preUpgradePropertiesApplied = true;
+
+    const properties =
+      (this.constructor as typeof EmblaComponent).preUpgradeProperties;
+    const values = this as unknown as Record<string, unknown>;
+
+    for (const name of properties) {
+      if (!Object.prototype.hasOwnProperty.call(this, name)) continue;
+      const value = values[name];
+      Reflect.deleteProperty(this, name);
+      Reflect.set(values, name, value);
+    }
   }
 
   attributeChangedCallback(
