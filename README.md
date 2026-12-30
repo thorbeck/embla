@@ -533,7 +533,10 @@ or `plain`), `size` (`xs`, `s`, `m`, `l`, or `xl`), `pill`, `disabled`,
 ARIA labeling attributes. Use the default slot for the label, `start` and `end`
 for decorations, and `part="button"`, `label`, `start`, `end`, `caret`, and
 `spinner` for styling. Variant and appearance are independent; invalid or
-missing values default to neutral, accent, and medium size.
+missing values default to neutral, accent, and medium size. Missing variants
+instead inherit the nearest `.embla-*` semantic context; remove the attribute
+to resume inheritance, while an explicit valid variant overrides it and an
+invalid value normalizes to neutral.
 Buttons size to their content by default. Set `width: 100%` on the host for
 a full-width button, or use `--embla-button-width` for a specific width.
 
@@ -621,9 +624,9 @@ Legacy `primary`/`secondary`/`tertiary` variants and the old
 as `embla-button--l` to `embla-size-l`, and `embla-button--pill` to
 `embla-pill`. A plain `embla-button--brand` maps to `embla-brand` with the
 desired appearance class.
-The obsolete `--embla-color-action-primary-*`,
-`--embla-color-action-secondary-*`, and `--embla-color-action-tertiary-*` tokens
-are removed; danger, feedback, disabled, and loading roles remain.
+Obsolete action-primary, action-secondary, and action-tertiary names and the
+old action-state aliases are removed; danger, feedback, disabled, and loading
+roles remain independent.
 
 Embla also exports `EmblaIcon`, registered as `<embla-icon>`. It does not ship a
 fixed icon catalog. A Vite application can build a lean registry of outline and

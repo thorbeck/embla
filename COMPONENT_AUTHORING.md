@@ -258,6 +258,12 @@ overrides an inherited context, and explicit element or component custom
 properties remain the highest consumer-owned hooks. Shadow controls receive
 context variables normally; their public component hooks remain authoritative.
 
+Variant resolution is separate from CSS context inheritance. A missing button
+`variant` attribute inherits the nearest semantic utility context and otherwise
+falls back to neutral. A valid explicit variant overrides it. An invalid variant
+normalizes to neutral. Removing the attribute resumes inheritance; this behavior
+applies live to custom elements and compatibility adapters.
+
 Button styling consumes the paired semantic variant tokens rather than
 primary/secondary/tertiary action tokens. Those obsolete action-token names
 have been removed. Keep the independent danger, feedback, disabled, and

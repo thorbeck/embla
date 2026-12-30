@@ -4,7 +4,7 @@ import { EmblaButton } from '../button/button';
 import {
   normalizeButtonAppearance,
   normalizeButtonSize,
-  normalizeButtonVariant,
+  resolveButtonVariant,
 } from '../button/button-api';
 
 export class EmblaIconButton extends EmblaComponent {
@@ -48,10 +48,9 @@ export class EmblaIconButton extends EmblaComponent {
       this.shadowRoot.replaceChildren(button);
     }
 
-    button.setAttribute(
-      'variant',
-      normalizeButtonVariant(this.getAttribute('variant'))
-    );
+    const variant = resolveButtonVariant(this.getAttribute('variant'));
+    if (variant === null) button.removeAttribute('variant');
+    else button.setAttribute('variant', variant);
     button.setAttribute(
       'appearance',
       normalizeButtonAppearance(this.getAttribute('appearance'))

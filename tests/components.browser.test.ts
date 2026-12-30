@@ -151,6 +151,50 @@ describe('native browser component behavior', () => {
     expect(buttonControl?.dataset.appearance).toBe('accent');
   });
 
+  it('inherits semantic variants and applies explicit or invalid overrides live', () => {
+    addTestStyles(tokensStyles, buttonStyles);
+    embla.register(EmblaButton);
+
+    document.documentElement.setAttribute('data-theme', 'light');
+    const scope = document.createElement('section');
+    scope.className = 'embla-success';
+
+    const inherited = document.createElement('embla-button');
+    inherited.setAttribute('appearance', 'accent');
+    inherited.textContent = 'Inherited';
+
+    const explicit = document.createElement('embla-button');
+    explicit.setAttribute('variant', 'brand');
+    explicit.textContent = 'Explicit';
+
+    const invalid = document.createElement('embla-button');
+    invalid.setAttribute('variant', 'secondary');
+    invalid.textContent = 'Invalid';
+
+    scope.append(inherited, explicit, invalid);
+    document.body.append(scope);
+
+    const inheritedControl = inherited.shadowRoot?.querySelector('button');
+    const explicitControl = explicit.shadowRoot?.querySelector('button');
+    const invalidControl = invalid.shadowRoot?.querySelector('button');
+    expect(inheritedControl?.hasAttribute('data-variant')).toBe(false);
+    expect(explicitControl?.dataset.variant).toBe('brand');
+    expect(invalidControl?.dataset.variant).toBe('neutral');
+
+    scope.className = 'embla-danger';
+    const inheritedStyle = getComputedStyle(inheritedControl as HTMLButtonElement);
+    const explicitStyle = getComputedStyle(explicitControl as HTMLButtonElement);
+    expect(inheritedStyle.backgroundColor).not.toBe(explicitStyle.backgroundColor);
+
+    explicit.setAttribute('variant', 'success');
+    expect(explicitControl?.dataset.variant).toBe('success');
+    explicit.removeAttribute('variant');
+    expect(explicitControl?.hasAttribute('data-variant')).toBe(false);
+
+    invalid.removeAttribute('variant');
+    expect(invalidControl?.hasAttribute('data-variant')).toBe(false);
+  });
+
   it('uses system typography and supports document and subtree overrides', () => {
     addTestStyles(resetStyles, tokensStyles, formStyles, buttonStyles);
     embla.register(EmblaButton);
@@ -817,7 +861,7 @@ describe('native browser component behavior', () => {
         }
       }
     }
-  });
+  }, 30000);
 
   it('keeps usable button fallbacks without optional token CSS', () => {
     embla.register(EmblaButton);

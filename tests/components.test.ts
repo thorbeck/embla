@@ -176,6 +176,31 @@ describe('shipped components', () => {
     expect(element.shadowRoot?.querySelector('[part="spinner"]')).toBeNull();
   });
 
+  it('distinguishes missing, explicit, and invalid button variants', () => {
+    embla.register(EmblaButton);
+    const element = document.createElement('embla-button') as EmblaButton;
+    document.body.append(element);
+
+    expect(element.variant).toBeNull();
+    expect(element.shadowRoot?.querySelector('button')?.hasAttribute('data-variant'))
+      .toBe(false);
+
+    element.variant = 'brand';
+    expect(element.variant).toBe('brand');
+    expect(element.shadowRoot?.querySelector('button')?.dataset.variant)
+      .toBe('brand');
+
+    element.setAttribute('variant', 'secondary');
+    expect(element.variant).toBe('neutral');
+    expect(element.shadowRoot?.querySelector('button')?.dataset.variant)
+      .toBe('neutral');
+
+    element.variant = null;
+    expect(element.variant).toBeNull();
+    expect(element.shadowRoot?.querySelector('button')?.hasAttribute('data-variant'))
+      .toBe(false);
+  });
+
   it('renders icons from an application registry', () => {
     setIconRegistry({
       home: {

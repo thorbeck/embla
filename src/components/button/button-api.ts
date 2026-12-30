@@ -37,6 +37,22 @@ export function normalizeButtonVariant(
     : 'neutral';
 }
 
+export function resolveButtonVariant(
+  value: string | null
+): EmblaButtonVariant | null {
+  if (value === null) return null;
+  if (
+    value === 'neutral' ||
+    value === 'brand' ||
+    value === 'success' ||
+    value === 'warning' ||
+    value === 'danger'
+  ) {
+    return value;
+  }
+  return 'neutral';
+}
+
 export function normalizeButtonSize(value: string | null): EmblaButtonSize {
   return value === 'xs' ||
     value === 's' ||

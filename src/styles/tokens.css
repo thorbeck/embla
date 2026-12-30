@@ -326,32 +326,6 @@
   --embla-color-border-active: var(--embla-color-border);
   --embla-color-on-active: var(--embla-color-on);
 
-  --embla-color-action-danger-bg-default: light-dark(
-    var(--wa-color-danger-40),
-    var(--wa-color-danger-50)
-  );
-  --embla-color-action-danger-bg-hover: light-dark(
-    var(--wa-color-danger-30),
-    var(--wa-color-danger-60)
-  );
-  --embla-color-action-danger-bg-active: light-dark(
-    var(--wa-color-danger-20),
-    var(--wa-color-danger-70)
-  );
-  --embla-color-action-danger-fg-default: var(--wa-color-neutral-95);
-  --embla-color-action-danger-fg-hover: var(--wa-color-neutral-95);
-  --embla-color-action-danger-fg-active: var(--wa-color-neutral-95);
-  --embla-color-action-danger-border-default: var(--wa-color-danger-40);
-  --embla-color-action-danger-border-hover: var(--wa-color-danger-30);
-  --embla-color-action-danger-border-active: var(--wa-color-danger-20);
-
-  --embla-color-action-disabled-bg: var(--embla-color-disabled-bg);
-  --embla-color-action-disabled-fg: var(--embla-color-disabled-fg);
-  --embla-color-action-disabled-border: var(--embla-color-disabled-bg);
-  --embla-color-action-loading-bg: var(--embla-color-surface-subtle);
-  --embla-color-action-loading-fg: var(--embla-color-text-secondary);
-  --embla-color-action-loading-border: var(--embla-color-border-interactive);
-
   /* Non-color foundations */
   --embla-space-1: 0.25rem;
   --embla-space-2: 0.5rem;
@@ -363,6 +337,7 @@
   --embla-size-control-sm: 2rem;
   --embla-size-control-md: 2.5rem;
   --embla-size-control-lg: 3rem;
+  --embla-control-height: var(--embla-size-control-md);
 
   --embla-text-size-xs: 0.75rem;
   --embla-text-size-sm: 0.875rem;

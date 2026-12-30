@@ -3,7 +3,7 @@ import { componentSheet } from '../../styles/component';
 import {
   normalizeButtonAppearance,
   normalizeButtonSize,
-  normalizeButtonVariant,
+  resolveButtonVariant,
   type EmblaButtonAppearance,
   type EmblaButtonSize,
   type EmblaButtonVariant,
@@ -62,12 +62,13 @@ export class EmblaButton extends EmblaComponent {
     this.setAttribute('appearance', value);
   }
 
-  get variant(): EmblaButtonVariant {
-    return normalizeButtonVariant(this.getAttribute('variant'));
+  get variant(): EmblaButtonVariant | null {
+    return resolveButtonVariant(this.getAttribute('variant'));
   }
 
-  set variant(value: EmblaButtonVariant) {
-    this.setAttribute('variant', value);
+  set variant(value: EmblaButtonVariant | null) {
+    if (value === null) this.removeAttribute('variant');
+    else this.setAttribute('variant', value);
   }
 
   get size(): EmblaButtonSize {
@@ -180,7 +181,9 @@ export class EmblaButton extends EmblaComponent {
 
     control.setAttribute('part', 'button');
     const rawVariant = this.getAttribute('variant');
-    control.dataset.variant = normalizeButtonVariant(rawVariant);
+    const variant = resolveButtonVariant(rawVariant);
+    if (variant === null) control.removeAttribute('data-variant');
+    else control.dataset.variant = variant;
     control.dataset.appearance = normalizeButtonAppearance(
       this.getAttribute('appearance')
     );

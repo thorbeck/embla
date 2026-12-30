@@ -18,7 +18,8 @@
 .embla-control {
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--embla-control-min-height, var(--embla-size-control-md, 2.5rem));
+  min-height: var(--embla-control-min-height,
+    var(--embla-control-height, var(--embla-size-control-md, 2.5rem)));
   padding: var(
     --embla-control-padding,
     var(--embla-space-2, 0.5rem) var(--embla-space-3, 0.75rem)
