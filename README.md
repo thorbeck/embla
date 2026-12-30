@@ -938,18 +938,19 @@ Run the fast simulated-DOM suite with Happy DOM:
 npm run test
 ```
 
-Run focused native-browser component tests in Chromium:
+Run focused native-browser component tests:
 
 ```bash
-npx playwright install --with-deps chromium
+npx playwright install --with-deps chromium firefox webkit
 npm run test:browser
 ```
 
 Use Happy DOM for fast state and component rendering tests that do not require
-native browser APIs. Use Vitest Browser Mode for real Shadow DOM, adopted
-stylesheets, slotted content, keyboard focus, custom-element lifecycle, and
-interaction behavior. The browser suite intentionally targets Chromium only;
-additional engines require a separate, justified browser scope.
+native browser APIs. Use Vitest Browser Mode for real Shadow DOM, adopted stylesheets, slotted
+content, keyboard focus, custom-element lifecycle, and interaction behavior.
+The browser suite covers Chromium, Firefox, and Playwright WebKit. Playwright
+WebKit verifies the WebKit engine but is not a substitute for manual testing in
+a released stable Safari.
 
 Run the standalone Lean 4 button proof project:
 
@@ -971,7 +972,7 @@ Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.g
 
 ## Architecture
 
-- **Target:** ES2020, modern browsers only (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)
+- **Target:** ES2020; latest stable Chromium, Firefox, and Safari
 - **Module Format:** ESM only
 - **Build Tool:** Vite 7.x
 - **TypeScript:** 5.9+ with strict mode
@@ -979,12 +980,72 @@ Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.g
 
 ## Browser Support
 
-Modern browsers only - uses native Web Components APIs without fallbacks:
+Embla targets latest stable Chromium, Firefox, and Safari. No older-browser or
+legacy-engine version promise is maintained. The implementation uses native
+Web APIs without fallbacks:
 - Custom Elements v1
 - Shadow DOM v1
 - Constructable Stylesheets
 - ES2020+ features
-- Older browsers are intentionally out of scope.
+- CSS features must have a documented supported-browser baseline for their behavior.
+
+Vitest Browser Mode and CI run Chromium and Firefox in Linux environments and
+Playwright WebKit as a separate engine check. Safari-specific behavior, notably
+platform accessibility and rendering differences, receives manual verification
+in an actual released Safari before a major release can be declared ready.
+
+## Major-release migration guide
+
+The major release is an explicit breaking migration. Read this section together
+with [COMPONENT_AUTHORING.md](COMPONENT_AUTHORING.md) and the token reference in
+[src/styles/tokens.css](src/styles/tokens.css).
+
+| Previous or discovered migration | Current contract |
+| --- | --- |
+| `<embla-grid>` and `<embla-stack>` tags | Remove layout tags. Apply `.embla-grid` or `.embla-stack` to semantic native elements or ordinary custom elements. |
+| Layout `responsive` / `equal` attributes | Use `.embla-grid-responsive` and `.embla-stack-equal` classes. |
+| `EmblaIconButton` / `IconButtonHTMLAttributes` | Removed. Compose `EmblaButton` with `EmblaIcon` in the `start` or `end` slot and provide an explicit label. |
+| Obsolete action tokens such as primary/secondary/tertiary | Use semantic `neutral`, `brand`, `success`, `warning`, and `danger` contexts and their paired fill/border/on aliases. |
+| Independent visual or layout CSS assumptions | Import `tokens.css` for any Embla-styled component. Reset, layout, surface, form, button, and component CSS remain optional and independently importable. |
+| Stale browser minimum or WebKit-as-Safari claims | Treat latest stable Chromium, Firefox, and Safari as the policy; record WebKit and actual-Safari verification separately. |
+
+Layout examples and component API changes do not introduce JavaScript layout
+roles or a runtime layout framework. Native semantics remain consumer-owned.
+
+Importing a package component does not register it. Register package and
+application components once in the application entrypoint:
+
+```ts
+import { EmblaButton, embla } from '@thorbeck/embla';
+
+embla.register(EmblaButton);
+```
+
+Variant inheritance follows the nearest semantic context. A valid explicit
+`variant` overrides it, neutral is the default, and removing the attribute
+resumes inherited behavior.
+
+### Component adoption checklist
+
+Before a future component is adopted into Embla:
+
+- [ ] A native HTML element or existing primitive cannot meet the behavior and accessibility need.
+- [ ] The upstream API and behavior are documented and reference/adaptation source is licensed appropriately.
+- [ ] Public tags, attributes, slots, parts, properties, events, and JSX types use the Embla contract.
+- [ ] Semantic variants and shared size, typography, border, radius, shadow, focus, motion, and form tokens are reused.
+- [ ] Keyboard, focus, disabled/loading, native form behavior, accessible name/description, and reduced/forced-color behavior are verified.
+- [ ] Lifecycle and registration work explicitly and without hidden dependency registration.
+- [ ] Chromium, Firefox, WebKit, and any relevant actual-Safari behavior is covered or its limitation is recorded.
+- [ ] README, Storybook, consumer fixtures, unit/browser tests, package smoke checks, and provenance notices are updated.
+
+### Provenance and licensing
+
+Embla retains the pinned Web Awesome 3.16.0 Shoelace palette as a local CSS
+reference. It does not ship Web Awesome components, themes, Lit, JavaScript,
+or runtime assets. Upstream Core material may be adapted only under its
+applicable license and must retain source/modification and notice information.
+Embla's own ISC license is separate from the vendored
+`src/styles/color/LICENSE-SHOELACE.md` notice, which is included in the package.
 
 ## Releasing
 

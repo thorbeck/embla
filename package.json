@@ -1,6 +1,6 @@
 {
   "name": "@thorbeck/embla",
-  "version": "2.2.22",
+  "version": "2.2.23",
   "description": "Functional web component toolkit with JSX, utilities, and replaceable defaults for native web components",
   "keywords": [
     "web-components",
@@ -63,7 +63,7 @@
     "verify:proofs": "node scripts/verify-proofs.mjs",
     "test": "vitest run --project unit && node --test tests/release-hook.test.mjs",
     "test:browser": "vitest run --project browser",
-    "test:consumer": "npm run build && tsc -p tests/consumer/tsconfig.json",
+    "test:consumer": "npm run build && tsc -p tests/consumer/tsconfig.json && tsc -p tests/consumer-no-plugin/tsconfig.json",
     "test:package": "npm run build && node tests/package-smoke.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -82,6 +82,11 @@
   },
   "peerDependencies": {
     "@tabler/icons": ">=3.55.0"
+  },
+  "peerDependenciesMeta": {
+    "@tabler/icons": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

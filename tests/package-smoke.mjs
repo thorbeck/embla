@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -37,6 +37,42 @@ const expectedFiles = [
   'dist/color/variants/danger.css',
   'dist/color/LICENSE-SHOELACE.md',
 ];
+
+assert.equal(
+  packageJson.peerDependencies?.['@tabler/icons'],
+  '>=3.55.0',
+  'The Tabler icon package must remain an optional peer dependency'
+);
+assert.equal(
+  packageJson.peerDependenciesMeta?.['@tabler/icons']?.optional,
+  true,
+  'The Tabler icon package must not be required for package consumers'
+);
+assert.equal(
+  packageJson.dependencies,
+  undefined,
+  'Embla must not have runtime dependencies'
+);
+
+function listFiles(directory) {
+  const files = [];
+  for (const entry of readdirSync(directory)) {
+    const path = resolve(directory, entry);
+    if (statSync(path).isDirectory()) files.push(...listFiles(path));
+    else files.push(path);
+  }
+  return files;
+}
+
+for (const file of listFiles(resolve(root, 'dist'))) {
+  if (!/\.(?:js|css|d\.ts)$/.test(file)) continue;
+  const content = readFileSync(file, 'utf8');
+  assert.equal(
+    /(?:@font-face|url\(\s*['"]?https?:\/\/)/i.test(content),
+    false,
+    `Packed distribution must not contain external assets or remote references: ${file}`
+  );
+}
 
 for (const file of expectedFiles) {
   assert(existsSync(resolve(root, file)), `Missing package file: ${file}`);
