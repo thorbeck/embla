@@ -75,6 +75,52 @@ Embla's optional button stylesheet demonstrates the native-control boundary:
 native `<button>` elements receive Embla variants and custom properties directly,
 so submit, reset, validation, and form reset remain platform behavior.
 
+## Compatibility and web-platform adoption
+
+Embla intentionally embraces modern and emerging HTML, CSS, DOM, and Web APIs
+when they reduce complexity or provide meaningful value. Baseline status is
+informative, not an automatic adoption gate. Prefer native semantics and
+progressive enhancement; it is acceptable for unsupported optional appearance
+or nonessential behavior to degrade when the essential experience remains
+functional and accessible.
+
+Distinguish foundational requirements from optional enhancements:
+
+- A foundational feature is required for essential interaction, accessibility,
+  or form semantics. It must not silently break supported scenarios.
+- An optional enhancement adds nonessential capability or appearance and should
+  degrade gracefully without duplicating its behavior in JavaScript.
+
+Consuming projects own their browser support requirements and any necessary
+polyfills, shims, transpilation, compatibility adapters, or additional
+fallbacks. Embla does not ship or automatically load these layers. It also does
+not add duplicated implementations solely to make one project support wider
+browser coverage. Compatibility needs in a consuming project do not
+automatically complicate Embla.
+
+For example:
+
+- **Harmless visual degradation:** an unsupported gradient, container query,
+  or visual effect leaves the native layout and interaction intact.
+- **Capability-dependent feature:** a component uses feature detection before
+  exposing an optional platform capability while preserving native semantics
+  and a usable fallback.
+- **Consumer-owned polyfill:** a consuming project imports or registers a
+  polyfill needed by that project's browser targets. Embla neither ships it nor
+  loads it automatically.
+
+Before adopting a web-platform feature, verify that it is relevant to Embla,
+reduces complexity or provides meaningful value, preserves native semantics,
+uses feature detection when necessary, and has documented known limitations.
+Baseline status alone does not decide adoption. Test proportionately in
+real Chromium, Firefox, WebKit, and relevant actual-Safari scenarios.
+
+Latest stable Chromium, Firefox, and Safari are the current Embla testing
+target, not a promise of uniform support for every new enhancement and not a
+promise of legacy-version support. A proposed foundational feature that would
+change that contract requires a documented tradeoff and an explicit decision
+before adoption.
+
 ## Canonical component
 
 ```tsx
@@ -355,6 +401,11 @@ Before moving a component, complete this checklist:
 
 - [ ] The class, tag, attributes, slots, and events follow this guide.
 - [ ] Dependencies use only browser APIs plus `@thorbeck/embla`.
+- [ ] The component distinguishes foundational behavior from optional enhancements and documents known limitations.
+- [ ] Unsupported optional behavior degrades without duplicating native semantics or introducing a compatibility subsystem.
+- [ ] Any consumer browser-coverage requirement remains in the consumer, including polyfills and compatibility adapters.
+- [ ] A proposed foundational feature does not change the browser support contract without documented tradeoffs and a decision.
+- [ ] Adoption value, native semantics, feature detection, and proportionate real-browser testing have been reviewed.
 - [ ] Styles are either transferable component styles or are replaced with
       the destination project's ownership boundary, with visual defaults
       documented through custom properties or `part`.
@@ -373,6 +424,9 @@ Add this short rule to the repository's AI instructions:
 > Components using Embla must follow `node_modules/@thorbeck/embla/COMPONENT_AUTHORING.md`.
 > Do not introduce an alternative component base class, lifecycle, registration
 > method, attribute convention, or rendering pattern.
+> Do not add Embla-owned polyfills or compatibility subsystems for one project's
+> wider browser coverage. Keep that work in the consuming project, and preserve
+> native semantics and graceful degradation.
 
 This makes the published guide the source of truth without duplicating a
 different convention in every project.

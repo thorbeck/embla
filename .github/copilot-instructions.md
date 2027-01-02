@@ -54,6 +54,12 @@ is the single source of truth for component structure and public APIs.
   exports.
 - Supported deployment baseline: modern browsers with native Custom Elements,
   Shadow DOM, and Constructable Stylesheets.
+- Embrace relevant modern and emerging web-platform features without treating
+  Baseline status as an automatic gate. Use progressive enhancement and avoid
+  duplicated implementations or compatibility subsystems solely for wider
+  browser coverage.
+- Consuming projects own polyfills, shims, transpilation, compatibility
+  adapters, legacy fallbacks, and wider browser support requirements.
 
 Do not describe Embla as GitHub-only or rely on direct implementation imports
 when a package-root export exists.

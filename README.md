@@ -10,6 +10,21 @@ optional CSS while leaving project-specific themes and presentation to consuming
 projects. It is primarily maintained for the author's own projects and is not a
 framework.
 
+Embla embraces modern and emerging HTML, CSS, DOM, and Web APIs when they reduce
+complexity or provide meaningful value. Baseline status is useful information,
+but is not an automatic adoption gate. Progressive enhancement is the default:
+prefer native semantics and behavior, accept simpler appearance or reduced
+nonessential capabilities when a browser lacks an enhancement, and avoid
+unnecessary emulation or visual parity.
+
+Consuming projects own their browser support requirements. If a project must
+support older browsers or engines, wider browser capabilities, or essential
+behavior on those browsers, the project owns its polyfills, shims,
+transpilation, compatibility adapters, and additional fallbacks. Embla does not
+ship or automatically load legacy support layers or duplicate implementations
+for broader coverage. A compatibility need in one project is not a reason to
+complicate Embla.
+
 ### What Embla Provides
 
 - ✅ Custom JSX factory (`h`, `Fragment`) for TSX syntax
@@ -22,6 +37,8 @@ framework.
 
 - ❌ Project-specific themes or presentation rules
 - ❌ Framework abstractions
+- ❌ Polyfills, compatibility runtimes, or duplicated implementations for
+  wider browser coverage
 
 Embla-provided CSS is deliberately limited. It supplies optional reset,
 structural, and default component rules so shipped components work predictably.
@@ -850,7 +867,7 @@ JSX types for router components are included automatically:
 - No nested routing
 - No route guards (beforeEnter/beforeLeave)
 - No lazy-loaded components — all must be registered upfront
-- Modern browsers only
+- Current browser target: latest stable Chromium, Firefox, and Safari
 
 ## Local Development with npm Workspaces
 
@@ -976,18 +993,33 @@ Storybook is deployed from `main` via [.github/workflows/storybook-pages.yml](.g
 - **Module Format:** ESM only
 - **Build Tool:** Vite 7.x
 - **TypeScript:** 5.9+ with strict mode
-- **No polyfills** or legacy browser support
+- **Runtime dependencies:** None
+- **Compatibility support:** Consumer-owned polyfills and fallbacks; no Embla compatibility subsystem
 
 ## Browser Support
 
 Embla targets latest stable Chromium, Firefox, and Safari. No older-browser or
-legacy-engine version promise is maintained. The implementation uses native
-Web APIs without fallbacks:
+legacy-engine version promise is maintained. This target is the basis for
+foundation development and real-browser testing; it is not a promise that every
+emerging enhancement works uniformly across all three engines or releases.
+
+Embla uses native Web APIs, including:
 - Custom Elements v1
 - Shadow DOM v1
 - Constructable Stylesheets
 - ES2020+ features
-- CSS features must have a documented supported-browser baseline for their behavior.
+
+Features are divided into foundations and optional enhancements. Foundational
+requirements must support essential interaction, accessibility, and form
+semantics in supported scenarios. Optional enhancements may degrade gracefully
+where practical. Embla does not silently break native semantics or promise
+unsupported functionality or identical rendering.
+
+Adopting a feature that would change this browser support contract requires a
+documented tradeoff and an explicit decision. New features must be relevant to
+Embla, reduce complexity or provide meaningful value, preserve native semantics,
+use feature detection when necessary, record known limitations, and receive
+proportionate real-browser testing.
 
 Vitest Browser Mode and CI run Chromium and Firefox in Linux environments and
 Playwright WebKit as a separate engine check. Safari-specific behavior, notably
@@ -1030,12 +1062,17 @@ resumes inherited behavior.
 Before a future component is adopted into Embla:
 
 - [ ] A native HTML element or existing primitive cannot meet the behavior and accessibility need.
+- [ ] The feature is relevant to Embla and reduces complexity or provides meaningful value.
+- [ ] Native semantics and behavior remain authoritative; nonessential appearance or capabilities may degrade gracefully.
+- [ ] Any capability-dependent behavior is feature-detected when necessary and has documented known limitations.
 - [ ] The upstream API and behavior are documented and reference/adaptation source is licensed appropriately.
 - [ ] Public tags, attributes, slots, parts, properties, events, and JSX types use the Embla contract.
 - [ ] Semantic variants and shared size, typography, border, radius, shadow, focus, motion, and form tokens are reused.
 - [ ] Keyboard, focus, disabled/loading, native form behavior, accessible name/description, and reduced/forced-color behavior are verified.
 - [ ] Lifecycle and registration work explicitly and without hidden dependency registration.
 - [ ] Chromium, Firefox, WebKit, and any relevant actual-Safari behavior is covered or its limitation is recorded.
+- [ ] Any consumer-owned compatibility requirement is kept outside Embla; no polyfill or compatibility subsystem is introduced solely for wider coverage.
+- [ ] Baseline status is considered informative rather than an automatic adoption gate.
 - [ ] README, Storybook, consumer fixtures, unit/browser tests, package smoke checks, and provenance notices are updated.
 
 ### Provenance and licensing
