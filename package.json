@@ -1,6 +1,6 @@
 {
   "name": "@thorbeck/embla",
-  "version": "2.2.25",
+  "version": "2.2.26",
   "description": "Functional web component toolkit with JSX, utilities, and replaceable defaults for native web components",
   "keywords": [
     "web-components",
@@ -109,6 +109,7 @@
   },
   "allowScripts": {
     "esbuild@0.27.2": true,
-    "esbuild@0.25.12": true
+    "esbuild@0.25.12": true,
+    "@thorbeck/dev-core@4.2.11": true
   }
 }
