@@ -1075,6 +1075,8 @@ Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishe
 
 The workflow verifies and publishes the committed version on pushes to `main`,
 then creates `vX.Y.Z`. It skips publishing if that version is already on npm.
+Before verification, it installs Chromium, Firefox, and WebKit with their system
+dependencies for the native-browser tests.
 
 If publishing fails:
 
