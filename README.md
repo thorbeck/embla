@@ -1026,6 +1026,9 @@ Playwright WebKit as a separate engine check. Safari-specific behavior, notably
 platform accessibility and rendering differences, receives manual verification
 in an actual released Safari before a major release can be declared ready.
 
+For the dated native-first feature inventory and adoption backlog, see
+[the web-platform adoption audit](docs/web-platform-audit.md).
+
 ## Major-release migration guide
 
 The major release is an explicit breaking migration. Read this section together
